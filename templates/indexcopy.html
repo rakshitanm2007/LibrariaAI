@@ -1,0 +1,4732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIML INTELLIB | Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{
+--bg:#f7f4fc;--white:#fff;--panel:#fff;--lavender:#eee7fb;
+--purple:#8b5cf6;--purple-dark:#7040cf;--plum:#39204f;
+--text:#30213f;--muted:#887b98;--border:#e8def5;
+--success:#238b69;--danger:#d65372;--shadow:0 8px 25px rgba(73,44,105,.07)
+}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:linear-gradient(180deg,#39204f,#4b2868);padding:28px 18px;flex-shrink:0;color:white;box-shadow:5px 0 25px rgba(57,32,79,.1)}
+.logo{font-size:23px;font-weight:bold;margin-bottom:5px;color:white}
+.logo span{color:#d8c2ff}
+.logo-sub{color:#c7b1df;font-size:10px;letter-spacing:3px;margin-bottom:40px}
+.nav-title{color:#c0a9d5;font-size:11px;margin:25px 10px 12px;letter-spacing:2px}
+.nav-link{display:block;padding:13px 14px;margin-bottom:7px;color:#e6d9f2;text-decoration:none;border-radius:10px;font-size:14px;transition:.25s}
+.nav-link:hover,.nav-link.active{background:linear-gradient(100deg,#a77bea,#8b5cf6);color:white;box-shadow:0 5px 14px rgba(20,8,40,.18)}
+.sidebar-bottom{margin-top:55px;color:#c0a9d5;font-size:11px;line-height:1.8}
+.main{flex:1;min-width:0;padding:32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:32px}
+.topbar h1{font-size:29px;color:var(--plum);margin-bottom:7px}
+.subtitle{color:var(--muted);font-size:13px}
+.user-box{background:white;border:1px solid var(--border);border-radius:14px;padding:14px 20px;font-size:13px;color:var(--text);box-shadow:var(--shadow);line-height:1.8}
+.user-box span{color:var(--purple-dark);font-weight:600}
+.page-section{display:none}
+.page-section.active{display:block}
+.section-heading{margin-bottom:22px}
+.section-heading h2{font-size:22px;color:var(--plum);margin-bottom:7px}
+.section-heading p{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
+.stat{background:white;border:1px solid var(--border);padding:24px;border-radius:17px;box-shadow:var(--shadow);transition:.25s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(73,44,105,.12)}
+.stat:before{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:linear-gradient(180deg,#a78bfa,#7040cf)}
+.stat p{color:var(--muted);font-size:13px}
+.stat h2{color:var(--purple-dark);font-size:32px;margin:12px 0}
+.stat span{color:var(--muted);font-size:12px}
+.panel{background:white;border:1px solid var(--border);border-radius:17px;padding:24px;margin-bottom:24px;overflow-x:auto;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:18px;font-size:18px;color:var(--plum)}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--purple-dark);font-weight:bold;background:#f8f5fd}
+td{color:#5d506a}
+.empty{color:var(--muted);padding:18px 0;font-size:13px}
+button{cursor:pointer;border:none;border-radius:9px;padding:11px 16px;font-size:12px;font-weight:bold;transition:.25s}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary-btn{background:linear-gradient(100deg,#9670e8,#7040cf);color:white;box-shadow:0 4px 12px rgba(112,64,207,.18)}
+.primary-btn:hover:not(:disabled){background:linear-gradient(100deg,#8054dc,#6031bb);transform:translateY(-2px)}
+.danger-btn{background:#ffe9ef;color:#c43c61}
+.danger-btn:hover{background:#fbd5e1}
+.small-btn{background:#8b5cf6;color:white}
+.small-btn:not(:disabled):hover{background:#7040cf}
+.status{display:inline-block;padding:6px 11px;border-radius:20px;font-size:11px;background:#e7f7ef;color:var(--success);font-weight:600}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field{margin-bottom:14px}
+.field.full{grid-column:1/-1}
+label{display:block;color:#59486c;font-size:13px;font-weight:600;margin-bottom:8px}
+input,select,textarea{width:100%;padding:13px;background:#fcfaff;color:var(--text);border:1px solid #ded2ed;border-radius:9px;outline:none;font-size:13px;transition:.2s}
+input::placeholder,textarea::placeholder{color:#a99bb7}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.12);background:white}
+textarea{resize:vertical;min-height:90px}
+.form-message{margin-top:12px;font-size:13px;min-height:18px}
+.book-tools{display:grid;grid-template-columns:minmax(220px,2fr) minmax(170px,1fr);gap:13px;margin-bottom:20px}
+.book-tools input,.book-tools select{margin:0}
+.book-results{color:var(--muted);font-size:12px;margin-bottom:14px}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.book-card{background:linear-gradient(145deg,#fff,#f8f4ff);border:1px solid var(--border);border-radius:15px;padding:20px;transition:.25s}
+.book-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8b2ed}
+.book-icon{font-size:32px;margin-bottom:12px}
+.book-card h3{color:var(--plum);font-size:16px;margin-bottom:10px}
+.book-card p{color:var(--muted);font-size:12px;margin-bottom:9px}
+.book-card button{margin-top:13px}
+.complaint-card{background:#faf7ff;border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:12px;padding:18px;margin-bottom:13px}
+.complaint-card h4{color:var(--purple-dark);margin-bottom:10px}
+.complaint-card p{color:#675873;font-size:13px;line-height:1.8}
+.complaint-status{display:inline-block;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.status-pending{background:#fff3d6;color:#a66b00}
+.status-progress{background:#eee7fb;color:#7040cf}
+.status-resolved{background:#e7f7ef;color:#238b69}
+.complaint-admin-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.complaint-admin-controls select{max-width:190px}
+.complaint-date{color:var(--muted);font-size:12px;margin-top:8px}
+
+/* UNIT 1 - MATHEMATICAL LOGIC */
+
+.eligibility-panel {
+    background: linear-gradient(145deg,#fff,#faf7ff);
+    border: 1px solid #d9c8f3;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.eligibility-panel h3 {
+    color: var(--plum);
+    margin-bottom: 8px;
+}
+
+.eligibility-description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 17px;
+}
+
+.eligibility-controls {
+    display: grid;
+    grid-template-columns: minmax(200px,1fr) auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.eligibility-result {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: white;
+}
+
+.eligibility-result.show {
+    display: block;
+}
+
+.eligibility-result.eligible {
+    border-color: #a6dec7;
+    background: #f0fbf6;
+}
+
+.eligibility-result.not-eligible {
+    border-color: #f0b9c6;
+    background: #fff5f7;
+}
+
+.eligibility-result h4 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: var(--plum);
+}
+
+.eligibility-result p {
+    font-size: 13px;
+    color: #675873;
+    line-height: 1.7;
+}
+
+/* UNIT 2 - COUNTING AND COMBINATORICS */
+.unit-banner{
+    background:linear-gradient(120deg,#39204f,#7040cf);
+    border-radius:18px;padding:25px;color:white;margin-bottom:22px;
+    box-shadow:0 10px 25px rgba(73,44,105,.14)
+}
+.unit-banner h2{font-size:23px;margin-bottom:8px}
+.unit-banner p{font-size:13px;color:#eee2ff;line-height:1.7}
+.unit-tag{display:inline-block;background:#ffffff25;padding:6px 11px;border-radius:20px;font-size:11px;margin-bottom:12px}
+.unit2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.math-card{
+    background:white;border:1px solid var(--border);border-radius:16px;
+    padding:22px;box-shadow:var(--shadow);min-width:0
+}
+.math-card h3{font-size:17px;color:var(--plum);margin-bottom:8px}
+.math-card>p{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:17px}
+.math-card.full{grid-column:1/-1}
+.math-formula{
+    background:#f3edfc;color:#513477;border:1px solid #e7dcf6;
+    border-radius:10px;padding:13px;margin:12px 0;
+    text-align:center;font-size:17px;font-weight:700;overflow-wrap:anywhere
+}
+.math-output{
+    display:none;background:#f7f2ff;border:1px solid #dfd0f5;
+    border-radius:11px;padding:15px;margin-top:15px
+}
+.math-output.show{display:block}
+.math-output h4{color:var(--purple-dark);margin-bottom:9px;font-size:15px}
+.math-output p{font-size:13px;color:#59486c;line-height:1.8;overflow-wrap:anywhere}
+.math-answer{font-size:23px!important;font-weight:800;color:var(--plum)!important;margin:8px 0}
+.math-steps{margin-top:10px;padding:12px;background:white;border-radius:9px;border:1px solid var(--border)}
+.math-steps p{margin:5px 0}
+.math-input-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.math-input-row .field{margin-bottom:10px}
+.math-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
+
+
+/* PROFESSIONAL SELECTION GRAPH */
+.chart-area {
+    margin-top: 22px;
+    padding: 22px;
+    background: linear-gradient(145deg, #ffffff, #faf7ff);
+    border: 2px solid #d8c8ee;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(73,44,105,.08);
+    overflow: hidden;
+}
+
+.chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.chart-heading h4 {
+    color: #39204f;
+    font-size: 16px;
+}
+
+.chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #887b98;
+    font-size: 11px;
+}
+
+.chart-legend-dot {
+    width: 11px;
+    height: 11px;
+    display: inline-block;
+    border-radius: 3px;
+    background: #8b5cf6;
+}
+
+.selection-chart-frame {
+    background: #ffffff;
+    border: 2px solid #e4d8f2;
+    border-radius: 15px;
+    padding: 14px;
+    box-shadow: inset 0 1px 4px rgba(73,44,105,.05);
+    overflow: hidden;
+}
+
+.selection-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.chart-gridline {
+    stroke: #e9e1f3;
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+}
+
+.chart-axis {
+    stroke: #8e7a9e;
+    stroke-width: 1.7;
+}
+
+.chart-tick {
+    fill: #887b98;
+    font-size: 12px;
+}
+
+.chart-x-label {
+    fill: #59486c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chart-percent-label {
+    fill: #39204f;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.chart-value-label {
+    fill: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.chart-bar-svg {
+    fill: url(#selectionGradient);
+    stroke: #7040cf;
+    stroke-width: 1;
+    transition: opacity .2s;
+}
+
+.chart-bar-svg:hover {
+    opacity: .75;
+}
+
+.chart-bar-svg.highlight {
+    fill: url(#selectionHighlight);
+    stroke: #39204f;
+    stroke-width: 2;
+}
+
+.chart-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.chart-summary-item {
+    background: #f3edfc;
+    border: 1px solid #e0d1f3;
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.chart-summary-item span {
+    display: block;
+    color: #887b98;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.chart-summary-item strong {
+    display: block;
+    color: #513477;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.chart-explanation {
+    margin-top: 16px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e8def5;
+    border-left: 4px solid #8b5cf6;
+    border-radius: 9px;
+    color: #675873;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+@media(max-width:700px) {
+    .chart-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .chart-area {
+        padding: 12px;
+    }
+
+    .selection-chart-frame {
+        padding: 5px;
+    }
+}
+
+.pascal-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+.pascal-number{background:#f0e8fc;color:#57358a;border:1px solid #e0d1f3;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700}
+.allocation-result{background:#f7f2ff;padding:14px;border-radius:10px;margin-top:13px;color:#513477;font-size:13px;line-height:1.8}
+.proof-step{border-left:4px solid #a77bea;background:#faf7ff;padding:13px 15px;margin:12px 0;border-radius:0 10px 10px 0}
+.proof-step strong{display:block;color:var(--purple-dark);font-size:13px;margin-bottom:6px}
+.proof-step p{font-size:13px;color:#59486c;line-height:1.8}
+.well-result{margin-top:12px;padding:14px;background:#f0fbf6;border:1px solid #bce5d2;border-radius:10px;color:#236d53;font-size:13px;line-height:1.8}
+.math-divider{height:1px;background:var(--border);margin:18px 0}
+.pascal-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.pascal-controls .field{flex:1;min-width:120px}
+
+@media(max-width:900px){
+.sidebar{width:190px}.book-grid{grid-template-columns:repeat(2,1fr)}.main{padding:24px}
+}
+@media(max-width:700px){
+.unit2-grid{grid-template-columns:1fr}
+.math-card.full{grid-column:auto}
+.chart-summary{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.layout{display:block}.sidebar{width:100%;padding:18px}.logo-sub{margin-bottom:15px}
+.nav-title{margin-top:12px}.nav-link{display:inline-block;margin-right:4px;padding:10px}
+.sidebar-bottom{display:none}.main{padding:20px}.stats{grid-template-columns:1fr}
+.book-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}.book-tools,.eligibility-controls{grid-template-columns:1fr}
+.math-input-row{grid-template-columns:1fr}
+.chart-area{padding:12px}
+}
+
+/* UNIT 3 - RELATIONS AND FUNCTIONS */
+
+.u3-result-section {
+    margin-top: 16px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e5d9f2;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.u3-result-section h4 {
+    color: #513477;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.u3-result-section p {
+    color: #59486c;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.u3-matrix {
+    border-collapse: collapse;
+    margin: 12px auto;
+    font-size: 13px;
+    text-align: center;
+}
+
+.u3-matrix th,
+.u3-matrix td {
+    border: 1px solid #d9c9ed;
+    padding: 10px 15px;
+    min-width: 38px;
+}
+
+.u3-matrix th {
+    background: #eee5fa;
+    color: #513477;
+}
+
+.u3-matrix td {
+    color: #39204f;
+    font-weight: 600;
+}
+
+.u3-property-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.u3-property {
+    padding: 12px;
+    border-radius: 9px;
+    background: #f3edfc;
+    color: #513477;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.u3-mapping {
+    display: flex;
+    justify-content: space-around;
+    gap: 25px;
+    padding: 18px;
+    min-width: 250px;
+}
+
+.u3-mapping-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.u3-node {
+    background: #eee5fa;
+    color: #513477;
+    border: 1px solid #d9c9ed;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.u3-diagram {
+    width: 100%;
+    min-width: 280px;
+    height: auto;
+}
+
+.u3-diagram line {
+    stroke: #8b5cf6;
+    stroke-width: 2;
+}
+
+.u3-diagram circle {
+    fill: #eee5fa;
+    stroke: #7040cf;
+    stroke-width: 2;
+}
+
+.u3-diagram text {
+    fill: #39204f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media(max-width:650px) {
+    .u3-property-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================
+   UNIT 3 - SMART LIBRARY FEATURES
+   ========================================== */
+
+.u3-library {
+    margin-top: 0;
+}
+
+.u3-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.u3-feature-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.u3-feature-card h3 {
+    color: var(--plum);
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.u3-feature-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.u3-feature-card input,
+.u3-feature-card select {
+    margin-bottom: 12px;
+}
+
+.u3-feature-card button {
+    margin: 5px 0 12px;
+}
+
+.u3-feature-wide {
+    grid-column: 1 / -1;
+}
+
+.u3-feature-results {
+    margin-top: 13px;
+}
+
+.u3-result-book {
+    padding: 13px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #faf7ff;
+}
+
+.u3-result-book h4 {
+    color: var(--plum);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.u3-result-book p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.u3-category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.u3-category-buttons button {
+    background: #eee7fb;
+    color: var(--purple-dark);
+}
+
+.u3-category-buttons button:hover {
+    background: var(--purple);
+    color: white;
+}
+
+.u3-feature-empty {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 12px 0;
+}
+
+@media (max-width: 700px) {
+    .u3-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .u3-feature-wide {
+        grid-column: auto;
+    }
+}
+
+
+/* =====================================================
+   AIML INTELLIB - PREMIUM DSC MATHEMATICS LAB
+   ===================================================== */
+
+#dscSection {
+    padding: 25px;
+    animation: dscFadeIn 0.5s ease;
+    color: var(--text);
+}
+
+/* Smooth entrance */
+@keyframes dscFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main section headings */
+#dscUnit2Section .section-heading {
+    margin-bottom: 24px;
+}
+
+#dscUnit2Section .section-heading h2 {
+    color: var(--plum);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+#dscUnit2Section .section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* Premium gradient banner */
+#dscUnit2Section .unit-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 22px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 10%,
+            rgba(255,255,255,0.22), transparent 30%),
+        linear-gradient(120deg,
+            #39204f 0%,
+            #7040cf 52%,
+            #a58aff 100%);
+    box-shadow: 0 14px 35px rgba(112,64,207,0.22);
+}
+
+#dscUnit2Section .unit-banner::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    right: -65px;
+    bottom: -110px;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.04),
+        0 0 0 50px rgba(255,255,255,0.03);
+}
+
+#dscUnit2Section .unit-banner h2 {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+#dscUnit2Section .unit-banner p {
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,0.86);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+#dscUnit2Section .unit-tag {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    padding: 7px 13px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.13);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+/* Cards layout */
+#dscUnit2Section .unit2-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Premium mathematics cards */
+#dscUnit2Section .math-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #ffffff, #fbf8ff);
+    border: 1px solid #e9def8;
+    box-shadow: 0 7px 24px rgba(57,32,79,0.07);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+#dscUnit2Section .math-card:hover {
+    transform: translateY(-5px);
+    border-color: #c5aafa;
+    box-shadow: 0 15px 32px rgba(112,64,207,0.14);
+}
+
+#dscUnit2Section .math-card h3 {
+    color: #39204f;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 17px;
+    letter-spacing: -0.3px;
+}
+
+#dscUnit2Section .math-card.full {
+    grid-column: 1 / -1;
+}
+
+/* Input fields */
+#dscUnit2Section .field {
+    margin-bottom: 17px;
+}
+
+#dscUnit2Section .field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #59446d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#dscUnit2Section .field input,
+#dscUnit2Section .field select,
+#dscUnit2Section .field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e4d9f2;
+    border-radius: 11px;
+    outline: none;
+    background: #faf8ff;
+    color: #39204f;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+#dscUnit2Section.field input:focus,
+#dscUnit2Section.field select:focus,
+#dscUnit2Section .field textarea:focus {
+    border-color: #9567e8;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(149,103,232,0.12);
+}
+
+/* Premium buttons */
+#dscUnit2Section .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 12px 21px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #7040cf, #9567e8);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(112,64,207,0.22);
+    transition: all 0.25s ease;
+}
+
+#dscUnit2Section .primary-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(110deg, #5830ad, #8251dc);
+    box-shadow: 0 10px 22px rgba(112,64,207,0.3);
+}
+
+#dscUnit2Section .primary-btn:active {
+    transform: scale(0.97);
+}
+
+/* Output and result panels */
+#dscUnit2Section .math-output {
+    margin-top: 20px;
+    padding: 19px;
+    border: 1px solid #e4d8f5;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f5efff, #fcfaff);
+    color: #39204f;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#dscUnit2Section.math-output:empty {
+    display: none;
+}
+
+/* Tables inside result panels */
+#dscUnit2Section .math-output table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+#dscUnit2Section .math-output th {
+    background: #7040cf;
+    color: white;
+    padding: 11px;
+    text-align: left;
+}
+
+#dscUnit2Section .math-output td {
+    padding: 10px;
+    border-bottom: 1px solid #e8def5;
+    color: #59446d;
+}
+
+/* Dividers */
+#dscUnit2Section .math-divider {
+    height: 1px;
+    margin: 30px 0;
+    background: linear-gradient(
+        90deg, transparent, #c8b1ed, transparent
+    );
+}
+
+/* Selection and focus */
+#dscUnit2Section button:focus-visible,
+#dscUnit2Section input:focus-visible,
+#dscUnit2Section select:focus-visible {
+    outline: 3px solid rgba(149,103,232,0.25);
+    outline-offset: 3px;
+}
+
+/* Responsive design */
+@media (max-width: 850px) {
+    #dscUnit2Section {
+        padding: 16px;
+    }
+
+    #dscUnit2Section .unit2-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #dscUnit2Section .math-card.full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 550px) {
+    #dscUnit2Section .unit-banner {
+        padding: 24px;
+    }
+
+    #dscUnit2Section .unit-banner h2 {
+        font-size: 23px;
+    }
+
+    #dscUnit2Section .math-card {
+        padding: 18px;
+    }
+
+    #dscUnit2Section .section-heading h2 {
+        font-size: 22px;
+    }
+}
+/* DSC MATHEMATICS LAB SUBMENU */
+
+.nav-submenu {
+    margin: -2px 0 12px 16px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255,255,255,.25);
+}
+
+.nav-sublink {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 9px;
+    padding: 10px 11px;
+    margin: 4px 0;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #d8c8e8;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: rgba(167, 123, 234, 0.18);
+    color: #c5a7f5;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nav-sublink:hover .nav-icon,
+.nav-sublink.active .nav-icon {
+    background: #8b5cf6;
+    color: white;
+}
+.nav-sublink:hover,
+.nav-sublink.active {
+    color: white;
+    background: rgba(167,123,234,.3);
+}
+
+.nav-sublink.active span {
+    color: white;
+    background: #8b5cf6;
+}
+
+/* PREMIUM UNIT 3 DESIGN */
+
+#dscUnit3Section {
+    padding: 0;
+    animation: dscFadeIn .5s ease;
+}
+
+#dscUnit3Section .u3-library {
+    margin-top: 0;
+}
+
+#dscUnit3Section .section-heading h2 {
+    color: var(--plum);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+#dscUnit3Section .u3-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#dscUnit3Section .u3-feature-card {
+    padding: 25px;
+    border-radius: 19px;
+    border: 1px solid #e9def8;
+    background: linear-gradient(145deg, #fff, #fbf8ff);
+    box-shadow: 0 7px 24px rgba(57,32,79,.07);
+    transition: .3s ease;
+}
+
+#dscUnit3Section .u3-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #c5aafa;
+    box-shadow: 0 15px 32px rgba(112,64,207,.14);
+}
+
+#dscUnit3Section .u3-feature-card h3 {
+    color: var(--plum);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+#dscUnit3Section .u3-feature-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+#dscUnit3Section .u3-feature-card input,
+#dscUnit3Section .u3-feature-card select {
+    margin-bottom: 13px;
+}
+
+#dscUnit3Section .u3-feature-card button {
+    margin: 5px 0 12px;
+}
+
+#dscUnit3Section .u3-result-book {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e6daf5;
+    border-radius: 13px;
+    background: #faf7ff;
+}
+
+#dscUnit3Section .u3-result-book h4 {
+    color: var(--plum);
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+#dscUnit3Section .u3-result-book p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#dscUnit3Section .u3-feature-wide {
+    grid-column: 1 / -1;
+}
+
+#dscUnit3Section .u3-category-buttons button {
+    background: #eee7fb;
+    color: var(--purple-dark);
+    border: 1px solid #e2d5f4;
+}
+
+#dscUnit3Section .u3-category-buttons button:hover {
+    background: var(--purple);
+    color: white;
+}
+
+@media(max-width:850px) {
+    #dscUnit3Section {
+        padding: 16px;
+    }
+
+    #dscUnit3Section .u3-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #dscUnit3Section .u3-feature-wide {
+        grid-column: auto;
+    }
+}
+
+/* ==========================================
+   UNIT 4 - RECURRENCE RELATIONS
+   ========================================== */
+
+#dscUnit4Section {
+    padding: 0;
+    animation: dscFadeIn .5s ease;
+}
+
+#dscUnit4Section .section-heading h2 {
+    color: var(--plum);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.u4-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.u4-card {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #e9def8;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #fff, #fbf8ff);
+    box-shadow: 0 7px 24px rgba(57,32,79,.07);
+}
+
+.u4-card h3 {
+    color: var(--plum);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.u4-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.u4-wide {
+    grid-column: 1 / -1;
+}
+
+.u4-equation {
+    padding: 15px;
+    margin: 13px 0;
+    border: 1px solid #e4d8f5;
+    border-radius: 11px;
+    background: #f3edfc;
+    color: #513477;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.u4-output {
+    display: none;
+    margin-top: 18px;
+    padding: 17px;
+    border: 1px solid #e4d8f5;
+    border-radius: 13px;
+    background: #f7f2ff;
+    color: #59486c;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+}
+
+.u4-output.show {
+    display: block;
+}
+
+.u4-output h4 {
+    color: var(--purple-dark);
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.u4-sequence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.u4-sequence span {
+    padding: 9px 12px;
+    border: 1px solid #dfd0f5;
+    border-radius: 8px;
+    background: white;
+    color: #513477;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.u4-chart {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #e4d8f5;
+    border-radius: 12px;
+    background: white;
+    overflow-x: auto;
+}
+
+.u4-chart svg {
+    display: block;
+    width: 100%;
+    min-width: 300px;
+    height: auto;
+}
+
+.u4-chart-grid {
+    stroke: #e9e1f3;
+    stroke-dasharray: 4 5;
+}
+
+.u4-chart-line {
+    fill: none;
+    stroke: #8052d6;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.u4-chart-point {
+    fill: #7040cf;
+    stroke: white;
+    stroke-width: 2;
+}
+
+.u4-chart-label {
+    fill: #59486c;
+    font-size: 11px;
+}
+
+.u4-note {
+    margin-top: 12px;
+    padding: 13px;
+    border-left: 4px solid #8b5cf6;
+    border-radius: 8px;
+    background: white;
+    color: #675873;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width:850px) {
+    #dscUnit4Section {
+        padding: 16px;
+    }
+
+    .u4-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .u4-wide {
+        grid-column: auto;
+    }
+}
+
+/* UNIT 4 - RECURRENCE RELATIONS */
+
+.u4-section {
+    padding: 0;
+    animation: dscFadeIn .5s ease;
+}
+
+.u4-heading {
+    margin-bottom: 25px;
+}
+
+.u4-label {
+    display: inline-block;
+    color: #8052d6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.u4-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.u4-card {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #e9def8;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffffff, #faf6ff);
+    box-shadow: 0 8px 25px rgba(57, 32, 79, .08);
+}
+
+.u4-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.u4-number {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, #8052d6, #a58aff);
+    font-weight: 800;
+}
+
+.u4-card-heading h3 {
+    color: var(--plum);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.u4-card-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.u4-card label {
+    display: block;
+    color: #59486c;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 13px 0 7px;
+}
+
+.u4-card input,
+.u4-card select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dfd2ef;
+    border-radius: 10px;
+    background: white;
+    color: #49345f;
+    font-size: 13px;
+    outline: none;
+    transition: .2s;
+}
+
+.u4-card input:focus,
+.u4-card select:focus {
+    border-color: #8052d6;
+    box-shadow: 0 0 0 3px rgba(128, 82, 214, .12);
+}
+
+.u4-equation {
+    padding: 17px 12px;
+    margin: 16px 0;
+    border: 1px solid #e4d8f5;
+    border-radius: 12px;
+    background: #f3edfc;
+    color: #513477;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.u4-input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.u4-three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.u4-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #7040cf, #a176e9);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(112, 64, 207, .2);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.u4-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(112, 64, 207, .3);
+}
+
+.u4-button:active {
+    transform: scale(.98);
+}
+
+.u4-button span {
+    font-size: 19px;
+}
+
+.u4-result {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #e2d5f3;
+    border-radius: 13px;
+    background: #f8f4ff;
+    color: #59486c;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.u4-result.show {
+    display: block;
+    animation: dscFadeIn .3s ease;
+}
+
+.u4-result h4 {
+    color: #7040cf;
+    font-size: 13px;
+    margin: 10px 0 5px;
+}
+
+.u4-result .u4-answer {
+    padding: 12px;
+    margin-top: 7px;
+    border-radius: 9px;
+    background: white;
+    color: #513477;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.u4-result .u4-error {
+    color: #c04462;
+    font-weight: 700;
+}
+
+@media(max-width: 850px) {
+    .u4-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .u4-three-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+    .u4-section {
+        padding: 14px;
+    }
+
+    .u4-card {
+        padding: 17px;
+    }
+
+    .u4-input-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.u4-final-answer {
+    padding: 14px;
+    margin-top: 8px;
+    border-radius: 10px;
+    background: #f3edff;
+    color: #39204f;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.u4-final-answer sup,
+.u4-final-answer sub {
+    font-size: 0.75em;
+}
+/* Same heading position and design for Units 2, 3 and 4 */
+
+#dscUnit2Section .unit-banner,
+#dscUnit3Section .unit-banner,
+#dscUnit4Section .unit-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 22px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 10%,
+            rgba(255,255,255,0.22), transparent 30%),
+        linear-gradient(120deg,
+            #39204f 0%,
+            #7040cf 52%,
+            #a58aff 100%);
+    box-shadow: 0 14px 35px rgba(112,64,207,0.22);
+}
+
+#dscUnit2Section .unit-banner h2,
+#dscUnit3Section .unit-banner h2,
+#dscUnit4Section .unit-banner h2 {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+#dscUnit2Section .unit-banner p,
+#dscUnit3Section .unit-banner p,
+#dscUnit4Section .unit-banner p {
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,0.86);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+#dscUnit2Section .unit-tag,
+#dscUnit3Section .unit-tag,
+#dscUnit4Section .unit-tag {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    padding: 7px 13px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.13);
+    color: white;
+    font-size: 10px;
+}
+
+/* Align Unit 3 and Unit 4 content with Unit 2 */
+
+#dscUnit3Section,
+#dscUnit4Section {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+#dscUnit3Section .unit-banner,
+#dscUnit4Section .unit-banner {
+    margin-top: 0 !important;
+}
+
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">✦ AIML <span>INTELLIB</span></div>
+    <p class="logo-sub">INTELLIGENT LIBRARY</p>
+
+    <p class="nav-title">MAIN MENU</p>
+    <a href="/" class="nav-link" id="dashboardLink">◫ Dashboard</a>
+    <a href="/library" class="nav-link" id="libraryLink">▣ Digital Library</a>
+
+<a href="/dsc" class="nav-link" id="dscLink">
+    ∑ DSC Mathematics Lab
+</a>
+
+<!-- DSC UNIT SUBMENU -->
+
+
+
+<div class="nav-submenu">
+
+    <a href="/dsc/unit-2" class="nav-sublink" id="dscUnit2Link">
+        <span class="nav-icon">▤</span> Smart Book Selection
+    </a>
+
+    <a href="/dsc/unit-3" class="nav-sublink" id="dscUnit3Link">
+        <span class="nav-icon">⌘</span> Student–Book Mapping
+    </a>
+
+    <a href="/dsc/unit-4" class="nav-sublink" id="dscUnit4Link">
+        <span class="nav-icon">∑</span> Recurrence Calculator
+    </a>
+
+</div>
+
+
+
+<a href="/borrowings" class="nav-link">⇄ Issue & Return Records</a>
+    <a href="/complaints" class="nav-link" id="complaintsLink">◈ Complaint Box</a>
+
+    <p class="nav-title">ACCOUNT</p>
+    <a href="/profile" class="nav-link" id="profileLink">◉ My Profile</a>
+    <a href="/logout" class="nav-link">↪ Logout</a>
+
+    <div class="sidebar-bottom">
+        AIML INTELLIB<br>
+        Smart Digital Library<br>
+        Powered by AI & Technology
+    </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div>
+        <h1 id="welcomeHeading">Welcome!</h1>
+        <p class="subtitle">Your intelligent digital library dashboard.</p>
+    </div>
+    <div class="user-box">
+        Account: <span id="userRole">Loading...</span><br>
+        <span id="userName">Please wait...</span>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+<section class="page-section" id="dashboardSection">
+    <div class="section-heading">
+        <h2>Dashboard Overview</h2>
+        <p>Here is your library activity at a glance.</p>
+    </div>
+
+    <div class="stats">
+        <article class="stat">
+            <p>Total Books</p><h2 id="totalBooks">0</h2>
+            <span>Library collection</span>
+        </article>
+        <article class="stat">
+            <p>Books Issued</p><h2 id="issuedBooks">0</h2>
+            <span>Active borrowings</span>
+        </article>
+        <article class="stat">
+            <p>Available Books</p><h2 id="availableBooks">0</h2>
+            <span>Ready to borrow</span>
+        </article>
+    </div>
+
+    <div class="panel">
+        <h3>Recent Borrowing Activity</h3>
+        <div id="recentBorrowings" class="empty">Loading borrowing records...</div>
+    </div>
+
+    <div class="panel">
+        <h3>Explore Your Library</h3>
+        <p class="subtitle">Browse books, issue available books, view your borrowing records and access student services.</p>
+        <br>
+        <button class="primary-btn" onclick="window.location.href='/library'">Explore Digital Library →</button>
+    </div>
+</section>
+
+<!-- DIGITAL LIBRARY -->
+<section class="page-section" id="librarySection">
+    
+
+    <div class="panel" id="adminBookPanel" hidden>
+        <h3>Add a New Book</h3>
+        <form id="addBookForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label>Book Title</label>
+                    <input id="bookTitle" required placeholder="Enter book title">
+                </div>
+                <div class="field">
+                    <label>Author</label>
+                    <input id="bookAuthor" required placeholder="Enter author name">
+                </div>
+                <div class="field">
+                    <label>Category</label>
+                    <input id="bookCategory" placeholder="Enter category">
+                </div>
+            </div>
+            <button class="primary-btn" type="submit">+ Add Book</button>
+            <p class="form-message" id="bookMessage"></p>
+        </form>
+    </div>
+
+    <!-- UNIT 1 - MATHEMATICAL LOGIC -->
+
+
+<div class="unit-banner">
+    <h2>SMART BOOK ISSUE ELIGIBILITY</h2>
+<p>Check book issue eligibility using mathematical logic and conditional rules.</p>
+</div>
+
+<div class="eligibility-panel" id="eligibilityPanel">
+
+    <h3>🔎 Check Book Availability and Eligibility</h3>
+
+    <p class="eligibility-description">
+        Select a book to check whether it is available for borrowing.
+    </p>
+
+    <div class="eligibility-controls">
+        <div class="field" style="margin:0">
+            <label for="eligibilityBookSelect">Select a Book</label>
+            <select id="eligibilityBookSelect">
+                <option value="">Loading books...</option>
+            </select>
+        </div>
+
+        <button class="primary-btn" type="button"
+            id="checkEligibilityButton"
+            onclick="checkBookEligibility()">
+            Check Eligibility
+        </button>
+    </div>
+
+    <div id="eligibilityResult"
+         class="eligibility-result"
+         aria-live="polite">
+    </div>
+
+</div>
+    <div class="panel">
+        <h3>Available Book Collection</h3>
+        <div class="book-tools">
+            <input type="search" id="bookSearch" placeholder="Search by book title or author..." aria-label="Search books by title or author">
+            <select id="bookCategoryFilter" aria-label="Filter books by category">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+        <p id="bookResults" class="book-results">Loading book collection...</p>
+        <div id="bookGrid" class="book-grid">
+            <p class="empty">Loading books...</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- DSC MATHEMATICS LAB -->
+<section class="page-section" id="dscUnit2Section">
+
+    <<div class="unit-banner">
+    <span class="unit-tag">COUNTING TECHNIQUES</span>
+    <h2>Smart Book Selection</h2>
+    <p>Explore book selection, combinations and allocation using mathematical counting methods.</p>
+</div>
+
+    <div class="unit2-grid">
+
+        <!-- PERMUTATIONS -->
+<div class="math-card">
+    <h3>🔢 Permutations</h3>
+
+    <div class="field">
+        <label for="permN">Total Books</label>
+        <input type="number" id="permN" min="0"
+               placeholder="Enter total books">
+    </div>
+
+    <div class="field">
+        <label for="permR">Books to Arrange</label>
+        <input type="number" id="permR" min="0"
+               placeholder="Enter books to arrange">
+    </div>
+
+    <button class="primary-btn" type="button"
+            onclick="calculatePermutations()">
+        Calculate
+    </button>
+
+    <div class="math-output" id="permOutput"></div>
+</div>
+
+        <!-- COMBINATIONS -->
+        <div class="math-card">
+            <h3>📚 Combinations</h3>
+
+            <div class="field">
+                <label for="combN">Total Books</label>
+                <input type="number" id="combN" min="0" placeholder="Enter total books">
+            </div>
+
+            <div class="field">
+                <label for="combR">Books to Select</label>
+                <input type="number" id="combR" min="0" placeholder="Enter total books">
+            </div>
+
+            <button class="primary-btn" type="button" onclick="calculateCombinations()">
+                Calculate
+            </button>
+
+            <div class="math-output" id="combOutput"></div>
+        </div>
+
+        <!-- BINOMIAL COEFFICIENT -->
+        <div class="math-card">
+            <h3>📐 Binomial Coefficients</h3>
+
+            <div class="field">
+                <label for="binomN">Enter n</label>
+                <input type="number" id="binomN" min="0" placeholder="Enter total books">
+            </div>
+
+            <div class="field">
+                <label for="binomR">Enter r</label>
+                <input type="number" id="binomR" min="0"  placeholder="Enter total books">
+            </div>
+
+            <button class="primary-btn" type="button" onclick="calculateBinomial()">
+                Calculate
+            </button>
+
+            <div class="math-output" id="binomOutput"></div>
+        </div>
+
+        <!-- PASCAL'S TRIANGLE -->
+        <div class="math-card">
+            <h3>🔺 Pascal's Triangle</h3>
+
+            <div class="field">
+                <label for="pascalRows">Number of Rows</label>
+                <input type="number" id="pascalRows" min="1" max="12" placeholder="Enter number of rows">
+            </div>
+
+            <button class="primary-btn" type="button" onclick="generatePascalTriangle()">
+                Generate
+            </button>
+
+            <div class="math-output" id="pascalOutput"></div>
+        </div>
+
+        <!-- BOOK ALLOCATION -->
+        <div class="math-card">
+            <h3>📖 Book Allocation</h3>
+
+            <div class="field">
+                <label for="allocationBooks">Total Books</label>
+                <input type="number" id="allocationBooks" min="1" max="100" placeholder="Enter total books">
+            </div>
+
+            <div class="field">
+                <label for="allocationStudents">Number of Students</label>
+                <input type="number" id="allocationStudents" min="1" max="100" placeholder="Enter number of students">
+            </div>
+
+            <button class="primary-btn" type="button" onclick="calculateBookAllocation()">
+                Calculate
+            </button>
+
+            <div class="math-output" id="allocationOutput"></div>
+        </div>
+
+        <!-- WELL ORDERING PRINCIPLE -->
+        <div class="math-card">
+            <h3>🔍 Well Ordering Principle</h3>
+
+            <div class="field">
+                <label for="wopNumbers">Enter Positive Integers</label>
+                <input type="text" id="wopNumbers" placeholder="Enter positive integers (e.g. 12, 5, 8, 3)">
+            </div>
+
+            <button class="primary-btn" type="button" onclick="calculateWOP()">
+                Find Smallest
+            </button>
+
+            <div class="math-output" id="wopOutput"></div>
+        </div>
+
+        <!-- SELECTION GRAPH -->
+        <div class="math-card full">
+            <h3>📊 Book Selection Graph</h3>
+
+            <div class="field">
+                <label for="graphN">Total Books</label>
+                <input type="number" id="graphN" min="1" max="20" placeholder="Enter total books">
+            </div>
+
+            <button class="primary-btn" type="button" onclick="drawSelectionChart()">
+                Generate Graph
+            </button>
+
+            <div id="selectionChart" class="chart-area"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- UNIT 3 - SMART LIBRARY FEATURES -->
+
+<section class="page-section" id="dscUnit3Section">
+<div class="u3-library">
+<div class="unit-banner">
+    <span class="unit-tag">RELATIONS AND FUNCTIONS</span>
+    <h2>Student–Book Mapping</h2>
+    <p>Explore student–book relationships through mappings, relations and mathematical representations.</p>
+</div>
+
+    <div class="u3-feature-grid">
+
+        <!-- SMART BOOK AVAILABILITY -->
+        <article class="u3-feature-card">
+            <h3>📚 Smart Book Availability</h3>
+            <p>Search books and check their current availability.</p>
+
+            <input type="search"
+                   id="u3BookSearch"
+                   placeholder="Search title or author...">
+
+            <select id="u3AvailabilityFilter">
+                <option value="all">All Books</option>
+                <option value="available">Available Books</option>
+                <option value="issued">Currently Issued</option>
+            </select>
+
+            <div id="u3AvailabilityResults"
+                 class="u3-feature-results"></div>
+        </article>
+
+        <!-- BORROWING HISTORY -->
+        <article class="u3-feature-card">
+            <h3>🕘 My Borrowing History</h3>
+            <p>View your previous and current borrowing records.</p>
+
+            <button class="primary-btn"
+                    type="button"
+                    onclick="showUnit3History()">
+                View My History
+            </button>
+
+            <div id="u3HistoryResults"
+                 class="u3-feature-results"></div>
+        </article>
+
+        <!-- RECOMMENDATIONS -->
+        <article class="u3-feature-card">
+            <h3>✨ Personalized Recommendations</h3>
+            <p>Discover books related to your borrowing interests.</p>
+
+            <button class="primary-btn"
+                    type="button"
+                    onclick="showUnit3Recommendations()">
+                Show Recommendations
+            </button>
+
+            <div id="u3RecommendationResults"
+                 class="u3-feature-results"></div>
+        </article>
+
+        <!-- BOOK DETAILS -->
+        <article class="u3-feature-card">
+            <h3>🔎 Book Details</h3>
+            <p>View complete information about a selected book.</p>
+
+            <select id="u3DetailsBook">
+                <option value="">Select a book</option>
+            </select>
+
+            <button class="primary-btn"
+                    type="button"
+                    onclick="showUnit3BookDetails()">
+                View Details
+            </button>
+
+            <div id="u3DetailsResults"
+                 class="u3-feature-results"></div>
+        </article>
+
+        <!-- CATEGORY BROWSING -->
+        <article class="u3-feature-card u3-feature-wide">
+            <h3>📖 Browse Book Categories</h3>
+            <p>Choose a category to explore books in that collection.</p>
+
+            <div id="u3CategoryButtons"
+                 class="u3-category-buttons"></div>
+
+            <div id="u3CategoryResults"
+                 class="u3-feature-results"></div>
+        </article>
+
+    </div>
+</div>
+
+</section>
+
+
+<!-- UNIT 4 - RECURRENCE RELATIONS -->
+<section id="dscUnit4Section" class="page-section u4-section">
+
+    <div class="unit-banner">
+    <span class="unit-tag">RECURRENCE RELATIONS</span>
+    <h2>Recurrence Calculator</h2>
+    <p>Solve first-order and second-order recurrence relations using interactive mathematical calculators.</p>
+</div>
+
+    <div class="u4-grid">
+
+        <!-- FIRST ORDER -->
+        <div class="u4-card">
+            <div class="u4-card-heading">
+                <span class="u4-number">01</span>
+                <div>
+                    <h3>First-Order Recurrence</h3>
+                    <p>Find the general solution of first-order relations.</p>
+                </div>
+            </div>
+
+            <label for="u4FirstMode">Recurrence Type</label>
+            
+            <select id="u4FirstMode" onchange="u4ToggleFirstMode()">
+                <option value="homogeneous">Homogeneous</option>
+                <option value="nonhomogeneous">Non-Homogeneous</option>
+                <option value="variable">Variable Coefficient (n)</option>
+            </select>
+
+
+            <div class="u4-input-grid">
+                <div>
+                    <label for="u4FirstIndex">Known term index (k)</label>
+                    <input type="number" id="u4FirstIndex"
+                           min="0" step="1" value="0">
+                </div>
+
+                <div>
+                    <label for="u4FirstInitial">Known term value aₖ</label>
+                    <input type="number" id="u4FirstInitial"
+                           step="any" placeholder="Enter known value">
+                </div>
+            </div>
+
+            <div id="u4FirstCoefficientInputs" class="u4-input-grid">
+                <div>
+                    <label for="u4FirstP">Coefficient (p)</label>
+                    <input type="number" id="u4FirstP"
+                           step="any" placeholder="Enter p">
+                </div>
+            </div>
+
+            <div id="u4FirstFunctionInputs">
+                <label for="u4FirstFunction">Function f(n)</label>
+                <input type="text" id="u4FirstFunction"
+                       placeholder="Example: 5*3^n">
+                <p class="u4-note">
+                    Use n for the variable, ^ for powers and * for multiplication.
+                </p>
+            </div>
+
+            <button type="button" class="u4-button"
+                    onclick="u4SolveFirstOrder()">
+                Calculate General Solution
+                <span>→</span>
+            </button>
+
+            <div id="u4FirstResult" class="u4-result"
+                 aria-live="polite"></div>
+        </div>
+
+        <!-- SECOND ORDER -->
+        <div class="u4-card">
+            <div class="u4-card-heading">
+                <span class="u4-number">02</span>
+                <div>
+                    <h3>Second-Order Recurrence</h3>
+                    <p>Find the general solution using initial conditions.</p>
+                </div>
+            </div>
+
+            <div class="u4-input-grid u4-three-columns">
+                <div>
+                    <label for="u4CoeffA">Coefficient A</label>
+                    <input type="number" id="u4CoeffA"
+                           step="any" placeholder="Enter A">
+                </div>
+
+                <div>
+                    <label for="u4CoeffB">Coefficient B</label>
+                    <input type="number" id="u4CoeffB"
+                           step="any" placeholder="Enter B">
+                </div>
+
+                <div>
+                    <label for="u4CoeffC">Coefficient C</label>
+                    <input type="number" id="u4CoeffC"
+                           step="any" placeholder="Enter C">
+                </div>
+            </div>
+
+            <div class="u4-input-grid">
+                <div>
+                    <label for="u4InitialA0">Initial value a₀</label>
+                    <input type="number" id="u4InitialA0"
+                           step="any" placeholder="Enter a₀">
+                </div>
+
+                <div>
+                    <label for="u4InitialA1">Initial value a₁</label>
+                    <input type="number" id="u4InitialA1"
+                           step="any" placeholder="Enter a₁">
+                </div>
+            </div>
+
+            <button type="button" class="u4-button"
+                    onclick="u4SolveSecondOrder()">
+                Calculate General Solution
+                <span>→</span>
+            </button>
+
+            <div id="u4SecondResult" class="u4-result"
+                 aria-live="polite"></div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- COMPLAINT BOX -->
+<section class="page-section" id="complaintsSection">
+    <div class="section-heading">
+        <h2>Student Services</h2>
+        <p>Submit a library complaint and view submitted complaints.</p>
+    </div>
+
+    <div class="panel" id="complaintFormPanel">
+        <h3>Submit a Complaint</h3>
+        <form id="complaintForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label>Complaint Category</label>
+                    <select id="complaintCategory" required>
+                        <option value="">Select category</option>
+                        <option>Book Availability</option>
+                        <option>Issue & Return</option>
+                        <option>Website Technical</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Specific Issue</label>
+                    <input id="complaintIssue" placeholder="Enter the issue" required>
+                </div>
+                <div class="field">
+                    <label>Book ID (Optional)</label>
+                    <input id="complaintBookId" type="number" min="1" placeholder="Enter book ID">
+                </div>
+                <div class="field">
+                    <label>Priority</label>
+                    <select id="complaintPriority">
+                        <option>Low</option><option selected>Medium</option><option>High</option>
+                    </select>
+                </div>
+                <div class="field full">
+                    <label>Complaint Description</label>
+                    <textarea id="complaintDescription" placeholder="Describe your issue..." required></textarea>
+                </div>
+            </div>
+            <button class="primary-btn" type="submit">Submit Complaint →</button>
+            <p class="form-message" id="complaintMessage"></p>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>Complaint Records</h3>
+        <div id="complaintList"><p class="empty">Loading complaints...</p></div>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const PAGE = {{ page|default('dashboard')|tojson }};
+let currentUser = null;
+let allBooks = [];
+let allBorrowings = [];
+let u4StockInitialized = false;
+
+const pageConfig = {
+    dashboard: {
+        section: "dashboardSection",
+        link: "dashboardLink"
+    },
+
+    library: {
+        section: "librarySection",
+        link: "libraryLink"
+    },
+
+    complaints: {
+        section: "complaintsSection",
+        link: "complaintsLink"
+    },
+
+    "dsc-unit-2": {
+        section: "dscUnit2Section",
+        link: "dscUnit2Link"
+    },
+
+    "dsc-unit-3": {
+        section: "dscUnit3Section",
+        link: "dscUnit3Link"
+    },
+
+        "dsc-unit-4": {
+        section: "dscUnit4Section",
+        link: "dscUnit4Link"
+    }
+};
+
+const activePage = pageConfig[PAGE] || pageConfig.dashboard;
+
+const activeSection = document.getElementById(activePage.section);
+const activeLink = document.getElementById(activePage.link);
+
+if (activeSection) {
+    activeSection.classList.add("active");
+} else {
+    console.error("Missing page section:", activePage.section);
+}
+
+if (activeLink) {
+    activeLink.classList.add("active");
+} else {
+    console.error("Missing page link:", activePage.link);
+}
+
+if (
+    PAGE === "dsc-unit-2" ||
+    PAGE === "dsc-unit-3" ||
+    PAGE === "dsc-unit-4"
+) {
+    const dscLink = document.getElementById("dscLink");
+
+    if (dscLink) {
+        dscLink.classList.add("active");
+    } else {
+        console.error("Missing element: dscLink");
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[char]);
+}
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        credentials:"same-origin",
+        ...options
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if(response.status === 401) {
+        window.location.replace("/login");
+        throw new Error("Please log in again.");
+    }
+    if(!response.ok) throw new Error(data.error || "Request failed.");
+    return data;
+}
+
+function showMessage(id, message, success = true) {
+    const element = document.getElementById(id);
+    element.style.color = success ? "#238b69" : "#d65372";
+    element.textContent = message;
+}
+
+// LOAD USER
+async function loadUser() {
+    try {
+        currentUser = await apiRequest("/api/me");
+
+        const name = currentUser.full_name || currentUser.name;
+        const role = currentUser.user_type;
+
+        document.getElementById("userName").textContent = name;
+        document.getElementById("userRole").textContent =
+            role === "admin" ? "Administrator" : "Student";
+        document.getElementById("welcomeHeading").textContent =
+            "Welcome, " + name + "!";
+
+        if(role === "admin") {
+            document.getElementById("profileLink").href = "/admin-profile";
+            document.getElementById("adminBookPanel").hidden = false;
+            document.getElementById("complaintFormPanel").hidden = true;
+            document.getElementById("eligibilityPanel").hidden = true;
+        } else {
+            document.getElementById("profileLink").href = "/profile";
+        }
+
+        await loadDashboardData();
+    } catch(error) {
+        console.error("User loading error:", error);
+        if(error.message !== "Please log in again.") {
+            document.getElementById("userName").textContent = "Unable to load account";
+        }
+    }
+}
+
+// LOAD DASHBOARD DATA
+async function loadDashboardData() {
+    try {
+        const results = await Promise.all([
+            apiRequest("/api/books"),
+            apiRequest("/api/borrowings"),
+            apiRequest("/api/complaints")
+        ]);
+
+        allBooks = results[0];
+        allBorrowings = results[1];
+        
+
+        document.getElementById("totalBooks").textContent = allBooks.length;
+        document.getElementById("issuedBooks").textContent =
+            allBooks.filter(book => Number(book.available) === 0).length;
+        document.getElementById("availableBooks").textContent =
+            allBooks.filter(book => Number(book.available) === 1).length;
+
+        updateBookCategoryFilter();
+        updateEligibilityBookOptions();
+        initializeUnit3();
+        filterBooks();
+        displayBorrowings();
+        displayComplaints(results[2]);
+    } catch(error) {
+        console.error("Dashboard data error:", error);
+    }
+}
+
+// CATEGORY FILTER
+function updateBookCategoryFilter() {
+    const categoryFilter = document.getElementById("bookCategoryFilter");
+    const selectedCategory = categoryFilter.value;
+
+    const categories = [...new Set(
+        allBooks.map(book => String(book.category || "General").trim()).filter(Boolean)
+    )].sort((a,b) => a.localeCompare(b));
+
+    categoryFilter.innerHTML =
+        '<option value="">All Categories</option>' +
+        categories.map(category =>
+            `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+        ).join("");
+
+    if(categories.includes(selectedCategory)) categoryFilter.value = selectedCategory;
+}
+
+function updateEligibilityBookOptions() {
+    const select = document.getElementById("eligibilityBookSelect");
+    const previousValue = select.value;
+
+    select.innerHTML = '<option value="">Choose a book to check</option>' +
+        allBooks.map(book => `
+            <option value="${Number(book.id)}">
+                ${escapeHTML(book.title)} — ${escapeHTML(book.author)}
+                ${Number(book.available) === 1 ? "(Available)" : "(Issued)"}
+            </option>
+        `).join("");
+
+    if(allBooks.some(book => String(book.id) === previousValue)) {
+        select.value = previousValue;
+    }
+}
+
+function filterBooks() {
+    const searchText = document.getElementById("bookSearch").value.trim().toLowerCase();
+    const selectedCategory = document.getElementById("bookCategoryFilter").value.toLowerCase();
+
+    const filteredBooks = allBooks.filter(book => {
+        const title = String(book.title || "").toLowerCase();
+        const author = String(book.author || "").toLowerCase();
+        const category = String(book.category || "General").toLowerCase();
+
+        return (title.includes(searchText) || author.includes(searchText)) &&
+            (!selectedCategory || category === selectedCategory);
+    });
+
+    displayBooks(filteredBooks);
+    document.getElementById("bookResults").textContent =
+        `${filteredBooks.length} ${filteredBooks.length === 1 ? "book" : "books"} found`;
+}
+
+document.getElementById("bookSearch").addEventListener("input", filterBooks);
+document.getElementById("bookCategoryFilter").addEventListener("change", filterBooks);
+
+// DISPLAY BOOKS
+function displayBooks(booksToDisplay = allBooks) {
+    const container = document.getElementById("bookGrid");
+
+    if(!allBooks.length) {
+        container.innerHTML = '<p class="empty">No books are available.</p>';
+        document.getElementById("bookResults").textContent =
+            "Your library collection is currently empty.";
+        return;
+    }
+
+    if(!booksToDisplay.length) {
+        container.innerHTML =
+            '<p class="empty">No matching books found. Try another title, author, or category.</p>';
+        return;
+    }
+
+    container.innerHTML = booksToDisplay.map(book => {
+        const available = Number(book.available) === 1;
+        const admin = currentUser.user_type === "admin";
+
+        return `
+            <article class="book-card">
+                <div class="book-icon">📚</div>
+                <h3>${escapeHTML(book.title)}</h3>
+                <p>Author: ${escapeHTML(book.author)}</p>
+                <p>Category: ${escapeHTML(book.category || "General")}</p>
+                <p>Book ID: ${escapeHTML(book.id)}</p>
+                <span class="status">${available ? "Available" : "Issued"}</span>
+                ${
+                    !admin
+                    ? `<button class="small-btn" ${available ? "" : "disabled"}
+                        onclick="issueBook(${Number(book.id)})">
+                        ${available ? "Issue Book" : "Already Issued"}
+                    </button>`
+                    : `<button class="danger-btn" onclick="deleteBook(${Number(book.id)})">
+                        Delete Book
+                    </button>`
+                }
+            </article>
+        `;
+    }).join("");
+}
+
+// DISPLAY SIMPLE ELIGIBILITY RESULT
+function displayEligibilityResult(data) {
+    const resultBox = document.getElementById("eligibilityResult");
+    const isEligible = data.eligible === true;
+
+    resultBox.className = "eligibility-result show " +
+        (isEligible ? "eligible" : "not-eligible");
+
+    resultBox.innerHTML = `
+        <h4>
+            ${isEligible
+                ? "✓ You are Eligible to Borrow"
+                : "✗ You are Not Eligible to Borrow"}
+        </h4>
+
+        <p>
+            ${isEligible
+                ? "You can proceed with issuing this book."
+                : "You cannot issue this book at the moment. Please check your borrowing status or select another available book."}
+        </p>
+    `;
+}
+
+// CHECK ELIGIBILITY
+async function checkBookEligibility() {
+    const bookId = document.getElementById("eligibilityBookSelect").value;
+    const resultBox = document.getElementById("eligibilityResult");
+    const button = document.getElementById("checkEligibilityButton");
+
+    if(!bookId) {
+        resultBox.className = "eligibility-result show not-eligible";
+        resultBox.innerHTML = "<h4>Please select a book first.</h4>";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Checking...";
+    resultBox.className = "eligibility-result show";
+    resultBox.textContent = "Checking your eligibility...";
+
+    try {
+        const data = await apiRequest("/api/eligibility", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({book_id:Number(bookId)})
+        });
+
+        displayEligibilityResult(data);
+
+    } catch(error) {
+        resultBox.className = "eligibility-result show not-eligible";
+        resultBox.textContent =
+            "Unable to check eligibility. Please try again.";
+        console.error("Eligibility check error:", error);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Check Eligibility";
+    }
+}
+
+// ISSUE BOOK
+async function issueBook(bookId) {
+    try {
+        const eligibility = await apiRequest("/api/eligibility", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({book_id:bookId})
+        });
+
+        displayEligibilityResult(eligibility);
+
+        if (eligibility.eligible !== true) {
+            alert("You are not eligible to borrow this book at the moment.");
+            return;
+        }
+
+        if (!confirm("You are eligible. Do you want to issue this book?")) return;
+
+        const result = await apiRequest("/api/issue", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({book_id:bookId})
+        });
+
+        alert(result.message);
+        await loadDashboardData();
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+// DELETE BOOK - ADMIN
+async function deleteBook(bookId) {
+    if(!confirm("Are you sure you want to delete this book?")) return;
+    try {
+        const result = await apiRequest("/api/books/" + bookId,{method:"DELETE"});
+        alert(result.message);
+        await loadDashboardData();
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+// DISPLAY BORROWING RECORDS
+function displayBorrowings() {
+    const container = document.getElementById("recentBorrowings");
+    if(!allBorrowings.length) {
+        container.textContent = "No borrowing records found.";
+        return;
+    }
+
+    container.innerHTML = `
+        <table>
+            <thead><tr><th>Book</th><th>Borrower</th><th>Status</th></tr></thead>
+            <tbody>
+                ${allBorrowings.slice(0,5).map(item => `
+                    <tr>
+                        <td>${escapeHTML(item.title)}</td>
+                        <td>${escapeHTML(item.borrower_name)}</td>
+                        <td>${escapeHTML(item.status)}</td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>`;
+}
+
+// DISPLAY COMPLAINTS
+function displayComplaints(complaints) {
+    const container = document.getElementById("complaintList");
+
+    if(!complaints || !complaints.length) {
+        container.innerHTML = '<p class="empty">No complaints submitted yet.</p>';
+        return;
+    }
+
+    const isAdmin = currentUser.user_type === "admin";
+
+    container.innerHTML = complaints.map(item => {
+        const currentStatus = item.status === "Not Resolved"
+            ? "Pending"
+            : (["Pending","In Progress","Resolved"].includes(item.status)
+                ? item.status : "Pending");
+
+        let statusClass = "status-pending";
+        if(currentStatus === "In Progress") statusClass = "status-progress";
+        if(currentStatus === "Resolved") statusClass = "status-resolved";
+
+        return `
+            <article class="complaint-card">
+                <h4>Complaint #${escapeHTML(item.id)}</h4>
+                <p><strong>Category:</strong> ${escapeHTML(item.category)}</p>
+                <p><strong>Student:</strong> ${escapeHTML(item.student_name)}</p>
+                <p><strong>Issue:</strong> ${escapeHTML(item.issue_type)}</p>
+                <p><strong>Description:</strong> ${escapeHTML(item.description)}</p>
+                <p><strong>Priority:</strong> ${escapeHTML(item.priority)}</p>
+                <p><strong>Status:</strong>
+                    <span class="complaint-status ${statusClass}">${escapeHTML(currentStatus)}</span>
+                </p>
+                <p class="complaint-date">Submitted: ${escapeHTML(item.created_at || "Date unavailable")}</p>
+                ${isAdmin ? `
+                    <div class="complaint-admin-controls">
+                        <select id="complaintStatus-${Number(item.id)}">
+                            <option value="Pending" ${currentStatus==="Pending"?"selected":""}>Pending</option>
+                            <option value="In Progress" ${currentStatus==="In Progress"?"selected":""}>In Progress</option>
+                            <option value="Resolved" ${currentStatus==="Resolved"?"selected":""}>Resolved</option>
+                        </select>
+                        <button class="primary-btn" onclick="updateComplaintStatus(${Number(item.id)})">Update Status</button>
+                    </div>` : ""}
+            </article>`;
+    }).join("");
+}
+
+// ADMIN: UPDATE COMPLAINT STATUS
+async function updateComplaintStatus(complaintId) {
+    const select = document.getElementById("complaintStatus-" + complaintId);
+    try {
+        const result = await apiRequest("/api/complaints/" + complaintId + "/status", {
+            method:"PUT",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({status:select.value})
+        });
+        alert(result.message);
+        const complaints = await apiRequest("/api/complaints");
+        displayComplaints(complaints);
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+// SUBMIT COMPLAINT - STUDENT
+document.getElementById("complaintForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const bookId = document.getElementById("complaintBookId").value.trim();
+
+    try {
+        const result = await apiRequest("/api/complaints", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                category:document.getElementById("complaintCategory").value,
+                issue_type:document.getElementById("complaintIssue").value,
+                book_id:bookId || null,
+                priority:document.getElementById("complaintPriority").value,
+                description:document.getElementById("complaintDescription").value
+            })
+        });
+
+        showMessage("complaintMessage",result.message || "Complaint submitted successfully!");
+        this.reset();
+        const complaints = await apiRequest("/api/complaints");
+        displayComplaints(complaints);
+    } catch(error) {
+        showMessage("complaintMessage",error.message,false);
+    }
+});
+
+
+
+/* ==========================================
+   UNIT 2 - COUNTING AND COMBINATORICS
+   ========================================== */
+
+// COMMON COMBINATION CALCULATION
+function combinationBigInt(n, r) {
+    if (r < 0 || r > n) return 0n;
+
+    const smallerR = Math.min(r, n - r);
+    let result = 1n;
+
+    for (let i = 1; i <= smallerR; i++) {
+        result = result * BigInt(n - smallerR + i) / BigInt(i);
+    }
+
+    return result;
+}
+
+
+// COMMON PERMUTATION CALCULATION
+function permutationBigInt(n, r) {
+    if (r < 0 || r > n) return 0n;
+
+    let result = 1n;
+
+    for (let i = 0; i < r; i++) {
+        result *= BigInt(n - i);
+    }
+
+    return result;
+}
+
+
+// OUTPUT HELPER
+function showUnit2Output(id, heading, answer) {
+    const output = document.getElementById(id);
+
+    output.className = "math-output show";
+    output.innerHTML = `
+        <h4>${heading}</h4>
+        <p class="math-answer">${answer}</p>
+    `;
+}
+
+
+// PERMUTATIONS
+function calculatePermutations() {
+    const n = Number(document.getElementById("permN").value);
+    const r = Number(document.getElementById("permR").value);
+
+    if (!Number.isInteger(n) || !Number.isInteger(r) ||
+        n < 0 || n > 100 || r < 0 || r > n) {
+
+        showUnit2Output(
+            "permOutput",
+            "Invalid Input",
+            "Enter valid values. Arrangements cannot exceed total books."
+        );
+        return;
+    }
+
+    const answer = permutationBigInt(n, r);
+
+    showUnit2Output(
+        "permOutput",
+        "Possible Arrangements",
+        answer.toLocaleString("en-IN")
+    );
+}
+
+
+// COMBINATIONS
+function calculateCombinations() {
+    const n = Number(document.getElementById("combN").value);
+    const r = Number(document.getElementById("combR").value);
+
+    if (!Number.isInteger(n) || !Number.isInteger(r) ||
+        n < 0 || n > 100 || r < 0 || r > n) {
+
+        showUnit2Output(
+            "combOutput",
+            "Invalid Input",
+            "Enter valid values. Books to select cannot exceed total books."
+        );
+        return;
+    }
+
+    const answer = combinationBigInt(n, r);
+
+    showUnit2Output(
+        "combOutput",
+        "Possible Book Selections",
+        answer.toLocaleString("en-IN")
+    );
+}
+
+
+// BINOMIAL COEFFICIENT
+function calculateBinomial() {
+    const n = Number(document.getElementById("binomN").value);
+    const r = Number(document.getElementById("binomR").value);
+
+    if (!Number.isInteger(n) || !Number.isInteger(r) ||
+        n < 0 || n > 100 || r < 0 || r > n) {
+
+        showUnit2Output(
+            "binomOutput",
+            "Invalid Input",
+            "Enter valid values where r is not greater than n."
+        );
+        return;
+    }
+
+    const answer = combinationBigInt(n, r);
+
+    showUnit2Output(
+        "binomOutput",
+        "Binomial Coefficient",
+        answer.toLocaleString("en-IN")
+    );
+}
+
+
+// PASCAL'S TRIANGLE
+function generatePascalTriangle() {
+    const rows = Number(document.getElementById("pascalRows").value);
+    const output = document.getElementById("pascalOutput");
+
+    if (!Number.isInteger(rows) || rows < 1 || rows > 12) {
+        showUnit2Output(
+            "pascalOutput",
+            "Invalid Input",
+            "Enter a number of rows between 1 and 12."
+        );
+        return;
+    }
+
+    let triangleHTML = `
+        <div style="
+            overflow-x:auto;
+            text-align:center;
+            padding:12px 4px;
+        ">
+    `;
+
+    for (let i = 0; i < rows; i++) {
+        triangleHTML += `
+            <div style="
+                display:flex;
+                justify-content:center;
+                gap:8px;
+                margin:7px 0;
+                white-space:nowrap;
+            ">
+        `;
+
+        for (let j = 0; j <= i; j++) {
+            const value = combinationBigInt(i, j);
+
+            triangleHTML += `
+                <span style="
+                    display:inline-block;
+                    min-width:30px;
+                    padding:6px 4px;
+                    border-radius:6px;
+                    background:#eee5ff;
+                    color:#57318c;
+                    font-weight:600;
+                ">
+                    ${value.toString()}
+                </span>
+            `;
+        }
+
+        triangleHTML += `</div>`;
+    }
+
+    triangleHTML += `</div>`;
+
+    output.className = "math-output show";
+    output.innerHTML = `
+        <h4>Pascal's Triangle</h4>
+        ${triangleHTML}
+    `;
+}
+
+
+// BOOK ALLOCATION
+// Each student receives one different book.
+function calculateBookAllocation() {
+    const books = Number(
+        document.getElementById("allocationBooks").value
+    );
+
+    const students = Number(
+        document.getElementById("allocationStudents").value
+    );
+
+    if (!Number.isInteger(books) || !Number.isInteger(students) ||
+        books < 1 || books > 100 ||
+        students < 1 || students > books) {
+
+        showUnit2Output(
+            "allocationOutput",
+            "Invalid Input",
+            "Enter valid numbers. Students cannot exceed available books."
+        );
+        return;
+    }
+
+    const answer = permutationBigInt(books, students);
+
+    showUnit2Output(
+        "allocationOutput",
+        "Possible Book Allocations",
+        answer.toLocaleString("en-IN")
+    );
+}
+
+
+// WELL ORDERING PRINCIPLE
+function calculateWOP() {
+    const input = document.getElementById("wopNumbers").value.trim();
+
+    const output = document.getElementById("wopOutput");
+
+    if (!input) {
+        showUnit2Output(
+            "wopOutput",
+            "Invalid Input",
+            "Enter positive integers separated by commas."
+        );
+        return;
+    }
+
+    const numbers = input.split(",").map(value => value.trim());
+
+    const validNumbers = numbers.every(value =>
+        /^\d+$/.test(value) &&
+        Number.isSafeInteger(Number(value)) &&
+        Number(value) > 0
+    );
+
+    if (!validNumbers) {
+        showUnit2Output(
+            "wopOutput",
+            "Invalid Input",
+            "Enter only positive integers separated by commas."
+        );
+        return;
+    }
+
+    const smallest = Math.min(...numbers.map(Number));
+
+    showUnit2Output(
+        "wopOutput",
+        "Smallest Positive Integer",
+        smallest.toLocaleString("en-IN")
+    );
+}
+
+
+// BOOK SELECTION GRAPH
+function drawSelectionChart() {
+    const n = Number(document.getElementById("graphN").value);
+    const container = document.getElementById("selectionChart");
+
+    if (!Number.isInteger(n) || n < 1 || n > 20) {
+        container.innerHTML = `
+            <p style="color:#d65372;font-size:13px;padding:12px">
+                Enter a total of 1 to 20 books to display the graph.
+            </p>
+        `;
+        return;
+    }
+
+    const values = [];
+
+    for (let r = 0; r <= n; r++) {
+        values.push({
+            r,
+            value: combinationBigInt(n, r)
+        });
+    }
+
+    const maximum = values.reduce(
+        (max, item) => item.value > max ? item.value : max,
+        1n
+    );
+
+    const totalSelections = 2n ** BigInt(n);
+    const maxNumber = Number(maximum);
+
+    const width = 1000;
+    const height = 490;
+    const left = 85;
+    const right = 30;
+    const top = 85;
+    const bottom = 75;
+
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    const rawStep = maxNumber / 4;
+    const magnitude = Math.pow(
+        10,
+        Math.floor(Math.log10(Math.max(rawStep, 1)))
+    );
+
+    const normalizedStep = rawStep / magnitude;
+
+    let niceStep;
+
+    if (normalizedStep <= 1) niceStep = 1;
+    else if (normalizedStep <= 2) niceStep = 2;
+    else if (normalizedStep <= 5) niceStep = 5;
+    else niceStep = 10;
+
+    niceStep *= magnitude;
+
+    const yMaximum = niceStep * 4;
+    const slotWidth = plotWidth / values.length;
+    const barWidth = Math.min(44, slotWidth * 0.62);
+
+    let gridHTML = "";
+    let barsHTML = "";
+    let labelsHTML = "";
+
+    for (let i = 0; i <= 4; i++) {
+        const value = yMaximum * i / 4;
+        const y = top + plotHeight - (value / yMaximum) * plotHeight;
+
+        gridHTML += `
+            <line x1="${left}" y1="${y}"
+                  x2="${width-right}" y2="${y}"
+                  class="chart-gridline"/>
+
+            <text x="${left-12}" y="${y+4}"
+                  text-anchor="end" class="chart-tick">
+                ${Math.round(value).toLocaleString("en-IN")}
+            </text>
+        `;
+    }
+
+    values.forEach(item => {
+        const numericValue = Number(item.value);
+
+        const percentage =
+            (numericValue / Number(totalSelections)) * 100;
+
+        const barHeight =
+            (numericValue / yMaximum) * plotHeight;
+
+        const x = left + item.r * slotWidth +
+            (slotWidth - barWidth) / 2;
+
+        const y = top + plotHeight - barHeight;
+        const isMaximum = item.value === maximum;
+
+        barsHTML += `
+            <text x="${x + barWidth/2}"
+                  y="${Math.max(y-13, top-22)}"
+                  text-anchor="middle"
+                  class="chart-percent-label">
+                ${percentage.toFixed(2)}%
+            </text>
+
+            <rect x="${x}" y="${y}"
+                  width="${barWidth}"
+                  height="${Math.max(barHeight, 2)}"
+                  rx="6"
+                  class="chart-bar-svg ${isMaximum ? "highlight" : ""}">
+                <title>
+                    ${numericValue.toLocaleString("en-IN")} selections
+                </title>
+            </rect>
+        `;
+
+        if (barHeight > 32) {
+            barsHTML += `
+                <text x="${x + barWidth/2}"
+                      y="${y + barHeight - 10}"
+                      text-anchor="middle"
+                      class="chart-value-label">
+                    ${numericValue.toLocaleString("en-IN")}
+                </text>
+            `;
+        }
+
+        labelsHTML += `
+            <text x="${x + barWidth/2}"
+                  y="${top + plotHeight + 25}"
+                  text-anchor="middle"
+                  class="chart-x-label">
+                ${item.r}
+            </text>
+        `;
+    });
+
+    container.innerHTML = `
+        <div class="chart-heading">
+            <h4>Number of Possible Book Selections</h4>
+            <div class="chart-legend">
+                <span class="chart-legend-dot"></span>
+                Number of combinations
+            </div>
+        </div>
+
+        <div class="selection-chart-frame">
+            <svg class="selection-svg"
+                 viewBox="0 0 ${width} ${height}"
+                 role="img"
+                 aria-label="Book selection comparison graph">
+
+                <defs>
+                    <linearGradient id="selectionGradient"
+                                    x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#b99af8"/>
+                        <stop offset="100%" stop-color="#8052d6"/>
+                    </linearGradient>
+
+                    <linearGradient id="selectionHighlight"
+                                    x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#7040cf"/>
+                        <stop offset="100%" stop-color="#39204f"/>
+                    </linearGradient>
+                </defs>
+
+                ${gridHTML}
+
+                <line x1="${left}" y1="${top}"
+                      x2="${left}" y2="${top+plotHeight}"
+                      class="chart-axis"/>
+
+                <line x1="${left}" y1="${top+plotHeight}"
+                      x2="${width-right}" y2="${top+plotHeight}"
+                      class="chart-axis"/>
+
+                ${barsHTML}
+                ${labelsHTML}
+
+                <text x="${left+plotWidth/2}" y="${height-12}"
+                      text-anchor="middle" class="chart-x-label">
+                    Number of books selected
+                </text>
+
+                <text transform="translate(20 ${top+plotHeight/2}) rotate(-90)"
+                      text-anchor="middle" class="chart-x-label">
+                    Number of combinations
+                </text>
+            </svg>
+        </div>
+    `;
+}
+
+
+/* ==========================================
+   UNIT 3 - RELATIONS AND FUNCTIONS
+   ========================================== */
+
+// Read comma-separated elements
+function u3ReadSet(id) {
+    return [...new Set(
+        document.getElementById(id).value
+            .split(",")
+            .map(value => value.trim())
+            .filter(Boolean)
+    )];
+}
+
+// Read pairs such as S1-B1, S2-B2
+function u3ReadPairs(id) {
+    const input = document.getElementById(id).value.trim();
+
+    if (!input) return [];
+
+    return input.split(",").map(item => {
+        const parts = item.trim().split(/\s*(?:->|:|-)\s*/);
+
+        if (parts.length !== 2 || !parts[0] || !parts[1]) {
+            throw new Error("Enter pairs in the format A-B, B-C.");
+        }
+
+        return [parts[0], parts[1]];
+    });
+}
+
+// Check whether a pair exists
+function u3HasPair(relation, a, b) {
+    return relation.some(pair => pair[0] === a && pair[1] === b);
+}
+
+// Display one result section
+function u3Section(title, content) {
+    return `
+        <div class="u3-result-section">
+            <h4>${title}</h4>
+            ${content}
+        </div>
+    `;
+}
+
+// Display Cartesian product
+function u3CartesianProduct(students, books) {
+    const product = [];
+
+    students.forEach(student => {
+        books.forEach(book => {
+            product.push([student, book]);
+        });
+    });
+
+    return product;
+}
+
+// Create student-book mapping diagram
+function u3CreateMappingDiagram(students, books, relation) {
+    const width = 650;
+    const height = Math.max(180, Math.max(students.length, books.length) * 65 + 35);
+
+    const leftX = 130;
+    const rightX = 520;
+
+    const studentY = {};
+    const bookY = {};
+
+    students.forEach((student, i) => {
+        studentY[student] = 35 + (i + 1) * (height - 50) / (students.length + 1);
+    });
+
+    books.forEach((book, i) => {
+        bookY[book] = 35 + (i + 1) * (height - 50) / (books.length + 1);
+    });
+
+    let lines = "";
+    let nodes = "";
+
+    relation.forEach(([student, book]) => {
+        if (studentY[student] !== undefined && bookY[book] !== undefined) {
+            lines += `
+                <line x1="${leftX + 12}" y1="${studentY[student]}"
+                      x2="${rightX - 12}" y2="${bookY[book]}"/>
+            `;
+        }
+    });
+
+    students.forEach(student => {
+        nodes += `
+            <circle cx="${leftX}" cy="${studentY[student]}" r="22"/>
+            <text x="${leftX}" y="${studentY[student] + 4}"
+                  text-anchor="middle">${escapeHTML(student)}</text>
+        `;
+    });
+
+    books.forEach(book => {
+        nodes += `
+            <circle cx="${rightX}" cy="${bookY[book]}" r="22"/>
+            <text x="${rightX}" y="${bookY[book] + 4}"
+                  text-anchor="middle">${escapeHTML(book)}</text>
+        `;
+    });
+
+    return `
+        <div style="overflow-x:auto">
+            <svg class="u3-diagram" viewBox="0 0 ${width} ${height}"
+                 role="img" aria-label="Student to book mapping diagram">
+                ${lines}
+                ${nodes}
+                <text x="${leftX}" y="18" text-anchor="middle">Students</text>
+                <text x="${rightX}" y="18" text-anchor="middle">Books</text>
+            </svg>
+        </div>
+    `;
+}
+
+// Create zero-one matrix
+function u3CreateMatrix(elements, relation) {
+    let html = `<table class="u3-matrix"><thead><tr><th>R</th>`;
+
+    elements.forEach(element => {
+        html += `<th>${escapeHTML(element)}</th>`;
+    });
+
+    html += `</tr></thead><tbody>`;
+
+    elements.forEach(a => {
+        html += `<tr><th>${escapeHTML(a)}</th>`;
+
+        elements.forEach(b => {
+            html += `<td>${u3HasPair(relation, a, b) ? 1 : 0}</td>`;
+        });
+
+        html += `</tr>`;
+    });
+
+    return html + `</tbody></table>`;
+}
+
+// Check relation properties
+function u3CheckProperties(elements, relation) {
+    const reflexive = elements.every(a =>
+        u3HasPair(relation, a, a)
+    );
+
+    const symmetric = relation.every(([a, b]) =>
+        u3HasPair(relation, b, a)
+    );
+
+    const antisymmetric = relation.every(([a, b]) =>
+        a === b || !u3HasPair(relation, b, a)
+    );
+
+    const transitive = relation.every(([a, b]) =>
+        relation.every(([c, d]) =>
+            b !== c || u3HasPair(relation, a, d)
+        )
+    );
+
+    return { reflexive, symmetric, antisymmetric, transitive };
+}
+
+// Create equivalence classes
+function u3EquivalenceClasses(elements, relation) {
+    const remaining = new Set(elements);
+    const classes = [];
+
+    while (remaining.size) {
+        const first = remaining.values().next().value;
+
+        const group = elements.filter(element =>
+            u3HasPair(relation, first, element)
+        );
+
+        group.forEach(element => remaining.delete(element));
+        classes.push(group);
+    }
+
+    return classes;
+}
+
+// Check one-to-one and onto mapping
+function u3CheckFunction(mapping, codomain) {
+    const domains = mapping.map(pair => pair[0]);
+    const values = mapping.map(pair => pair[1]);
+
+    const uniqueDomains = new Set(domains);
+    const uniqueValues = new Set(values);
+
+    const validFunction =
+        mapping.length > 0 &&
+        uniqueDomains.size === domains.length &&
+        values.every(value => codomain.includes(value));
+
+    const oneToOne =
+        validFunction &&
+        uniqueValues.size === values.length;
+
+    const onto =
+        validFunction &&
+        codomain.length > 0 &&
+        codomain.every(value => values.includes(value));
+
+    return {
+        validFunction,
+        oneToOne,
+        onto
+    };
+}
+
+// Create inverse mapping
+function u3Inverse(mapping) {
+    return mapping.map(([a, b]) => [b, a]);
+}
+
+// Create function composition G after F
+function u3Composition(f, g) {
+    const result = [];
+    const missing = [];
+
+    f.forEach(([a, b]) => {
+        const match = g.find(([input]) => input === b);
+
+        if (match) {
+            result.push([a, match[1]]);
+        } else {
+            missing.push(b);
+        }
+    });
+
+    return { result, missing };
+}
+
+// Create Hasse diagram for a partial order
+function u3CreateHasse(elements, relation) {
+
+    // Remove reflexive pairs
+    const strictPairs = relation.filter(([a, b]) => a !== b);
+
+    // Find cover relations
+    const covers = strictPairs.filter(([a, b]) =>
+        !elements.some(c =>
+            c !== a &&
+            c !== b &&
+            u3HasPair(relation, a, c) &&
+            u3HasPair(relation, c, b)
+        )
+    );
+
+    // Calculate levels using the longest predecessor chain
+    const levels = {};
+    const calculating = new Set();
+
+    function getLevel(element) {
+        if (levels[element] !== undefined) {
+            return levels[element];
+        }
+
+        if (calculating.has(element)) {
+            throw new Error("The relation contains a cycle and cannot form a Hasse diagram.");
+        }
+
+        calculating.add(element);
+
+        const predecessors = strictPairs
+            .filter(([a, b]) => b === element)
+            .map(([a]) => a);
+
+        let level = 0;
+
+        predecessors.forEach(previous => {
+            level = Math.max(level, getLevel(previous) + 1);
+        });
+
+        calculating.delete(element);
+        levels[element] = level;
+
+        return level;
+    }
+
+    elements.forEach(getLevel);
+
+    const grouped = {};
+
+    elements.forEach(element => {
+        const level = levels[element];
+
+        if (!grouped[level]) {
+            grouped[level] = [];
+        }
+
+        grouped[level].push(element);
+    });
+
+    const maximumLevel = Math.max(0, ...Object.values(levels));
+    const height = Math.max(200, (maximumLevel + 2) * 85);
+    const width = 650;
+
+    const positions = {};
+
+    Object.entries(grouped).forEach(([level, group]) => {
+        group.forEach((element, index) => {
+            positions[element] = {
+                x: 100 + (index + 1) * 450 / (group.length + 1),
+                y: height - 45 - Number(level) * 75
+            };
+        });
+    });
+
+    let lines = "";
+    let nodes = "";
+
+    covers.forEach(([a, b]) => {
+        const p1 = positions[a];
+        const p2 = positions[b];
+
+        lines += `
+            <line x1="${p1.x}" y1="${p1.y - 17}"
+                  x2="${p2.x}" y2="${p2.y + 17}"/>
+        `;
+    });
+
+    elements.forEach(element => {
+        const p = positions[element];
+
+        nodes += `
+            <circle cx="${p.x}" cy="${p.y}" r="19"/>
+            <text x="${p.x}" y="${p.y + 4}"
+                  text-anchor="middle">
+                ${escapeHTML(element)}
+            </text>
+        `;
+    });
+
+    return `
+        <div style="overflow-x:auto">
+            <svg class="u3-diagram"
+                 viewBox="0 0 ${width} ${height}"
+                 role="img"
+                 aria-label="Hasse diagram">
+                ${lines}
+                ${nodes}
+            </svg>
+        </div>
+    `;
+}
+
+// MAIN UNIT 3 ANALYSIS
+function analyzeUnit3() {
+    const output = document.getElementById("u3Output");
+
+    try {
+        const students = u3ReadSet("u3Students");
+        const books = u3ReadSet("u3Books");
+        const borrowing = u3ReadPairs("u3Borrowing");
+
+        const elements = u3ReadSet("u3Set");
+        const relation = u3ReadPairs("u3Relation");
+
+        const f = u3ReadPairs("u3FunctionF");
+        const g = u3ReadPairs("u3FunctionG");
+
+        if (!students.length || !books.length || !elements.length) {
+            throw new Error(
+                "Please enter students, books and set elements."
+            );
+        }
+
+        if (students.length > 15 || books.length > 15 ||
+            elements.length > 15) {
+            throw new Error("Enter a maximum of 15 elements in each set.");
+        }
+
+        if (borrowing.some(([a, b]) =>
+            !students.includes(a) || !books.includes(b)
+        )) {
+            throw new Error("Borrowing pairs must use the entered student and book names.");
+        }
+
+        if (relation.some(([a, b]) =>
+            !elements.includes(a) || !elements.includes(b)
+        )) {
+            throw new Error("Relation pairs must contain elements from your selected set.");
+        }
+
+        const product = u3CartesianProduct(students, books);
+        const properties = u3CheckProperties(elements, relation);
+
+        const isEquivalence =
+            properties.reflexive &&
+            properties.symmetric &&
+            properties.transitive;
+
+        const isPartialOrder =
+            properties.reflexive &&
+            properties.antisymmetric &&
+            properties.transitive;
+
+        const fCheck = u3CheckFunction(f, books);
+        const inverse = fCheck.oneToOne && fCheck.onto
+            ? u3Inverse(f) : [];
+
+        const composition = u3Composition(f, g);
+
+        const pairText = pairs => pairs.length
+            ? pairs.map(([a, b]) =>
+                `(${escapeHTML(a)}, ${escapeHTML(b)})`
+            ).join(", ")
+            : "No pairs entered.";
+
+        const propertyHTML = Object.entries(properties).map(([key, value]) => `
+            <div class="u3-property">
+                ${key.charAt(0).toUpperCase() + key.slice(1)}:
+                ${value ? "✓ Yes" : "✗ No"}
+            </div>
+        `).join("");
+
+        const cartesianHTML = product.map(([a, b]) =>
+            `(${escapeHTML(a)}, ${escapeHTML(b)})`
+        ).join(", ");
+
+        let functionHTML = `
+            <p><strong>F is a valid function:</strong>
+            ${fCheck.validFunction ? "Yes" : "No"}</p>
+            <p><strong>One-to-one:</strong>
+            ${fCheck.oneToOne ? "Yes" : "No"}</p>
+            <p><strong>Onto (codomain = entered books):</strong>
+            ${fCheck.onto ? "Yes" : "No"}</p>
+            <p><strong>Inverse function:</strong>
+            ${inverse.length ? pairText(inverse) : "Does not exist as a function; F must be bijective."}</p>
+            <p><strong>Composition G ∘ F:</strong>
+            ${composition.result.length ? pairText(composition.result) : "No composition pairs available."}</p>
+            ${composition.missing.length
+                ? `<p>G has no mapping for: ${composition.missing.map(escapeHTML).join(", ")}</p>`
+                : ""}
+        `;
+
+        let equivalenceHTML = isEquivalence
+            ? `<p><strong>Equivalence classes:</strong></p>` +
+              u3EquivalenceClasses(elements, relation).map(group =>
+                `<p>{${group.map(escapeHTML).join(", ")}}</p>`
+              ).join("") +
+              `<p><strong>Partition:</strong> The equivalence classes form a partition of the set.</p>`
+            : `<p>The selected relation is not an equivalence relation, so equivalence classes and a partition are not displayed.</p>`;
+
+        let hasseHTML = isPartialOrder
+            ? u3CreateHasse(elements, relation)
+            : `<p>The selected relation is not a partial order. A Hasse diagram cannot be displayed.</p>`;
+
+        output.className = "math-output show";
+
+        output.innerHTML = `
+            ${u3Section(
+                "Cartesian Product (Students × Books)",
+                `<p>${cartesianHTML}</p>
+                 <p><strong>Total ordered pairs:</strong> ${product.length}</p>`
+            )}
+
+            ${u3Section(
+                "Borrowing Relation",
+                `<p>${pairText(borrowing)}</p>
+                 ${u3CreateMappingDiagram(students, books, borrowing)}`
+            )}
+
+            ${u3Section(
+                "Function Mapping",
+                functionHTML
+            )}
+
+            ${u3Section(
+                "Zero-One Matrix",
+                u3CreateMatrix(elements, relation)
+            )}
+
+            ${u3Section(
+                "Relation Property Checks",
+                `<div class="u3-property-list">${propertyHTML}</div>`
+            )}
+
+            ${u3Section(
+                "Equivalence Classes and Partitions",
+                equivalenceHTML
+            )}
+
+            ${u3Section(
+                "Hasse Diagram",
+                hasseHTML
+            )}
+        `;
+
+    } catch(error) {
+        output.className = "math-output show";
+        output.innerHTML = `
+            <h4>Check Your Input</h4>
+            <p>${escapeHTML(error.message)}</p>
+        `;
+    }
+}
+
+/* ==========================================
+   UNIT 3 - SMART LIBRARY FUNCTIONALITY
+   ========================================== */
+
+// Get borrowing records of the logged-in student
+function getMyUnit3Borrowings() {
+    if (!currentUser || currentUser.user_type === "admin") {
+        return [];
+    }
+
+    const myName = String(
+        currentUser.full_name || currentUser.name || ""
+    ).trim().toLowerCase();
+
+    return allBorrowings.filter(record => {
+        const borrower = String(record.borrower_name || "")
+            .trim().toLowerCase();
+
+        return borrower === myName;
+    });
+}
+
+
+// Create a reusable book card
+function createUnit3BookCard(book, showDetailsButton = true) {
+    const available = Number(book.available) === 1;
+
+    return `
+        <article class="u3-result-book">
+            <h4>${escapeHTML(book.title)}</h4>
+            <p>Author: ${escapeHTML(book.author)}</p>
+            <p>Category: ${escapeHTML(book.category || "General")}</p>
+            <p>
+                Availability:
+                <strong>${available ? "Available" : "Currently Issued"}</strong>
+            </p>
+            ${showDetailsButton ? `
+                <button class="small-btn"
+                    onclick="selectUnit3Book(${Number(book.id)})">
+                    View Details
+                </button>
+            ` : ""}
+        </article>
+    `;
+}
+
+
+// Fill the book details dropdown
+function updateUnit3BookOptions() {
+    const select = document.getElementById("u3DetailsBook");
+
+    if (!select) return;
+
+    const previousValue = select.value;
+
+    select.innerHTML = '<option value="">Select a book</option>' +
+        allBooks.map(book => `
+            <option value="${Number(book.id)}">
+                ${escapeHTML(book.title)}
+            </option>
+        `).join("");
+
+    if (allBooks.some(book => String(book.id) === previousValue)) {
+        select.value = previousValue;
+    }
+}
+
+
+// SMART BOOK AVAILABILITY
+// SMART BOOK AVAILABILITY
+function showUnit3Availability() {
+    const search = document.getElementById("u3BookSearch");
+    const filter = document.getElementById("u3AvailabilityFilter");
+    const output = document.getElementById("u3AvailabilityResults");
+
+    if (!search || !filter || !output) return;
+
+    const query = search.value.trim().toLowerCase();
+
+    // Do not display books before the student searches
+    if (!query) {
+        output.innerHTML =
+            '<p class="u3-feature-empty">Search for a book title or author to view matching books.</p>';
+        return;
+    }
+
+    const results = allBooks.filter(book => {
+        const title = String(book.title || "").toLowerCase();
+        const author = String(book.author || "").toLowerCase();
+        const available = Number(book.available) === 1;
+
+        const matchesSearch =
+            title.includes(query) || author.includes(query);
+
+        const matchesStatus =
+            filter.value === "all" ||
+            (filter.value === "available" && available) ||
+            (filter.value === "issued" && !available);
+
+        return matchesSearch && matchesStatus;
+    });
+
+    output.innerHTML = results.length
+        ? results.map(book => createUnit3BookCard(book)).join("")
+        : '<p class="u3-feature-empty">No matching books found.</p>';
+}
+
+
+// BORROWING HISTORY
+function showUnit3History() {
+    const output = document.getElementById("u3HistoryResults");
+
+    if (!output) return;
+
+    if (!currentUser || currentUser.user_type === "admin") {
+        output.innerHTML =
+            '<p class="u3-feature-empty">Borrowing history is available in student accounts.</p>';
+        return;
+    }
+
+    const records = getMyUnit3Borrowings();
+
+    if (!records.length) {
+        output.innerHTML =
+            '<p class="u3-feature-empty">You have no borrowing records yet.</p>';
+        return;
+    }
+
+    output.innerHTML = records.map(record => `
+        <article class="u3-result-book">
+            <h4>${escapeHTML(record.title || "Library Book")}</h4>
+            <p>Status: ${escapeHTML(record.status || "Unavailable")}</p>
+            <p>Issue date: ${escapeHTML(
+                record.issued_at || record.issue_date || "Not available"
+            )}</p>
+            <p>Return date: ${escapeHTML(
+                record.returned_at || record.return_date || "Not available"
+            )}</p>
+        </article>
+    `).join("");
+}
+
+
+// PERSONALIZED BOOK RECOMMENDATIONS
+function showUnit3Recommendations() {
+    const output = document.getElementById("u3RecommendationResults");
+
+    if (!output) return;
+
+    if (!currentUser || currentUser.user_type === "admin") {
+        output.innerHTML =
+            '<p class="u3-feature-empty">Recommendations are available in student accounts.</p>';
+        return;
+    }
+
+    const records = getMyUnit3Borrowings();
+    const borrowedCategories = new Set();
+
+    records.forEach(record => {
+        const matchingBook = allBooks.find(book =>
+            Number(book.id) === Number(record.book_id) ||
+            String(book.title).toLowerCase() ===
+                String(record.title || "").toLowerCase()
+        );
+
+        if (matchingBook) {
+            borrowedCategories.add(
+                String(matchingBook.category || "General").toLowerCase()
+            );
+        }
+    });
+
+    let recommendations = allBooks.filter(book =>
+        Number(book.available) === 1 &&
+        borrowedCategories.has(
+            String(book.category || "General").toLowerCase()
+        ) &&
+        !records.some(record =>
+            Number(record.book_id) === Number(book.id)
+        )
+    );
+
+    if (!recommendations.length) {
+        recommendations = allBooks.filter(book =>
+            Number(book.available) === 1
+        );
+    }
+
+    if (!recommendations.length) {
+        output.innerHTML =
+            '<p class="u3-feature-empty">No available recommendations at the moment.</p>';
+        return;
+    }
+
+    output.innerHTML = recommendations.slice(0, 6).map(book =>
+        createUnit3BookCard(book)
+    ).join("");
+}
+
+
+// SELECT BOOK FROM A BOOK CARD
+function selectUnit3Book(bookId) {
+    const select = document.getElementById("u3DetailsBook");
+
+    if (!select) return;
+
+    select.value = String(bookId);
+    showUnit3BookDetails();
+
+    document.getElementById("u3DetailsResults")
+        .scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+
+// BOOK DETAILS
+function showUnit3BookDetails() {
+    const bookId = document.getElementById("u3DetailsBook").value;
+    const output = document.getElementById("u3DetailsResults");
+
+    if (!bookId) {
+        output.innerHTML =
+            '<p class="u3-feature-empty">Please select a book.</p>';
+        return;
+    }
+
+    const book = allBooks.find(item =>
+        Number(item.id) === Number(bookId)
+    );
+
+    if (!book) {
+        output.innerHTML =
+            '<p class="u3-feature-empty">Book details could not be found.</p>';
+        return;
+    }
+
+    output.innerHTML = `
+        <article class="u3-result-book">
+            <h4>${escapeHTML(book.title)}</h4>
+            <p>Book ID: ${escapeHTML(book.id)}</p>
+            <p>Author: ${escapeHTML(book.author)}</p>
+            <p>Category: ${escapeHTML(book.category || "General")}</p>
+            <p>
+                Availability:
+                <strong>
+                    ${Number(book.available) === 1
+                        ? "Available"
+                        : "Currently Issued"}
+                </strong>
+            </p>
+        </article>
+    `;
+}
+
+
+// CATEGORY BROWSING
+function showUnit3Category(category) {
+    const output = document.getElementById("u3CategoryResults");
+
+    const books = allBooks.filter(book =>
+        String(book.category || "General").toLowerCase() ===
+        category.toLowerCase()
+    );
+
+    output.innerHTML = `
+        <h4 style="color:var(--plum);margin-bottom:12px">
+            ${escapeHTML(category)}
+        </h4>
+        ${
+            books.length
+                ? books.map(book => createUnit3BookCard(book)).join("")
+                : '<p class="u3-feature-empty">No books found in this category.</p>'
+        }
+    `;
+}
+
+
+// DISPLAY AVAILABLE CATEGORIES
+function updateUnit3Categories() {
+    const container = document.getElementById("u3CategoryButtons");
+
+    if (!container) return;
+
+    const categories = [...new Set(
+        allBooks.map(book =>
+            String(book.category || "General").trim()
+        )
+    )].sort((a, b) => a.localeCompare(b));
+
+    if (!categories.length) {
+        container.innerHTML =
+            '<p class="u3-feature-empty">No categories available.</p>';
+        return;
+    }
+
+    container.innerHTML = categories.map(category => `
+        <button type="button"
+            onclick="showUnit3Category('${escapeHTML(category).replace(/'/g, '&#39;')}')">
+            ${escapeHTML(category)}
+        </button>
+    `).join("");
+}
+
+
+// INITIALIZE UNIT 3
+function initializeUnit3() {
+    updateUnit3BookOptions();
+    updateUnit3Categories();
+    showUnit3Availability();
+}
+
+
+// UNIT 3 SEARCH EVENTS
+const u3SearchInput = document.getElementById("u3BookSearch");
+const u3FilterInput = document.getElementById("u3AvailabilityFilter");
+
+if (u3SearchInput) {
+    u3SearchInput.addEventListener("input", showUnit3Availability);
+}
+
+if (u3FilterInput) {
+    u3FilterInput.addEventListener("change", showUnit3Availability);
+}
+
+
+
+/* ==========================================
+   UNIT 4 - RECURRENCE RELATIONS
+   ========================================== */
+
+
+// COMMON INPUT VALIDATION
+
+function u4GetNumber(id, label, min, max) {
+
+    const raw = document.getElementById(id).value.trim();
+
+    if (raw === "") {
+        throw new Error("Please enter " + label + ".");
+    }
+
+    const value = Number(raw);
+
+    if (
+        !Number.isFinite(value) ||
+        !Number.isInteger(value) ||
+        value < min ||
+        value > max
+    ) {
+        throw new Error(
+            label + " must be a whole number between " +
+            min + " and " + max + "."
+        );
+    }
+
+    return value;
+}
+
+
+function u4GetDecimal(id, label, min, max) {
+
+    const raw = document.getElementById(id).value.trim();
+
+    if (raw === "") {
+        throw new Error("Please enter " + label + ".");
+    }
+
+    const value = Number(raw);
+
+    if (
+        !Number.isFinite(value) ||
+        value < min ||
+        value > max
+    ) {
+        throw new Error(
+            "Enter a valid value for " + label +
+            " between " + min + " and " + max + "."
+        );
+    }
+
+    return value;
+}
+
+
+// FORMAT VALUES
+
+function u4FormatValue(value) {
+
+    if (Math.abs(value) < 0.0000001) {
+        value = 0;
+    }
+
+    return Number(value.toFixed(4)).toString();
+}
+
+
+// DISPLAY OUTPUT
+
+function showU4Output(id, html) {
+
+    const output = document.getElementById(id);
+
+    output.className = "u4-output show";
+    output.innerHTML = html;
+}
+
+
+// DISPLAY SEQUENCE
+
+function createU4Sequence(values, label) {
+
+    return `
+        <div class="u4-sequence">
+            ${values.map((value, index) => `
+                <span>
+                    ${label}(${index}) = ${u4FormatValue(value)}
+                </span>
+            `).join("")}
+        </div>
+    `;
+}
+
+
+// CREATE RESULTS TABLE
+
+function createU4Table(values, heading, label) {
+
+    return `
+        <div class="u4-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>${label}</th>
+                        <th>${heading}</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${values.map((value, index) => `
+                        <tr>
+                            <td>${index}</td>
+                            <td>${u4FormatValue(value)}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+
+// LINE CHART
+
+function createU4LineChart(values, title, xLabel) {
+
+    const width = 800;
+    const height = 320;
+
+    const left = 75;
+    const right = 30;
+    const top = 30;
+    const bottom = 60;
+
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    const minimum = Math.min(0, ...values);
+    const maximum = Math.max(0, ...values);
+
+    let range = maximum - minimum;
+
+    if (range === 0) {
+        range = 1;
+    }
+
+    const yMinimum = minimum - range * 0.1;
+    const yMaximum = maximum + range * 0.1;
+
+    const points = values.map((value, index) => {
+
+        const x = left +
+            (values.length === 1
+                ? plotWidth / 2
+                : index * plotWidth / (values.length - 1));
+
+        const y = top + plotHeight -
+            ((value - yMinimum) / (yMaximum - yMinimum))
+            * plotHeight;
+
+        return { x, y, value, index };
+    });
+
+    let grid = "";
+
+    for (let i = 0; i <= 4; i++) {
+
+        const value = yMinimum +
+            (yMaximum - yMinimum) * i / 4;
+
+        const y = top + plotHeight -
+            ((value - yMinimum) / (yMaximum - yMinimum))
+            * plotHeight;
+
+        grid += `
+            <line
+                x1="${left}" y1="${y}"
+                x2="${width - right}" y2="${y}"
+                class="u4-chart-grid"
+            />
+
+            <text
+                x="${left - 10}" y="${y + 4}"
+                text-anchor="end"
+                class="u4-chart-label"
+            >
+                ${u4FormatValue(value)}
+            </text>
+        `;
+    }
+
+    const linePoints = points.map(point =>
+        `${point.x},${point.y}`
+    ).join(" ");
+
+    const markers = points.map(point => {
+
+        const showIndex =
+            values.length <= 15 ||
+            point.index % Math.ceil(values.length / 10) === 0 ||
+            point.index === values.length - 1;
+
+        return `
+            <circle
+                cx="${point.x}"
+                cy="${point.y}"
+                r="4"
+                class="u4-chart-point"
+            >
+                <title>
+                    ${xLabel} ${point.index}: ${u4FormatValue(point.value)}
+                </title>
+            </circle>
+
+            ${values.length <= 15 ? `
+                <text
+                    x="${point.x}"
+                    y="${point.y - 12}"
+                    text-anchor="middle"
+                    class="u4-chart-label"
+                >
+                    ${u4FormatValue(point.value)}
+                </text>
+            ` : ""}
+
+            ${showIndex ? `
+                <text
+                    x="${point.x}"
+                    y="${top + plotHeight + 22}"
+                    text-anchor="middle"
+                    class="u4-chart-label"
+                >
+                    ${point.index}
+                </text>
+            ` : ""}
+        `;
+    }).join("");
+
+    return `
+        <div class="u4-chart">
+
+            <h4>${title}</h4>
+
+            <svg
+                viewBox="0 0 ${width} ${height}"
+                role="img"
+                aria-label="${title} line chart"
+            >
+
+                ${grid}
+
+                <line
+                    x1="${left}" y1="${top}"
+                    x2="${left}" y2="${top + plotHeight}"
+                    stroke="#8e7a9e"
+                    stroke-width="1.5"
+                />
+
+                <line
+                    x1="${left}" y1="${top + plotHeight}"
+                    x2="${width - right}" y2="${top + plotHeight}"
+                    stroke="#8e7a9e"
+                    stroke-width="1.5"
+                />
+
+                <polyline
+                    points="${linePoints}"
+                    class="u4-chart-line"
+                />
+
+                ${markers}
+
+                <text
+                    x="${left + plotWidth / 2}"
+                    y="${height - 10}"
+                    text-anchor="middle"
+                    class="u4-chart-label"
+                >
+                    ${xLabel}
+                </text>
+
+            </svg>
+        </div>
+    `;
+}
+
+
+// DISPLAY COMMON RESULTS
+
+function displayU4Results(
+    outputId,
+    title,
+    values,
+    valueHeading,
+    indexLabel,
+    chartTitle
+) {
+
+    showU4Output(outputId, `
+
+        <h4>${title}</h4>
+
+        <p><strong>Generated Sequence</strong></p>
+
+        ${createU4Sequence(values, indexLabel)}
+
+        <h4>Results Table</h4>
+
+        ${createU4Table(values, valueHeading, indexLabel)}
+
+        ${createU4LineChart(
+            values,
+            chartTitle,
+            indexLabel
+        )}
+
+    `);
+}
+
+
+
+// ==========================================
+// UNIT 4 - FIRST ORDER RECURRENCE
+// ==========================================
+
+
+
+function u4ToggleFirstMode() {
+    const mode = document.getElementById("u4FirstMode").value;
+
+    const coefficientInputs =
+        document.getElementById("u4FirstCoefficientInputs");
+
+    const functionInputs =
+        document.getElementById("u4FirstFunctionInputs");
+
+    if (mode === "homogeneous") {
+        coefficientInputs.style.display = "grid";
+        functionInputs.style.display = "none";
+    } else {
+        coefficientInputs.style.display = "grid";
+        functionInputs.style.display = "block";
+    }
+
+    document.getElementById("u4FirstResult").classList.remove("show");
+}
+
+function u4Number(id, label) {
+    const input = document.getElementById(id);
+    const value = Number(input.value);
+
+    if (input.value.trim() === "" || !Number.isFinite(value)) {
+        throw new Error("Please enter a valid " + label + ".");
+    }
+
+    return value;
+}
+
+function u4Format(value) {
+    if (Object.is(value, -0) || Math.abs(value) < 1e-12) {
+        return "0";
+    }
+
+    return Number(value.toPrecision(10)).toString();
+}
+
+function u4Display(id, html) {
+    const output = document.getElementById(id);
+    output.innerHTML = html;
+    output.classList.add("show");
+}
+
+function u4EscapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+
+
+function u4SolveFirstOrder() {
+    try {
+        const mode = document.getElementById("u4FirstMode").value;
+        const k = u4Number("u4FirstIndex", "known term index");
+        const initial = u4Number("u4FirstInitial", "known term value");
+
+        if (!Number.isInteger(k) || k < 0) {
+            throw new Error("Known term index must be a non-negative integer.");
+        }
+
+        if (mode === "variable") {
+            let answer;
+
+        if (k === 0 && initial === 1) {
+            answer = "aₙ = n!";
+        } else {
+        answer =
+            `aₙ = ${u4Format(initial)} × (n! / ${k}!)`;
+        }
+
+    u4Display("u4FirstResult", answer);
+    return;
+}
+
+        const p = u4Number("u4FirstP", "coefficient p");
+
+        if (mode === "homogeneous") {
+            if (p === 0 && k > 0) {
+                throw new Error("Cannot simplify this case into C × pⁿ.");
+            }
+
+            const constant = p === 0
+                ? initial
+                : initial / Math.pow(p, k);
+
+            const answer =
+                `aₙ = ${u4Format(constant)} × (${u4Format(p)})<sup>n</sup>`;
+
+            u4Display("u4FirstResult", answer);
+            return;
+        }
+
+        const f = document.getElementById("u4FirstFunction").value.trim();
+
+        if (!f) {
+            throw new Error("Please enter the function f(n).");
+        }
+
+        // Supports f(n) = q × r^n
+        const match = f.match(
+    /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*\*?\s*\(?\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*\^\s*n\s*\)?$/i
+);
+
+        if (!match) {
+            throw new Error(
+                "Currently enter f(n) in the form q*r^n, for example 5*3^n."
+            );
+        }
+
+        const q = Number(match[1]);
+        const r = Number(match[2]);
+
+        if (p === 0 || r === 0) {
+            throw new Error("This calculator currently requires non-zero p and exponential base r.");
+        }
+
+        let answer;
+
+        if (Math.abs(p - r) < 1e-10) {
+            const constant =
+                initial / Math.pow(p, k) - q * k;
+
+            const sign = constant < 0 ? " − " : " + ";
+
+            answer =
+                `aₙ = (${u4Format(q)}n${sign}` +
+                `${u4Format(Math.abs(constant))})` +
+                ` × (${u4Format(r)})<sup>n</sup>`;
+        } else {
+            const cp =
+                initial / Math.pow(p, k) +
+                (q * Math.pow(r, k + 1)) /
+                (Math.pow(p, k) * (p - r));
+
+            const cr = -(q * r) / (p - r);
+
+            const sign = cr < 0 ? " − " : " + ";
+
+            answer =
+                `aₙ = ${u4Format(cp)}(${u4Format(p)})<sup>n</sup>` +
+                `${sign}${u4Format(Math.abs(cr))}` +
+                `(${u4Format(r)})<sup>n</sup>`;
+        }
+
+        u4Display("u4FirstResult", answer);
+
+    } catch (error) {
+        u4Display("u4FirstResult", u4EscapeHTML(error.message));
+    }
+}
+
+// ==========================================
+// UNIT 4 - SECOND ORDER RECURRENCE
+// ==========================================
+
+
+function u4SolveSecondOrder() {
+    try {
+        const A = u4Number("u4CoeffA", "coefficient A");
+        const B = u4Number("u4CoeffB", "coefficient B");
+        const C = u4Number("u4CoeffC", "coefficient C");
+        const a0 = u4Number("u4InitialA0", "initial value a0");
+        const a1 = u4Number("u4InitialA1", "initial value a1");
+
+        if (A === 0) {
+            throw new Error("Coefficient A must not be zero.");
+        }
+
+        const D = B * B - 4 * A * C;
+        const tolerance = 1e-10;
+        let answer = "";
+
+        function formatTerm(value, root) {
+            if (Math.abs(value) < tolerance) return "";
+
+            const coefficient =
+                Math.abs(Math.abs(value) - 1) < tolerance
+                    ? ""
+                    : u4Format(Math.abs(value));
+
+            const sign = value < 0 ? "−" : "";
+
+            return `${sign}${coefficient}(${u4Format(root)})<sup>n</sup>`;
+        }
+
+        function joinTerm(value, root) {
+            if (Math.abs(value) < tolerance) return "";
+
+            const sign = value < 0 ? " − " : " + ";
+            const coefficient =
+                Math.abs(Math.abs(value) - 1) < tolerance
+                    ? ""
+                    : u4Format(Math.abs(value));
+
+            return `${sign}${coefficient}(${u4Format(root)})<sup>n</sup>`;
+        }
+
+        if (D > tolerance) {
+            // Distinct real roots
+            const r1 = (-B + Math.sqrt(D)) / (2 * A);
+            const r2 = (-B - Math.sqrt(D)) / (2 * A);
+
+            const c1 = (a1 - a0 * r2) / (r1 - r2);
+            const c2 = a0 - c1;
+
+            answer = formatTerm(c1, r1) + joinTerm(c2, r2);
+
+            if (!answer) answer = "aₙ = 0";
+            else answer = "aₙ = " + answer;
+        }
+
+        else if (Math.abs(D) <= tolerance) {
+            // Repeated real root
+            const r = -B / (2 * A);
+
+            if (Math.abs(r) < tolerance) {
+                answer =
+                    `a₀ = ${u4Format(a0)}, ` +
+                    `a₁ = ${u4Format(a1)}, ` +
+                    `aₙ = 0 for n ≥ 2`;
+            } else {
+                const c1 = a0;
+                const c2 = a1 / r - a0;
+
+                answer =
+                    `aₙ = (${u4Format(c1)} ` +
+                    `${c2 < 0 ? "−" : "+"} ` +
+                    `${u4Format(Math.abs(c2))}n)` +
+                    `(${u4Format(r)})<sup>n</sup>`;
+            }
+        }
+
+        else {
+            // Complex conjugate roots
+            const real = -B / (2 * A);
+            const imaginary = Math.sqrt(-D) / (2 * Math.abs(A));
+
+            const rho = Math.hypot(real, imaginary);
+            const theta = Math.atan2(imaginary, real);
+
+            if (rho < tolerance || Math.abs(Math.sin(theta)) < tolerance) {
+                throw new Error("This recurrence requires a special case.");
+            }
+
+            const c1 = a0;
+            const c2 =
+                (a1 / rho - a0 * Math.cos(theta)) /
+                Math.sin(theta);
+
+            answer =
+                `aₙ = (${u4Format(rho)})<sup>n</sup> ` +
+                `[${u4Format(c1)} cos(${u4Format(theta)}n) ` +
+                `${c2 < 0 ? "−" : "+"} ` +
+                `${u4Format(Math.abs(c2))} sin(${u4Format(theta)}n)]`;
+        }
+
+        u4Display("u4SecondResult", answer);
+
+    } catch (error) {
+        u4Display("u4SecondResult", error.message);
+    }
+}
+
+
+// END UNIT 4
+
+// ==========================================
+// UNIT 4 - RECURRENCE RELATIONS
+// Updated first-order and second-order solvers
+// ==========================================
+
+function u4FormatNumber(value) {
+    if (Math.abs(value) < 1e-10) return "0";
+    if (Math.abs(value - Math.round(value)) < 1e-10) {
+        return String(Math.round(value));
+    }
+    return Number(value.toFixed(8)).toString();
+}
+
+function u4EscapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+function u4ShowResult(elementId, html, isError = false) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    element.innerHTML = html;
+    element.style.display = "block";
+    element.style.color = isError ? "#dc3545" : "";
+}
+
+function u4ClearResult(elementId) {
+    const element = document.getElementById(elementId);
+    if (element) {
+        element.innerHTML = "";
+        element.style.display = "none";
+    }
+}
+
+// ------------------------------------------
+// FIRST-ORDER MODE
+// ------------------------------------------
+
+function u4ToggleFirstMode() {
+    const mode = document.getElementById("u4FirstMode").value;
+
+    const coefficientInputs =
+        document.getElementById("u4FirstCoefficientInputs");
+
+    const functionInputs =
+        document.getElementById("u4FirstFunctionInputs");
+
+    if (mode === "variable") {
+        coefficientInputs.style.display = "none";
+        functionInputs.style.display = "none";
+    } else if (mode === "homogeneous") {
+        coefficientInputs.style.display = "grid";
+        functionInputs.style.display = "none";
+    } else {
+        coefficientInputs.style.display = "grid";
+        functionInputs.style.display = "block";
+    }
+
+    document.getElementById("u4FirstResult").classList.remove("show");
+}
+
+
+
+// ------------------------------------------
+// SECOND-ORDER SOLVER
+// ------------------------------------------
+
+function u4SolveSecondOrder() {
+    const A = Number(document.getElementById("u4CoeffA").value);
+    const B = Number(document.getElementById("u4CoeffB").value);
+    const C = Number(document.getElementById("u4CoeffC").value);
+    const a0 = Number(document.getElementById("u4InitialA0").value);
+    const a1 = Number(document.getElementById("u4InitialA1").value);
+
+    if (![A, B, C, a0, a1].every(Number.isFinite) || A === 0) {
+        u4ShowResult(
+            "u4SecondResult",
+            "Enter valid coefficients and initial values. Coefficient A must not be zero.",
+            true
+        );
+        return;
+    }
+
+    const discriminant = B * B - 4 * A * C;
+    const tolerance = 1e-10;
+
+    let answer = "";
+
+    // --------------------------------------
+    // DISTINCT REAL ROOTS
+    // --------------------------------------
+
+    if (discriminant > tolerance) {
+        const root1 = (-B + Math.sqrt(discriminant)) / (2 * A);
+        const root2 = (-B - Math.sqrt(discriminant)) / (2 * A);
+
+        const constant1 =
+            (a1 - a0 * root2) / (root1 - root2);
+
+        const constant2 = a0 - constant1;
+
+        answer =
+            u4RealTerm(constant1, root1) +
+            u4JoinTerm(constant2, root2);
+    }
+
+    // --------------------------------------
+    // REPEATED REAL ROOT
+    // --------------------------------------
+
+    else if (Math.abs(discriminant) <= tolerance) {
+        const root = -B / (2 * A);
+
+        if (Math.abs(root) <= tolerance) {
+            answer =
+                `a₀ = ${u4FormatNumber(a0)}, ` +
+                `a₁ = ${u4FormatNumber(a1)}, ` +
+                `aₙ = 0 for n ≥ 2`;
+        } else {
+            const constant1 = a0;
+            const constant2 = (a1 / root) - a0;
+
+            answer =
+                `aₙ = (${u4FormatNumber(constant1)} ` +
+                `${u4SignedNumber(constant2)}n)` +
+                `(${u4FormatNumber(root)})<sup>n</sup>`;
+        }
+    }
+
+    // --------------------------------------
+    // COMPLEX CONJUGATE ROOTS
+    // --------------------------------------
+
+    else {
+        const realPart = -B / (2 * A);
+        const imaginaryPart =
+            Math.sqrt(-discriminant) / (2 * Math.abs(A));
+
+        const magnitude =
+            Math.sqrt(realPart * realPart +
+                      imaginaryPart * imaginaryPart);
+
+        const theta = Math.atan2(imaginaryPart, realPart);
+
+        const constant1 = a0;
+        const sineValue = Math.sin(theta);
+
+        if (Math.abs(sineValue) < tolerance ||
+            magnitude < tolerance) {
+            u4ShowResult(
+                "u4SecondResult",
+                "These values require a special degenerate-root case and cannot be represented by the standard complex-root formula.",
+                true
+            );
+            return;
+        }
+
+        const constant2 =
+            (a1 / magnitude -
+             a0 * Math.cos(theta)) / sineValue;
+
+        answer =
+            `aₙ = (${u4FormatNumber(magnitude)})<sup>n</sup> ` +
+            `[${u4FormatNumber(constant1)} cos(${u4FormatNumber(theta)}n) ` +
+            `${u4SignedNumber(constant2)} sin(${u4FormatNumber(theta)}n)]`;
+    }
+
+    u4ShowResult(
+        "u4SecondResult",
+        `<div class="u4-final-answer">${answer}</div>`
+    );
+}
+
+// ------------------------------------------
+// SECOND-ORDER FORMATTING HELPERS
+// ------------------------------------------
+
+function u4RealTerm(constant, root) {
+    if (Math.abs(constant) < 1e-10) return "";
+
+    const coefficient =
+        Math.abs(Math.abs(constant) - 1) < 1e-10
+            ? ""
+            : u4FormatNumber(Math.abs(constant));
+
+    const sign = constant < 0 ? "−" : "";
+
+    return `${sign}${coefficient}(${u4FormatNumber(root)})<sup>n</sup>`;
+}
+
+function u4JoinTerm(constant, root) {
+    if (Math.abs(constant) < 1e-10) return "";
+
+    const sign = constant < 0 ? " − " : " + ";
+    const coefficient =
+        Math.abs(Math.abs(constant) - 1) < 1e-10
+            ? ""
+            : u4FormatNumber(Math.abs(constant));
+
+    return `${sign}${coefficient}(${u4FormatNumber(root)})<sup>n</sup>`;
+}
+
+function u4SignedNumber(value) {
+    return value < 0
+        ? `− ${u4FormatNumber(Math.abs(value))}`
+        : `+ ${u4FormatNumber(value)}`;
+}
+
+// Set the initial first-order display correctly.
+u4ToggleFirstMode();
+
+
+// START APPLICATION
+loadUser();
+</script>
+</body>
+</html>

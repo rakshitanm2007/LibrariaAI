@@ -1,0 +1,302 @@
+[
+    {
+        "id": 2,
+        "title": "Wings Of Fire",
+        "author": "Dr.A.P.J.Abdual Kalam"
+    },
+    {
+        "id": 3,
+        "title": "Python Programming",
+        "author": "Reema Thareja"
+    },
+    {
+        "id": 4,
+        "title": "Java: The Complete Reference",
+        "author": "Herbert Schildt"
+    },
+    {
+        "id": 5,
+        "title": "C Programming",
+        "author": "E. Balagurusamy"
+    },
+    {
+        "id": 6,
+        "title": "Data Structures Using C",
+        "author": "Reema Thareja"
+    },
+    {
+        "id": 7,
+        "title": "Computer Organization and Architecture",
+        "author": "William Stallings"
+    },
+    {
+        "id": 8,
+        "title": "Operating System Concepts",
+        "author": "Abraham Silberschatz"
+    },
+    {
+        "id": 9,
+        "title": "Database System Concepts",
+        "author": "Abraham Silberschatz"
+    },
+    {
+        "id": 10,
+        "title": "Introduction to Algorithms",
+        "author": "Thomas H. Cormen"
+    },
+    {
+        "id": 11,
+        "title": "Artificial Intelligence: A Modern Approach",
+        "author": "Stuart Russell"
+    },
+    {
+        "id": 12,
+        "title": "Hands-On Machine Learning",
+        "author": "Aurélien Géron"
+    },
+    {
+        "id": 13,
+        "title": "Discrete Mathematics and Its Applications",
+        "author": "Kenneth H. Rosen"
+    },
+    {
+        "id": 14,
+        "title": "Engineering Mathematics",
+        "author": "B. S. Grewal"
+    },
+    {
+        "id": 15,
+        "title": "Computer Networks",
+        "author": "Andrew S. Tanenbaum"
+    },
+    {
+        "id": 16,
+        "title": "Clean Code",
+        "author": "Robert C. Martin"
+    },
+    {
+        "id": 17,
+        "title": "The Pragmatic Programmer",
+        "author": "David Thomas"
+    },
+    {
+        "id": 18,
+        "title": "Digital Logic and Computer Design",
+        "author": "M. Morris Mano"
+    },
+    {
+        "id": 19,
+        "title": "Fundamentals of Database Systems",
+        "author": "Ramez Elmasri"
+    },
+    {
+        "id": 20,
+        "title": "Think Python",
+        "author": "Allen B. Downey"
+    },
+    {
+        "id": 21,
+        "title": "The Alchemist",
+        "author": "Paulo Coelho"
+    },
+    {
+        "id": 22,
+        "title": "Wings of Fire",
+        "author": "A. P. J. Abdul Kalam"
+    },
+    {
+        "id": 23,
+        "title": "Fundamentals of Mathematical Logic",
+        "author": "Ramesh Kumar"
+    },
+    {
+        "id": 24,
+        "title": "Propositional and Predicate Logic",
+        "author": "Suresh Patel"
+    },
+    {
+        "id": 25,
+        "title": "Logical Equivalences and Boolean Algebra",
+        "author": "Anita Sharma"
+    },
+    {
+        "id": 26,
+        "title": "Mathematical Proof Techniques",
+        "author": "Daniel J. Velleman"
+    },
+    {
+        "id": 27,
+        "title": "How to Prove It",
+        "author": "Daniel J. Velleman"
+    },
+    {
+        "id": 28,
+        "title": "Properties of Integers",
+        "author": "Priya Rao"
+    },
+    {
+        "id": 29,
+        "title": "Elementary Number Theory",
+        "author": "David M. Burton"
+    },
+    {
+        "id": 30,
+        "title": "Counting Techniques",
+        "author": "Rahul Verma"
+    },
+    {
+        "id": 31,
+        "title": "Permutations and Combinations",
+        "author": "Neha Sharma"
+    },
+    {
+        "id": 32,
+        "title": "Combinatorics",
+        "author": "Richard A. Brualdi"
+    },
+    {
+        "id": 33,
+        "title": "Concrete Mathematics",
+        "author": "Ronald Graham, Donald Knuth and Oren Patashnik"
+    },
+    {
+        "id": 34,
+        "title": "The Pigeonhole Principle and Its Applications",
+        "author": "AIML INTELLIB Academic Collection"
+    },
+    {
+        "id": 35,
+        "title": "Relations and Functions",
+        "author": "Sneha Patel"
+    },
+    {
+        "id": 36,
+        "title": "Discrete Mathematical Structures",
+        "author": "Bernard Kolman, Robert Busby and Sharon Ross"
+    },
+    {
+        "id": 37,
+        "title": "Set Theory and Logic",
+        "author": "Robert R. Stoll"
+    },
+    {
+        "id": 38,
+        "title": "Fundamentals of Recurrence Relations",
+        "author": "Kiran Rao"
+    },
+    {
+        "id": 39,
+        "title": "Solving Linear Recurrence Relations",
+        "author": "Pooja Sharma"
+    },
+    {
+        "id": 40,
+        "title": "Recurrence Relations in Computer Science",
+        "author": "Anil Verma"
+    },
+    {
+        "id": 41,
+        "title": "Introduction to Graph Theory",
+        "author": "Douglas B. West"
+    },
+    {
+        "id": 42,
+        "title": "Graph Theory Fundamentals",
+        "author": "Vikram Kumar"
+    },
+    {
+        "id": 43,
+        "title": "Trees and Graph Connectivity",
+        "author": "Divya Nair"
+    },
+    {
+        "id": 44,
+        "title": "Mathematics for Machine Learning",
+        "author": "Marc Peter Deisenroth, A. Aldo Faisal and Cheng Soon Ong"
+    },
+    {
+        "id": 45,
+        "title": "Linear Algebra and Its Applications",
+        "author": "David C. Lay"
+    },
+    {
+        "id": 46,
+        "title": "Introduction to Linear Algebra",
+        "author": "Gilbert Strang"
+    },
+    {
+        "id": 47,
+        "title": "Probability and Statistics",
+        "author": "Morris H. DeGroot"
+    },
+    {
+        "id": 48,
+        "title": "Calculus: Early Transcendentals",
+        "author": "James Stewart"
+    },
+    {
+        "id": 49,
+        "title": "Numerical Methods for Engineers",
+        "author": "Steven C. Chapra and Raymond P. Canale"
+    },
+    {
+        "id": 50,
+        "title": "Optimization Techniques",
+        "author": "Rohan Mehta"
+    },
+    {
+        "id": 51,
+        "title": "Mathematical Foundations of Neural Networks",
+        "author": "Kavya Rao"
+    },
+    {
+        "id": 52,
+        "title": "Differential Equations",
+        "author": "Arun Kumar"
+    },
+    {
+        "id": 53,
+        "title": "Vector Calculus",
+        "author": "Meghana Patel"
+    },
+    {
+        "id": 54,
+        "title": "Probability Theory",
+        "author": "Sanjay Sharma"
+    },
+    {
+        "id": 55,
+        "title": "Statistics for Engineers",
+        "author": "Nisha Verma"
+    },
+    {
+        "id": 56,
+        "title": "Introduction to Set Theory",
+        "author": "Robert R. Stoll"
+    },
+    {
+        "id": 57,
+        "title": "Mathematical Induction",
+        "author": "Amit Kumar"
+    },
+    {
+        "id": 58,
+        "title": "Introduction to Computer Science",
+        "author": "Rahul Kumar"
+    },
+    {
+        "id": 59,
+        "title": "Fundamentals of Data Structures",
+        "author": "Anil Sharma"
+    },
+    {
+        "id": 60,
+        "title": "Programming with Python",
+        "author": "Sneha Rao"
+    },
+    {
+        "id": 61,
+        "title": "Database Management Systems",
+        "author": "Priya Patel"
+    }
+]

@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML INTELLIB - Digital Library</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #8b5cf6;
+            --purple-dark: #7040cf;
+            --plum: #39204f;
+            --lavender: #eee7fb;
+            --text: #30213f;
+            --muted: #887b98;
+            --border: #e4d9f2;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, #e6d9fb, transparent 40%),
+                radial-gradient(circle at bottom right, #dfd0f6, transparent 40%),
+                #f7f4fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 18px 55px rgba(57, 32, 79, 0.14);
+            border: 1px solid #eee5f8;
+        }
+
+        /* WELCOME PANEL */
+
+        .welcome-panel {
+            background: linear-gradient(150deg, #39204f, #7040a0, #8b5cf6);
+            color: white;
+            padding: 45px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-panel::before,
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .welcome-panel::before {
+            width: 230px;
+            height: 230px;
+            top: -90px;
+            left: -90px;
+        }
+
+        .welcome-panel::after {
+            width: 190px;
+            height: 190px;
+            bottom: -75px;
+            right: -75px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-panel h1 {
+            font-size: 30px;
+            margin: 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .welcome-panel h3 {
+            font-size: 17px;
+            color: #eadfff;
+        }
+
+        .welcome-panel p {
+            line-height: 1.8;
+            color: #eee3ff;
+            font-size: 14px;
+        }
+
+        .book-icon {
+            font-size: 65px;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 9px 17px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 25px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* FORM PANEL */
+
+        .form-panel {
+            padding: 35px 30px;
+            color: var(--text);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--plum);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin: 22px 0;
+        }
+
+        .tab {
+            padding: 12px 7px;
+            border: 1px solid var(--border);
+            background: #f8f5fd;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #675576;
+            font-size: 12px;
+            transition: .25s;
+        }
+
+        .tab:hover {
+            border-color: var(--purple);
+            color: var(--purple-dark);
+        }
+
+        .tab.active {
+            background: linear-gradient(100deg, #9670e8, #7040cf);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(112, 64, 207, 0.18);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-section h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 13px 0 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #59486c;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ded2ed;
+            background: #fcfaff;
+            color: var(--text);
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        input::placeholder {
+            color: #a99bb7;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+            background: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(100deg, #9670e8, #7040cf);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .25s;
+            box-shadow: 0 5px 15px rgba(112, 64, 207, 0.18);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(100deg, #8054dc, #6031bb);
+            transform: translateY(-2px);
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            min-height: 20px;
+            color: #7040cf;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 25px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 24px;
+            }
+
+            .form-panel {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section class="welcome-panel">
+        <div class="welcome-content">
+            <div class="book-icon">📚</div>
+            <h1>AIML INTELLIB</h1>
+            <h3>Welcome to Digital Library, AIML!</h3>
+            <p>
+                Explore books, manage borrowings and access
+                your digital library services in one place.
+            </p>
+            <p>Learn • Explore • Grow</p>
+            <div class="welcome-tag">INTELLIGENT LIBRARY MANAGEMENT</div>
+        </div>
+    </section>
+
+    <section class="form-panel">
+
+        <h2>Library Access Portal</h2>
+
+        <div class="tabs">
+
+            <button type="button" class="tab active"
+                    onclick="showTab('studentLogin', this)">
+                Student Login
+            </button>
+
+            <button type="button" class="tab"
+                    onclick="showTab('adminLogin', this)">
+                Admin Login
+            </button>
+
+            <button type="button" class="tab"
+                    onclick="showTab('studentRegister', this)">
+                Student Registration
+            </button>
+
+            <button type="button" class="tab"
+                    onclick="showTab('adminRegister', this)">
+                Admin Registration
+            </button>
+
+        </div>
+
+        <!-- STUDENT LOGIN -->
+
+        <div id="studentLogin" class="form-section active">
+            <h2>Student Login</h2>
+
+            <form onsubmit="login(event, 'student')">
+
+                <label>USN or Email</label>
+                <input id="studentIdentifier" required
+                       placeholder="Enter your USN or email">
+
+                <label>Password</label>
+                <input id="studentPassword" type="password"
+                       required placeholder="Enter password">
+
+                <button class="submit-btn" type="submit">
+                    Login as Student →
+                </button>
+
+            </form>
+        </div>
+
+        <!-- ADMIN LOGIN -->
+
+        <div id="adminLogin" class="form-section">
+            <h2>Admin Login</h2>
+
+            <form onsubmit="login(event, 'admin')">
+
+                <label>Username or Email</label>
+                <input id="adminIdentifier" required
+                       placeholder="Enter admin username or email">
+
+                <label>Password</label>
+                <input id="adminPassword" type="password"
+                       required placeholder="Enter admin password">
+
+                <button class="submit-btn" type="submit">
+                    Login as Admin →
+                </button>
+
+            </form>
+        </div>
+
+        <!-- STUDENT REGISTRATION -->
+
+        <div id="studentRegister" class="form-section">
+            <h2>Student Registration</h2>
+
+            <form onsubmit="registerStudent(event)">
+
+                <label>Full Name</label>
+                <input id="studentName" required
+                       placeholder="Full name">
+
+                <label>USN</label>
+                <input id="studentUSN" required
+                       placeholder="U25E01AI001">
+
+                <label>Email</label>
+                <input id="studentEmail" type="email"
+                       required placeholder="Enter email">
+
+                <label>Contact Number</label>
+                <input id="studentPhone" required
+                       placeholder="10-digit mobile number">
+
+                <label>Semester</label>
+                <select id="studentSemester" required>
+                    <option value="">Select semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+
+                <label>Password</label>
+                <input id="studentRegPassword" type="password"
+                       minlength="8" required
+                       placeholder="Minimum 8 characters">
+
+                <button class="submit-btn" type="submit">
+                    Register as Student →
+                </button>
+
+            </form>
+        </div>
+
+        <!-- ADMIN REGISTRATION -->
+
+        <div id="adminRegister" class="form-section">
+            <h2>Admin Registration</h2>
+
+            <form onsubmit="registerAdmin(event)">
+
+                <label>Full Name</label>
+                <input id="adminName" required
+                       placeholder="Full name">
+
+                <label>Username</label>
+                <input id="adminUsername" required
+                       placeholder="Choose username">
+
+                <label>Email</label>
+                <input id="adminEmail" type="email"
+                       required placeholder="Enter email">
+
+                <label>Password</label>
+                <input id="adminRegPassword" type="password"
+                       minlength="8" required
+                       placeholder="Minimum 8 characters">
+
+                <label>Registration Code</label>
+                <input id="registrationCode" type="password"
+                       required placeholder="Enter registration code">
+
+                <button class="submit-btn" type="submit">
+                    Register as Admin →
+                </button>
+
+            </form>
+        </div>
+
+        <div id="message" class="message"></div>
+
+    </section>
+</div>
+
+<script>
+
+    function showTab(id, button) {
+
+        document.querySelectorAll(".form-section").forEach(section => {
+            section.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+        button.classList.add("active");
+
+        document.getElementById("message").textContent = "";
+    }
+
+    async function sendRequest(url, data) {
+
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error || result.message || "Something went wrong."
+            );
+        }
+
+        return result;
+    }
+
+    // LOGIN
+
+    async function login(event, type) {
+
+        event.preventDefault();
+
+        const identifier = document.getElementById(
+            type === "student" ? "studentIdentifier" : "adminIdentifier"
+        ).value.trim();
+
+        const password = document.getElementById(
+            type === "student" ? "studentPassword" : "adminPassword"
+        ).value;
+
+        try {
+
+            const result = await sendRequest("/api/login", {
+                user_type: type,
+                identifier: identifier,
+                password: password
+            });
+
+            document.getElementById("message").textContent =
+                result.message || "Login successful!";
+
+            window.location.href = result.redirect || "/";
+
+        } catch (error) {
+
+            document.getElementById("message").textContent = error.message;
+
+        }
+    }
+
+    // STUDENT REGISTRATION
+
+    async function registerStudent(event) {
+
+        event.preventDefault();
+
+        const data = {
+            full_name: document.getElementById("studentName").value.trim(),
+            usn: document.getElementById("studentUSN").value.trim(),
+            email: document.getElementById("studentEmail").value.trim(),
+            contact_number: document.getElementById("studentPhone").value.trim(),
+            semester: document.getElementById("studentSemester").value,
+            password: document.getElementById("studentRegPassword").value
+        };
+
+        try {
+
+            const result = await sendRequest("/api/register", data);
+
+            document.getElementById("message").textContent =
+                result.message || "Student registered successfully!";
+
+        } catch (error) {
+
+            document.getElementById("message").textContent = error.message;
+
+        }
+    }
+
+    // ADMIN REGISTRATION
+
+    async function registerAdmin(event) {
+
+        event.preventDefault();
+
+        const data = {
+            full_name: document.getElementById("adminName").value.trim(),
+            username: document.getElementById("adminUsername").value.trim(),
+            email: document.getElementById("adminEmail").value.trim(),
+            password: document.getElementById("adminRegPassword").value,
+            registration_code: document.getElementById("registrationCode").value
+        };
+
+        try {
+
+            const result = await sendRequest("/api/staff/register", data);
+
+            document.getElementById("message").textContent =
+                result.message || "Admin registered successfully!";
+
+        } catch (error) {
+
+            document.getElementById("message").textContent = error.message;
+
+        }
+    }
+
+</script>
+
+</body>
+</html>

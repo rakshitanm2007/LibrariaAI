@@ -1,0 +1,856 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   AIML INTELLIB - LUXURY LAVENDER THEME
+========================================== */
+
+:root {
+    --bg: #f7f4fc;
+    --panel: #ffffff;
+    --border: #e9e0f3;
+
+    --text: #30213f;
+    --muted: #887b98;
+
+    --teal: #8b5cf6;
+    --purple: #a78bfa;
+
+    --plum: #39204f;
+    --plum-light: #52336d;
+    --lavender: #eee7fb;
+    --lavender-dark: #e2d5f8;
+    --white: #ffffff;
+
+    --shadow: 0 8px 25px rgba(73, 42, 100, 0.07);
+    --shadow-hover: 0 14px 32px rgba(73, 42, 100, 0.13);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at top right, #eee5fa 0%, transparent 38%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 250px;
+    padding: 32px 22px;
+    background: linear-gradient(180deg, #39204f, #281638);
+    border-right: 1px solid #52336d;
+    box-shadow: 8px 0 30px rgba(45, 24, 63, 0.08);
+    z-index: 10;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    letter-spacing: -1px;
+    color: #ffffff;
+}
+
+.sidebar h2 span,
+.hero h1 span {
+    color: #c9adff;
+}
+
+.muted,
+.eyebrow,
+header,
+.sidebar-bottom {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.6px;
+}
+
+nav {
+    display: grid;
+    gap: 10px;
+    margin-top: 44px;
+}
+
+nav a {
+    color: #c9b9d8;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 11px;
+    transition: all .25s ease;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+    background: linear-gradient(100deg, #76529a, #624080);
+    color: #ffffff;
+    box-shadow: inset 3px 0 #d8c2ff;
+    transform: translateX(3px);
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 22px;
+    color: #b8a6ca;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+main {
+    margin-left: 250px;
+    padding: 30px 5%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--muted);
+}
+
+.status {
+    color: #7c3aed;
+    font-weight: 700;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    margin: 36px 0 30px;
+    padding: 40px;
+    border: 1px solid #e3d5f5;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 85% 20%, #ffffff80, transparent 42%),
+        linear-gradient(120deg, #e9ddfa, #d8c5f1 65%, #eee7fa);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 30px solid #ffffff35;
+    border-radius: 50%;
+    right: -55px;
+    bottom: -85px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin: 15px 0;
+    letter-spacing: -2px;
+    color: #39204f;
+}
+
+.hero h1 span {
+    color: #7542b5;
+}
+
+.hero > p:last-child {
+    color: #6e5b83;
+    line-height: 1.8;
+    max-width: 570px;
+}
+
+/* ===== DASHBOARD ===== */
+
+.stats,
+.unit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat,
+.panel,
+.unit-grid article {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.stat:hover,
+.unit-grid article:hover {
+    transform: translateY(-5px);
+    border-color: #c7a9ee;
+    box-shadow: var(--shadow-hover);
+}
+
+.stat p,
+.stat span,
+.panel > p:not(.eyebrow),
+.unit-grid article p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.stat h2 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: var(--plum);
+    letter-spacing: -1px;
+}
+
+.panel {
+    margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    background: linear-gradient(135deg, #7542b5, #9b70df);
+    color: #ffffff;
+    font-weight: 700;
+    border: 0;
+    padding: 13px 18px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: .25s ease;
+    box-shadow: 0 5px 14px #7542b526;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #623397, #8052c3);
+    box-shadow: 0 8px 18px #7542b53b;
+}
+
+/* ===== DIGITAL LIBRARY ===== */
+
+.book-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.book {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fcfaff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .2s;
+}
+
+.book:hover {
+    background: #f4edff;
+    border-color: #cdb5ee;
+    transform: translateY(-2px);
+}
+
+.book p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ===== DSC MATHEMATICS LAB ===== */
+
+.unit-grid {
+    margin-top: 20px;
+}
+
+.unit-grid article {
+    background: linear-gradient(145deg, #f0e8fc, #ffffff);
+    color: #7542b5;
+}
+
+.unit-grid h3 {
+    color: var(--plum);
+    font-size: 16px;
+}
+
+/* ===== GENERAL FORM ELEMENTS ===== */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--text);
+    background: #fcfaff;
+    border: 1px solid #e4d9ef;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #9668d3;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px #a78bfa25;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a99ab8;
+}
+
+textarea {
+    min-height: 100px;
+    margin: 15px 0;
+    resize: vertical;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ==========================================
+   DIGITAL LIBRARY COMPLAINT BOX
+========================================== */
+
+#complaints {
+    scroll-margin-top: 24px;
+}
+
+#complaints h2 {
+    margin-bottom: 10px;
+    letter-spacing: -0.8px;
+    color: var(--plum);
+}
+
+#complaints form {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+#complaints label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#complaints input,
+#complaints select,
+#complaints textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--text);
+    background: #fcfaff;
+    border: 1px solid #e4d9ef;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#complaints input:focus,
+#complaints select:focus,
+#complaints textarea:focus {
+    border-color: #9668d3;
+    box-shadow: 0 0 0 3px #a78bfa25;
+}
+
+#complaints select {
+    cursor: pointer;
+}
+
+#complaints textarea {
+    min-height: 120px;
+    margin: 0;
+}
+
+#complaintBookIdGroup[hidden] {
+    display: none;
+}
+
+#complaintMessage {
+    margin-top: 16px;
+    color: #7542b5;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#complaintList {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.complaint-card {
+    min-width: 0;
+    padding: 22px;
+    background:
+        radial-gradient(ellipse at top right, #e8dcfa80, transparent 45%),
+        #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+
+.complaint-card:hover {
+    border-color: #c5a7ed;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.complaint-card h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    color: var(--plum);
+}
+
+.complaint-card p {
+    color: #786b86;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.complaint-card .section-heading {
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.complaint-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-not-resolved {
+    color: #a45c00;
+    background: #fff3dc;
+    border-color: #f5d7a3;
+}
+
+.status-under-progress {
+    color: #7542b5;
+    background: #f0e8fc;
+    border-color: #ddc9f4;
+}
+
+.status-resolved {
+    color: #287a55;
+    background: #e4f6ec;
+    border-color: #b9e5cb;
+}
+
+.complaint-card small {
+    display: block;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+#complaints .section-heading > button {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   ISSUE & RETURN BOOKS PAGE
+========================================== */
+
+.borrowings-page .panel {
+    margin-top: 25px;
+}
+
+.borrowings-page .panel h2 {
+    margin-bottom: 10px;
+    letter-spacing: -0.8px;
+    color: var(--plum);
+}
+
+/* Labels */
+
+.borrowings-page .panel label {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 17px 0 8px;
+}
+
+/* Input fields */
+
+.borrowings-page .panel input {
+    width: 100%;
+    padding: 14px;
+    color: var(--text);
+    background: #fcfaff;
+    border: 1px solid #e4d9ef;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.borrowings-page .panel input:focus {
+    border-color: #9668d3;
+    box-shadow: 0 0 0 3px #a78bfa25;
+}
+
+/* Form buttons */
+
+.borrowings-page .panel > button {
+    margin-top: 18px;
+    min-width: 145px;
+}
+
+/* Messages */
+
+#borrowingMessage,
+#returnMessage {
+    margin-top: 15px;
+    color: #7542b5;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   BORROWING RECORD CARDS
+========================================== */
+
+#borrowingRecords {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.borrowing-card {
+    min-width: 0;
+    background:
+        radial-gradient(ellipse at top right, #e8dcfa80, transparent 45%),
+        #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: .25s;
+}
+
+.borrowing-card:hover {
+    border-color: #c5a7ed;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.borrowing-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.borrowing-card-heading h3 {
+    color: var(--plum);
+    margin: 0;
+    font-size: 17px;
+}
+
+.borrowing-status {
+    color: #7542b5;
+    background: #f0e8fc;
+    border: 1px solid #ddc9f4;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Borrowing information grid */
+
+.borrowing-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.borrowing-info {
+    min-width: 0;
+    background: #f4effb;
+    border: 1px solid #e8def4;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.borrowing-info span {
+    color: #8052b5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.borrowing-info strong {
+    color: var(--plum);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Issue and return time */
+
+.time-section {
+    background: linear-gradient(135deg, #f0e8fc, #faf7ff);
+    border: 1px solid #ddc9f4;
+    padding: 18px;
+    border-radius: 13px;
+    margin-top: 16px;
+}
+
+.time-section h4 {
+    color: #7542b5;
+    font-size: 15px;
+    margin: 0 0 14px;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+}
+
+.time-row span,
+.time-row strong {
+    color: var(--plum);
+    font-size: 13px;
+}
+
+.time-row strong {
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.time-row + .time-row {
+    border-top: 1px solid #e2d5f1;
+}
+
+/* ==========================================
+   PROFILE PAGE
+========================================== */
+
+.profile-page .panel,
+.profile-page .stat {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.profile-page h1,
+.profile-page h2,
+.profile-page h3 {
+    color: var(--plum);
+}
+
+/* ==========================================
+   DIGITAL LIBRARY AVAILABILITY
+========================================== */
+
+.book-availability {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.availability-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.availability-status {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.availability-status.available {
+    color: #287a55;
+    background: #e4f6ec;
+}
+
+.availability-status.issued {
+    color: #a45c00;
+    background: #fff3dc;
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #eee7fb;
+    color: var(--plum);
+    font-weight: 700;
+    text-align: left;
+    padding: 14px;
+    font-size: 12px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    color: #655574;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #faf7ff;
+}
+
+/* ===== SCROLLBAR ===== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f2edf8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c4addf;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9872c2;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (min-width: 1200px) {
+    .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .unit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        overflow-x: auto;
+        margin-top: 18px;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
+
+    main {
+        margin: 0;
+        padding: 20px 16px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .complaint-card {
+        padding: 15px;
+    }
+
+    .complaint-card .section-heading {
+        flex-direction: column;
+    }
+
+    #complaints .section-heading > button {
+        width: 100%;
+    }
+
+    .borrowing-details {
+        grid-template-columns: 1fr;
+    }
+
+    .borrowing-card-heading {
+        align-items: flex-start;
+    }
+
+    .time-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .time-row strong {
+        text-align: left;
+    }
+}

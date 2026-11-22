@@ -1,0 +1,1005 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Digital Reading Activity | AIML INTELLIB</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:root {
+    --bg: #F8EFF5;
+    --panel: #FFFFFF;
+    --panel-light: #FCF7FA;
+    --purple: #40213F;
+    --purple-light: #52334F;
+    --lavender: #75446E;
+    --lavender-light: #C18DAF;
+    --teal: #238B69;
+    --text: #392B38;
+    --muted: #887987;
+    --border: #EADCE6;
+    --success: #238B69;
+    --danger: #D65372;
+    --shadow: 0 8px 25px rgba(64,33,63,.07);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg,#40213F,#52334F);
+    padding: 28px 18px;
+    flex-shrink: 0;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.logo span {
+    color: #E8C9DA;
+}
+
+.logo-sub {
+    color: #D8B9CC;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.nav-title {
+    color: #D8B9CC;
+    font-size: 11px;
+    margin: 25px 10px 12px;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    color: #e0d9eb;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(100deg,#75446E,#C18DAF);
+    color: white;
+}
+
+.nav-submenu {
+    margin: -2px 0 10px 16px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255,255,255,.22);
+}
+
+.nav-sublink {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 7px;
+    padding: 9px 8px;
+    margin-bottom: 5px;
+    color: #d8cfe6;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.13);
+    color: #d7caff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nav-sublink:hover .nav-icon,
+.nav-sublink.active .nav-icon {
+    background: #9182f3;
+    color: white;
+}
+
+.nav-sublink:hover,
+.nav-sublink.active {
+    background: rgba(255,255,255,.12);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+    color: #D8B9CC;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    background: var(--bg);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.topbar h1 {
+    font-size: 29px;
+    color: var(--text);
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.user-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    line-height: 1.8;
+}
+
+.user-box span {
+    color: var(--lavender);
+    font-weight: 600;
+}
+
+/* HEADING */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    color: var(--purple);
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+.panel h3 {
+    margin-bottom: 18px;
+    font-size: 18px;
+    color: var(--purple);
+}
+
+/* SUMMARY */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.summary-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.summary-card strong {
+    font-size: 27px;
+    color: var(--lavender);
+}
+
+/* READING ACTIVITY */
+
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 18px;
+}
+
+.activity-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: .2s;
+}
+
+.activity-card:hover {
+    border-color: var(--lavender-light);
+    transform: translateY(-2px);
+}
+
+.activity-card h4 {
+    color: var(--purple);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.activity-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.activity-tag {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #E7F7EF;
+    color: var(--success);
+    border: 1px solid #C8EBDD;
+}
+
+/* EMPTY */
+
+.empty {
+    background: #FCF7FA;
+    border: 1px dashed var(--lavender-light);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.primary-btn {
+    background: linear-gradient(100deg,#75446E,#87577F);
+    color: white;
+    box-shadow: 0 4px 12px rgba(117,68,110,.18);
+}
+
+.primary-btn:hover {
+    background: #63385E;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #F3E8EF;
+    color: #75446E;
+    border: 1px solid #EADCE6;
+}
+
+.form-message {
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 18px;
+    color: var(--muted);
+}
+
+/* DIGITAL READING PROGRESS */
+
+.progress-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.progress-form select,
+.progress-form input {
+    padding: 12px;
+    border: 1px solid #EADCE6;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #392B38;
+    font-size: 14px;
+}
+
+.progress-form button {
+    padding: 12px 18px;
+    background: #40213F;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.progress-form button:hover {
+    background: #52334F;
+}
+
+.reading-activity-item {
+    background: #FFFFFF;
+    border: 1px solid #EADCE6;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.reading-progress-track {
+    height: 9px;
+    background: #EADCE6;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.reading-progress-fill {
+    height: 100%;
+    background: #75446E;
+    border-radius: 20px;
+}
+
+#readingProgressMessage {
+    color: #238B69;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    padding: 20px 0;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .sidebar {
+        width: 190px;
+    }
+}
+
+@media(max-width:650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo-sub {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        margin-top: 12px;
+    }
+
+    .nav-link {
+        display: inline-block;
+        margin-right: 4px;
+        padding: 10px;
+    }
+
+    .nav-submenu {
+        margin-left: 8px;
+    }
+
+    .nav-sublink {
+        display: inline-flex;
+        margin-right: 4px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reading-list-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">✦ AIML <span>INTELLIB</span></div>
+        <p class="logo-sub">INTELLIGENT LIBRARY</p>
+
+        <p class="nav-title">MAIN MENU</p>
+
+       <a href="/" class="nav-link">
+    ◫ Dashboard
+</a>
+
+<a href="/library" class="nav-link">
+    ▣ Digital Library
+</a>
+
+<a href="/my-reading-list" class="nav-link">
+    ♡ My Reading List
+</a>
+
+<a href="/dsc" class="nav-link">
+    ∑ DSC Mathematics Lab
+</a>
+
+        <div class="nav-submenu">
+
+            <a href="/dsc/unit-2" class="nav-sublink" id="dscUnit2Link">
+                <span class="nav-icon">▤</span> Smart Book Selection
+            </a>
+
+            <a href="/dsc/unit-3" class="nav-sublink" id="dscUnit3Link">
+                <span class="nav-icon">⌘</span> Student–Book Mapping
+            </a>
+
+            <a href="/dsc/unit-4" class="nav-sublink" id="dscUnit4Link">
+                <span class="nav-icon">∑</span> Recurrence Calculator
+            </a>
+
+        </div>
+
+        <a href="/borrowings" class="nav-link active">
+            ◷ Digital Reading Activity
+        </a>
+
+        <a href="/complaints" class="nav-link" id="complaintsLink">
+            ◈ Complaint Box
+        </a>
+
+        <p class="nav-title">ACCOUNT</p>
+
+        <a href="/profile" class="nav-link" id="profileLink">
+            ◉ My Profile
+        </a>
+
+        <a href="/logout" class="nav-link">↪ Logout</a>
+
+        <div class="sidebar-bottom">
+            AIML INTELLIB<br>
+            Smart Digital Library<br>
+            Powered by AI & Technology
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Digital Reading Activity</h1>
+                <p class="subtitle">
+                    Keep track of your digital library activity.
+                </p>
+            </div>
+
+            <div class="user-box">
+                Account: <span id="userRole">Loading...</span><br>
+                <span id="userName">Please wait...</span>
+            </div>
+
+        </header>
+
+        <div class="section-heading">
+            <h2>My Reading Space</h2>
+            <p>
+                Explore your digital library and keep your reading activity organised.
+            </p>
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <span>Books in Your Library</span>
+                <strong id="totalBooks">--</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Reading Activities</span>
+                <strong id="readingActivities">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Account Type</span>
+                <strong id="accountType" style="font-size:19px;">Student</strong>
+            </div>
+
+        </div>
+
+
+        <!-- UPDATE READING PROGRESS -->
+
+        <section class="panel" id="progressUpdatePanel">
+
+            <h2>Update Reading Progress</h2>
+
+            <p style="color:#887987;font-size:13px;margin-top:10px;">
+                Select a book and enter the percentage you have actually read.
+            </p>
+
+            <div class="progress-form">
+
+                <select id="readingBookSelect">
+                    <option value="">Select a book</option>
+                </select>
+
+                <label for="progressPercent">Reading Progress (%)</label>
+
+                <input
+                    type="number"
+                    id="progressPercent"
+                    min="0"
+                    max="100"
+                    value="10"
+                    placeholder="Enter percentage"
+                >
+
+                <button
+                    type="button"
+                    id="saveReadingProgressButton"
+                    onclick="saveReadingProgress()">
+                    Save Progress
+                </button>
+
+                <p id="readingProgressMessage"></p>
+
+            </div>
+
+        </section>
+
+        <!-- READING ACTIVITY -->
+
+        <section class="panel">
+
+            <h3>📚 Recent Reading Activity</h3>
+
+            <div id="readingActivityList">
+
+                <div class="empty">
+                    <div class="empty-icon">📖</div>
+                    <strong>Your reading activity will appear here.</strong>
+                    <p>Open books from the Digital Library to begin exploring.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DIGITAL LIBRARY SHORTCUT -->
+
+        <section class="panel">
+
+            <h3>Explore Digital Library</h3>
+
+            <p style="color:#887987;font-size:13px;line-height:1.8;margin-bottom:18px;">
+                Browse the available book collection and check digital access eligibility.
+            </p>
+
+            <button class="primary-btn" type="button"
+                onclick="window.location.href='/library'">
+                Explore Books →
+            </button>
+
+        </section>
+
+        <footer>
+            AIML INTELLIB · Intelligent Library Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+// ==========================================
+// SAFE TEXT DISPLAY
+// ==========================================
+
+function escapeReadingHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+
+// ==========================================
+// LOAD BOOKS INTO THE READING PROGRESS DROPDOWN
+// ==========================================
+
+async function loadReadingBooks() {
+
+    const select = document.getElementById("readingBookSelect");
+
+    if (!select) return;
+
+    try {
+
+        const response = await fetch("/api/books", {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load books");
+        }
+
+        const result = await response.json();
+
+        const books = Array.isArray(result)
+            ? result
+            : (result.books || []);
+
+        select.innerHTML = '<option value="">Select a book</option>';
+
+        books.forEach(book => {
+
+            const option = document.createElement("option");
+
+            option.value = book.id;
+            option.textContent = book.title;
+
+            select.appendChild(option);
+
+        });
+
+    } catch (error) {
+
+        console.error("Book loading error:", error);
+
+    }
+
+}
+
+
+// ==========================================
+// SAVE READING PROGRESS
+// ==========================================
+
+async function saveReadingProgress() {
+
+    const bookId = document.getElementById("readingBookSelect").value;
+    const progress = document.getElementById("progressPercent").value;
+    const message = document.getElementById("readingProgressMessage");
+
+    if (!bookId) {
+        message.textContent = "Please select a book.";
+        return;
+    }
+
+    if (
+        progress === "" ||
+        !Number.isInteger(Number(progress)) ||
+        Number(progress) < 0 ||
+        Number(progress) > 100
+    ) {
+        message.textContent = "Enter a whole percentage between 0 and 100.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/api/reading-progress", {
+
+            method: "POST",
+
+            credentials: "include",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                book_id: Number(bookId),
+                progress_percent: Number(progress)
+            })
+
+        });
+
+        const result = await response.json();
+
+        message.textContent = result.message || "Unable to save progress.";
+
+        if (response.ok && result.success) {
+            await loadReadingActivity();
+        }
+
+    } catch (error) {
+
+        console.error("Progress saving error:", error);
+
+        message.textContent = "Unable to save progress. Please try again.";
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD SAVED READING ACTIVITY
+// ==========================================
+
+async function loadReadingActivity() {
+
+    const container = document.getElementById("readingActivityList");
+
+    if (!container) return;
+
+    try {
+
+        const response = await fetch("/api/reading-progress", {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load reading activity");
+        }
+
+        const result = await response.json();
+
+        const activities = result.activities || [];
+
+        const countElement = document.getElementById("readingActivities");
+
+        if (countElement) {
+            countElement.textContent = activities.length;
+        }
+
+        if (activities.length === 0) {
+
+            container.innerHTML = `
+                <div class="empty">
+                    <div class="empty-icon">📖</div>
+                    <strong>No reading activity yet.</strong>
+                    <p>Select a book and save your reading progress to get started.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        container.innerHTML = activities.map(book => {
+
+            const progress = Math.max(
+                0,
+                Math.min(100, Number(book.progress_percent) || 0)
+            );
+
+            return `
+                <div class="reading-activity-item">
+
+                    <h3>${escapeReadingHTML(book.title)}</h3>
+
+                    <p>${escapeReadingHTML(book.author || "Unknown author")}</p>
+
+                    <div class="reading-progress-track">
+                        <div class="reading-progress-fill"
+                             style="width:${progress}%">
+                        </div>
+                    </div>
+
+                    <p>${progress}% completed</p>
+
+                    <small>
+                        Last updated: ${escapeReadingHTML(book.updated_at)}
+                    </small>
+
+                </div>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        console.error("Activity loading error:", error);
+
+        container.textContent = "Unable to load reading activity.";
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD LOGGED-IN USER
+// ==========================================
+
+async function loadReadingUser() {
+
+    try {
+
+        const response = await fetch("/api/me", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+
+            if (response.status === 401) {
+                window.location.replace("/login");
+            }
+
+            return;
+        }
+
+        const user = await response.json();
+
+        const fullName = user.full_name || user.name || "User";
+
+        document.getElementById("userName").textContent = fullName;
+
+        const role = user.user_type === "admin"
+            ? "Administrator"
+            : "Student";
+
+        document.getElementById("userRole").textContent = role;
+
+        document.getElementById("accountType").textContent = role;
+
+    } catch (error) {
+
+        console.error("Unable to load user details:", error);
+
+        document.getElementById("userName").textContent =
+            "Unable to load account";
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD BOOK COUNT
+// ==========================================
+
+async function loadDigitalBookCount() {
+
+    try {
+
+        const response = await fetch("/api/books", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) return;
+
+        const result = await response.json();
+
+        const bookList = Array.isArray(result)
+            ? result
+            : (result.books || []);
+
+        document.getElementById("totalBooks").textContent =
+            bookList.length;
+
+    } catch (error) {
+
+        console.error("Unable to load book count:", error);
+
+        document.getElementById("totalBooks").textContent = "--";
+
+    }
+
+}
+
+
+// ==========================================
+// INITIAL PAGE LOADING
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+
+    loadReadingUser();
+
+    loadDigitalBookCount();
+
+    loadReadingBooks();
+
+    loadReadingActivity();
+
+});
+
+</script>
+
+</body>
+</html>

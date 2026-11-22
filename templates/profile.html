@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AIML INTELLIB | My Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --bg: #F8EFF5;
+    --white: #FFFFFF;
+    --lavender: #F3E8EF;
+    --purple: #C18DAF;
+    --purple-dark: #75446E;
+    --plum: #40213F;
+    --text: #392B38;
+    --muted: #887987;
+    --border: #EADCE6;
+    --success: #238B69;
+    --danger: #D65372;
+    --shadow: 0 8px 25px rgba(64,33,63,.07);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #40213F, #52334F);
+    border-right: 1px solid #75446E;
+    padding: 28px 18px;
+    flex-shrink: 0;
+    color: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    color: #E8C9DA;
+}
+
+.logo-sub {
+    color: #D8B9CC;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.nav-title {
+    color: #D8B9CC;
+    font-size: 11px;
+    margin: 25px 10px 12px;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    color: #E8DCE5;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(100deg, #75446E, #C18DAF);
+    color: white;
+}
+
+/* DSC UNIT SUBMENU */
+
+.nav-submenu {
+    margin: -2px 0 10px 16px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(216,185,204,.35);
+}
+
+.nav-sublink {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 7px;
+    padding: 9px 8px;
+    margin-bottom: 5px;
+    color: #E8DCE5;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: rgba(193,141,175,.18);
+    color: #E8C9DA;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nav-sublink:hover .nav-icon,
+.nav-sublink.active .nav-icon {
+    background: #C18DAF;
+    color: #40213F;
+}
+
+.nav-sublink:hover,
+.nav-sublink.active {
+    background: rgba(193,141,175,.20);
+    color: white;
+}
+
+.nav-sublink.active span {
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: 55px;
+    color: #D8B9CC;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+    color: var(--plum);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+.panel h3 {
+    font-size: 17px;
+    margin-bottom: 18px;
+    color: var(--plum);
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C18DAF, #75446E);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 5px 15px rgba(117,68,110,.20);
+}
+
+.profile-header h2 {
+    margin-bottom: 7px;
+    color: var(--plum);
+}
+
+.profile-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PERSONAL INFORMATION */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.profile-item {
+    background: #FCF7FA;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 10px;
+    min-width: 0;
+    transition: .2s;
+}
+
+.profile-item:hover {
+    border-color: #C18DAF;
+    background: #F8EFF5;
+}
+
+.profile-item span {
+    display: block;
+    color: var(--purple-dark);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+    font-weight: bold;
+}
+
+.profile-item strong {
+    font-size: 14px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: .2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg,#C18DAF,#75446E);
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    border-color: #C18DAF;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat h2 {
+    color: var(--purple-dark);
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+/* HISTORY RECORDS */
+
+.record {
+    background: #FCF7FA;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: .2s;
+}
+
+.record:hover {
+    border-color: #C18DAF;
+    background: #F8EFF5;
+}
+
+.record h4 {
+    color: var(--purple-dark);
+    margin-bottom: 10px;
+}
+
+.record p {
+    color: #695A69;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #E7F7EF;
+    color: #238B69;
+    margin-top: 9px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+.error {
+    color: #C03952;
+    padding: 15px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo-sub {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        margin-top: 12px;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .nav-submenu {
+        margin-left: 8px;
+    }
+
+    .nav-sublink {
+        display: inline-flex;
+        margin-right: 4px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .profile-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">✦ AIML <span>INTELLIB</span></div>
+        <p class="logo-sub">INTELLIGENT LIBRARY</p>
+
+        <p class="nav-title">MAIN MENU</p>
+
+        <a href="/" class="nav-link">◫ Dashboard</a>
+
+        <a href="/library" class="nav-link">▣ Digital Library</a>
+
+        <!-- ADDED: MY READING LIST -->
+        <a href="/my-reading-list" class="nav-link">
+            ♡ My Reading List
+        </a>
+
+        <a href="/dsc" class="nav-link" id="dscLink">
+            ∑ DSC Mathematics Lab
+        </a>
+
+        <div class="nav-submenu">
+
+            <a href="/dsc/unit-2" class="nav-sublink" id="dscUnit2Link">
+                <span class="nav-icon">▤</span> Smart Book Selection
+            </a>
+
+            <a href="/dsc/unit-3" class="nav-sublink" id="dscUnit3Link">
+                <span class="nav-icon">⌘</span> Student–Book Mapping
+            </a>
+
+            <a href="/dsc/unit-4" class="nav-sublink" id="dscUnit4Link">
+                <span class="nav-icon">∑</span> Recurrence Calculator
+            </a>
+
+        </div>
+
+        <!-- UPDATED LABEL ONLY; SAME LINK -->
+        <a href="/borrowings" class="nav-link">
+            ◷ Digital Reading Activity
+        </a>
+
+        <a href="/complaints" class="nav-link">
+            ◈ Complaint Box
+        </a>
+
+        <p class="nav-title">ACCOUNT</p>
+
+        <a href="/profile" class="nav-link active">
+            ◉ My Profile
+        </a>
+
+        <a href="/logout" class="nav-link">
+            ↪ Logout
+        </a>
+
+        <div class="sidebar-bottom">
+            AIML INTELLIB<br>
+            Smart Digital Library<br>
+            Powered by AI & Technology
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>My Profile</h1>
+                <p class="subtitle">
+                    View your personal details and library activity.
+                </p>
+            </div>
+        </header>
+
+        <section class="panel">
+
+            <div class="profile-header">
+
+                <div class="avatar" id="avatar">S</div>
+
+                <div>
+                    <h2 id="studentName">Loading...</h2>
+                    <p id="studentUSN">Loading student details...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h3>Personal Information</h3>
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+                    <span>FULL NAME</span>
+                    <strong id="fullName">Loading...</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>USN</span>
+                    <strong id="usn">Loading...</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>EMAIL ADDRESS</span>
+                    <strong id="email">Loading...</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>CONTACT NUMBER</span>
+                    <strong id="phone">Loading...</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>SEMESTER</span>
+                    <strong id="semester">Loading...</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>ACCOUNT CREATED</span>
+                    <strong id="createdAt">Loading...</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>LAST LOGIN</span>
+                    <strong id="lastLogin">Loading...</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="stats">
+
+            <article class="stat">
+                <p>Total Borrowings</p>
+                <h2 id="totalBorrowings">0</h2>
+            </article>
+
+            <article class="stat">
+                <p>Currently Issued</p>
+                <h2 id="activeBorrowings">0</h2>
+            </article>
+
+            <article class="stat">
+                <p>Books Returned</p>
+                <h2 id="returnedBorrowings">0</h2>
+            </article>
+
+            <article class="stat">
+                <p>Total Complaints</p>
+                <h2 id="totalComplaints">0</h2>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <h3>My Borrowing History</h3>
+
+            <div id="borrowingList">
+                <p class="empty">Loading borrowing history...</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h3>My Complaint History</h3>
+
+            <div id="complaintList">
+                <p class="empty">Loading complaint history...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function displayDate(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(String(value).replace(" ", "T"));
+
+    if (Number.isNaN(date.getTime())) {
+        return safeText(value);
+    }
+
+    return date.toLocaleString();
+}
+
+async function loadStudentProfile() {
+
+    try {
+
+        const response = await fetch("/api/profile", {
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to load profile.");
+        }
+
+        const student = data.student;
+        const stats = data.statistics;
+
+        document.getElementById("studentName").textContent =
+            student.full_name;
+
+        document.getElementById("studentUSN").textContent =
+            student.usn;
+
+        document.getElementById("avatar").textContent =
+            student.full_name.charAt(0).toUpperCase();
+
+        document.getElementById("fullName").textContent =
+            student.full_name;
+
+        document.getElementById("usn").textContent =
+            student.usn;
+
+        document.getElementById("email").textContent =
+            student.email;
+
+        document.getElementById("phone").textContent =
+            student.contact_number;
+
+        document.getElementById("semester").textContent =
+            "Semester " + student.semester;
+
+        document.getElementById("createdAt").textContent =
+            displayDate(student.created_at);
+
+        document.getElementById("lastLogin").textContent =
+            displayDate(student.last_login);
+
+        document.getElementById("totalBorrowings").textContent =
+            stats.total_borrowings;
+
+        document.getElementById("activeBorrowings").textContent =
+            stats.active_borrowings;
+
+        document.getElementById("returnedBorrowings").textContent =
+            stats.returned_borrowings;
+
+        document.getElementById("totalComplaints").textContent =
+            stats.total_complaints;
+
+        displayBorrowings(data.borrowings);
+        displayComplaints(data.complaints);
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("studentName").textContent =
+            "Profile could not be loaded";
+
+        document.getElementById("borrowingList").innerHTML =
+            '<p class="error">' + safeText(error.message) + '</p>';
+
+    }
+}
+
+function displayBorrowings(records) {
+
+    const container = document.getElementById("borrowingList");
+
+    if (!records.length) {
+        container.innerHTML =
+            '<p class="empty">You have no borrowing records yet.</p>';
+        return;
+    }
+
+    container.innerHTML = records.map(record => `
+
+        <article class="record">
+
+            <h4>${safeText(record.title || "Book")}</h4>
+
+            <p>
+                Book ID: ${safeText(record.book_id)}<br>
+                Author: ${safeText(record.author || "Not available")}<br>
+                Issue Date: ${safeText(displayDate(record.issue_date))}<br>
+                Return Date: ${safeText(displayDate(record.return_date))}
+            </p>
+
+            <span class="status">
+                ${safeText(record.status)}
+            </span>
+
+        </article>
+
+    `).join("");
+}
+
+function displayComplaints(records) {
+
+    const container = document.getElementById("complaintList");
+
+    if (!records.length) {
+        container.innerHTML =
+            '<p class="empty">You have not submitted any complaints.</p>';
+        return;
+    }
+
+    container.innerHTML = records.map(record => `
+
+        <article class="record">
+
+            <h4>Complaint #${safeText(record.id)}</h4>
+
+            <p>
+                Category: ${safeText(record.category)}<br>
+                Issue: ${safeText(record.issue_type)}<br>
+                Description: ${safeText(record.description)}<br>
+                Priority: ${safeText(record.priority)}<br>
+                Submitted: ${safeText(displayDate(record.created_at))}
+            </p>
+
+            <span class="status">
+                ${safeText(record.status || "Pending")}
+            </span>
+
+        </article>
+
+    `).join("");
+}
+
+loadStudentProfile();
+
+</script>
+
+</body>
+</html>

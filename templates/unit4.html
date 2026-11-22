@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIML INTELLIB | Recurrence Forecasting</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090e1b;
+    color: #eaf0ff;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    color: #45ead3;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #aab7d0;
+    line-height: 1.6;
+}
+
+.section {
+    background: #111a2b;
+    border: 1px solid #26344b;
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 22px;
+}
+
+.section h2 {
+    color: #a58aff;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+label {
+    display: block;
+    color: #bdc9df;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #34445e;
+    border-radius: 8px;
+    background: #090e1b;
+    color: white;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #45ead3;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #45ead3;
+    color: #09131d;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+button:hover {
+    background: #a58aff;
+}
+
+.equation {
+    background: #090e1b;
+    border-left: 4px solid #45ead3;
+    padding: 17px;
+    border-radius: 8px;
+    color: #45ead3;
+    font-size: 18px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+}
+
+.result-card {
+    background: #18253a;
+    border: 1px solid #34445e;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.result-card small {
+    color: #aab7d0;
+}
+
+.result-card h3 {
+    font-size: 25px;
+    color: #45ead3;
+    margin-top: 9px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 350px;
+}
+
+th, td {
+    text-align: center;
+    padding: 13px;
+    border-bottom: 1px solid #34445e;
+}
+
+th {
+    color: #45ead3;
+}
+
+td {
+    color: #dce5f5;
+}
+
+.note {
+    color: #aab7d0;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+        <h1>Recurrence Relations & Forecasting</h1>
+        <p>
+            Unit 4 – Discrete Structures and Combinatorics<br>
+            Explore inventory forecasting, reservation prediction,
+            and second-order linear recurrence relations.
+        </p>
+    </header>
+
+    <section class="section">
+        <h2>Forecasting Model</h2>
+
+        <div class="controls">
+            <div>
+                <label for="model">Select Recurrence Model</label>
+                <select id="model" onchange="changeModel()">
+                    <option value="inventory">Inventory Forecasting</option>
+                    <option value="reservation">Reservation Forecasting</option>
+                    <option value="distinct">Second Order – Distinct Roots</option>
+                    <option value="repeated">Second Order – Repeated Roots</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="periods">Number of Periods</label>
+                <input type="number" id="periods" value="8" min="2" max="30">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="firstOrderInputs">
+        <h2>Model Parameters</h2>
+
+        <div class="controls">
+            <div>
+                <label id="initialLabel">Initial Available Stock</label>
+                <input type="number" id="initial" value="100" min="0">
+            </div>
+
+            <div>
+                <label id="additionLabel">Books Returned per Period</label>
+                <input type="number" id="addition" value="10" min="0">
+            </div>
+
+            <div>
+                <label id="removalLabel">Books Issued per Period</label>
+                <input type="number" id="removal" value="15" min="0">
+            </div>
+        </div>
+    </section>
+
+    <section class="section hidden" id="secondOrderInputs">
+        <h2>Second-Order Parameters</h2>
+
+        <div class="controls">
+            <div>
+                <label>Initial Value (a₀)</label>
+                <input type="number" id="a0" value="1">
+            </div>
+
+            <div>
+                <label>Second Initial Value (a₁)</label>
+                <input type="number" id="a1" value="2">
+            </div>
+        </div>
+        <p class="note" id="secondOrderInfo"></p>
+    </section>
+
+    <section class="section">
+        <h2>Recurrence Equation</h2>
+        <div class="equation" id="equation">
+            S(n+1) = S(n) + R(n) - I(n)
+        </div>
+        <p class="note" id="equationDescription">
+            Available stock equals previous stock plus returned books
+            minus issued books.
+        </p>
+        <button onclick="generateForecast()">Generate Forecast</button>
+    </section>
+
+    <section class="section">
+        <h2>Forecast Summary</h2>
+        <div class="result-grid">
+            <div class="result-card">
+                <small>Initial Value</small>
+                <h3 id="initialResult">100</h3>
+            </div>
+            <div class="result-card">
+                <small>Final Predicted Value</small>
+                <h3 id="finalResult">65</h3>
+            </div>
+            <div class="result-card">
+                <small>Total Periods</small>
+                <h3 id="periodResult">8</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Predicted Sequence</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Period</th>
+                        <th>Predicted Value</th>
+                    </tr>
+                </thead>
+                <tbody id="sequenceTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Forecast Line Chart</h2>
+        <canvas id="forecastChart"></canvas>
+        <p class="note">
+            The chart displays how the predicted values change across
+            the selected time periods.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Mathematical Explanation</h2>
+        <div id="mathExplanation" class="note"></div>
+    </section>
+
+</div>
+
+<script>
+let forecastChart = null;
+
+function changeModel() {
+    const model = document.getElementById("model").value;
+
+    const firstOrder = document.getElementById("firstOrderInputs");
+    const secondOrder = document.getElementById("secondOrderInputs");
+
+    if (model === "distinct" || model === "repeated") {
+        firstOrder.classList.add("hidden");
+        secondOrder.classList.remove("hidden");
+
+        if (model === "distinct") {
+            document.getElementById("secondOrderInfo").textContent =
+                "Equation: a(n) = 5a(n-1) - 6a(n-2). Characteristic equation: r² - 5r + 6 = 0. Distinct roots: 2 and 3.";
+            document.getElementById("equation").textContent =
+                "a(n) = 5a(n-1) - 6a(n-2)";
+        } else {
+            document.getElementById("secondOrderInfo").textContent =
+                "Equation: a(n) = 6a(n-1) - 9a(n-2). Characteristic equation: r² - 6r + 9 = 0. Repeated root: 3.";
+            document.getElementById("equation").textContent =
+                "a(n) = 6a(n-1) - 9a(n-2)";
+        }
+    } else {
+        firstOrder.classList.remove("hidden");
+        secondOrder.classList.add("hidden");
+
+        if (model === "inventory") {
+            document.getElementById("initialLabel").textContent = "Initial Available Stock";
+            document.getElementById("additionLabel").textContent = "Books Returned per Period";
+            document.getElementById("removalLabel").textContent = "Books Issued per Period";
+            document.getElementById("equation").textContent =
+                "S(n+1) = S(n) + R(n) - I(n)";
+            document.getElementById("equationDescription").textContent =
+                "Available stock equals previous stock plus returned books minus issued books.";
+        } else {
+            document.getElementById("initialLabel").textContent = "Initial Active Reservations";
+            document.getElementById("additionLabel").textContent = "New Reservations per Period";
+            document.getElementById("removalLabel").textContent = "Fulfilled + Cancelled per Period";
+            document.getElementById("equation").textContent =
+                "Q(n+1) = Q(n) + N(n) - F(n) - C(n)";
+            document.getElementById("equationDescription").textContent =
+                "Active reservations equal previous reservations plus new reservations minus fulfilled and cancelled reservations. Enter their combined number in the last field.";
+        }
+    }
+
+    generateForecast();
+}
+
+function generateForecast() {
+    const model = document.getElementById("model").value;
+    const periods = Math.max(2, Math.min(30,
+        Number(document.getElementById("periods").value) || 8));
+
+    let sequence = [];
+    let equation = "";
+    let explanation = "";
+
+    if (model === "inventory" || model === "reservation") {
+        const initial = Math.max(0, Number(document.getElementById("initial").value) || 0);
+        const addition = Math.max(0, Number(document.getElementById("addition").value) || 0);
+        const removal = Math.max(0, Number(document.getElementById("removal").value) || 0);
+
+        sequence.push(initial);
+
+        for (let i = 1; i <= periods; i++) {
+            sequence.push(Math.max(0, sequence[i - 1] + addition - removal));
+        }
+
+        if (model === "inventory") {
+            equation = `S(n+1) = S(n) + ${addition} - ${removal}`;
+            explanation = `This is a first-order recurrence relation. The initial stock is ${initial}. Each period, ${addition} books are returned and ${removal} books are issued. The predicted sequence is generated using the previous period's stock. These are illustrative scenario values, not actual library transaction forecasts.`;
+        } else {
+            equation = `Q(n+1) = Q(n) + ${addition} - ${removal}`;
+            explanation = `This is a first-order reservation recurrence. The initial active reservations are ${initial}. Each period, ${addition} new reservations are added and ${removal} reservations are fulfilled or cancelled. These are illustrative scenario values, not actual reservation records.`;
+        }
+    } else {
+        const a0 = Number(document.getElementById("a0").value) || 0;
+        const a1 = Number(document.getElementById("a1").value) || 0;
+
+        sequence = [a0, a1];
+
+        for (let i = 2; i <= periods; i++) {
+            let next;
+
+            if (model === "distinct") {
+                next = 5 * sequence[i - 1] - 6 * sequence[i - 2];
+            } else {
+                next = 6 * sequence[i - 1] - 9 * sequence[i - 2];
+            }
+
+            sequence.push(next);
+        }
+
+        if (model === "distinct") {
+            equation = "a(n) = 5a(n-1) - 6a(n-2)";
+            explanation = "Characteristic equation: r² - 5r + 6 = 0. Factoring gives (r - 2)(r - 3) = 0. The roots are 2 and 3, which are distinct. The general solution is a(n) = A(2ⁿ) + B(3ⁿ).";
+        } else {
+            equation = "a(n) = 6a(n-1) - 9a(n-2)";
+            explanation = "Characteristic equation: r² - 6r + 9 = 0. Factoring gives (r - 3)² = 0. The repeated root is 3. The general solution is a(n) = (A + Bn)3ⁿ.";
+        }
+    }
+
+    document.getElementById("equation").textContent = equation;
+    document.getElementById("initialResult").textContent = sequence[0];
+    document.getElementById("finalResult").textContent = sequence[sequence.length - 1];
+    document.getElementById("periodResult").textContent = periods;
+
+    document.getElementById("mathExplanation").textContent = explanation;
+
+    const table = document.getElementById("sequenceTable");
+    table.innerHTML = "";
+
+    sequence.forEach((value, index) => {
+        const row = document.createElement("tr");
+        const periodCell = document.createElement("td");
+        const valueCell = document.createElement("td");
+
+        periodCell.textContent = index;
+        valueCell.textContent = Number.isInteger(value)
+            ? value
+            : Number(value.toFixed(3));
+
+        row.appendChild(periodCell);
+        row.appendChild(valueCell);
+        table.appendChild(row);
+    });
+
+    const labels = sequence.map((_, index) => "Period " + index);
+
+    if (forecastChart) {
+        forecastChart.destroy();
+    }
+
+    forecastChart = new Chart(
+        document.getElementById("forecastChart"),
+        {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Predicted Values",
+                    data: sequence,
+                    borderColor: "#45ead3",
+                    backgroundColor: "rgba(69,234,211,0.12)",
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: "#a58aff",
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: "#eaf0ff" }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: "#aab7d0" },
+                        grid: { color: "#26344b" }
+                    },
+                    y: {
+                        ticks: { color: "#aab7d0" },
+                        grid: { color: "#26344b" }
+                    }
+                }
+            }
+        }
+    );
+}
+
+generateForecast();
+</script>
+</body>
+</html>

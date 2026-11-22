@@ -1,0 +1,630 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIML INTELLIB | Admin Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:root {
+    --bg: #f7f4fc;
+    --white: #ffffff;
+    --purple: #8b5cf6;
+    --purple-dark: #7040cf;
+    --plum: #39204f;
+    --text: #30213f;
+    --muted: #887b98;
+    --border: #e8def5;
+    --shadow: 0 8px 25px rgba(73, 44, 105, 0.07);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #39204f, #4b2868);
+    padding: 28px 18px;
+    flex-shrink: 0;
+    color: white;
+    box-shadow: 5px 0 25px rgba(57, 32, 79, 0.10);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.logo span {
+    color: #d8c2ff;
+}
+
+.logo-sub {
+    color: #c7b1df;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.nav-title {
+    color: #c0a9d5;
+    font-size: 11px;
+    margin: 25px 10px 12px;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    color: #e6d9f2;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(100deg, #a77bea, #8b5cf6);
+    color: white;
+    box-shadow: 0 5px 14px rgba(20, 8, 40, 0.18);
+}
+
+/* DSC SUBMENU */
+
+.nav-submenu {
+    margin: 0 0 12px 15px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(216, 194, 255, 0.35);
+}
+
+.nav-submenu a {
+    display: block;
+    padding: 10px 11px;
+    margin-bottom: 5px;
+    color: #d8c8e8;
+    text-decoration: none;
+    font-size: 12px;
+    border-radius: 8px;
+    transition: .25s;
+    white-space: nowrap;
+}
+
+.nav-submenu a:hover {
+    background: rgba(167, 123, 234, 0.25);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: 55px;
+    color: #c0a9d5;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.topbar h1 {
+    font-size: 29px;
+    color: var(--plum);
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.user-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    line-height: 1.8;
+}
+
+.user-box span {
+    color: var(--purple-dark);
+    font-weight: 600;
+}
+
+/* PROFILE */
+
+.profile-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #eee7fb;
+    color: var(--purple-dark);
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.profile-info h2 {
+    margin-bottom: 8px;
+    color: var(--plum);
+}
+
+.profile-info p {
+    color: var(--muted);
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+.role {
+    display: inline-block;
+    background: #eee7fb;
+    color: var(--purple-dark);
+    padding: 7px 13px;
+    border-radius: 20px;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* DETAILS */
+
+.section-heading {
+    margin: 28px 0 18px;
+}
+
+.section-heading h2 {
+    color: var(--plum);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.detail-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+}
+
+.detail-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.detail-card h3 {
+    color: var(--plum);
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(73, 44, 105, 0.12);
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #a78bfa, #7040cf);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    color: var(--purple-dark);
+    font-size: 30px;
+}
+
+.loading {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+.error {
+    color: #c0392b;
+    background: #fff0ef;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        padding: 24px;
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo-sub {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        margin-top: 12px;
+    }
+
+    .nav-link {
+        display: inline-block;
+        margin-right: 4px;
+        padding: 10px;
+    }
+
+    .nav-submenu {
+        margin-left: 8px;
+    }
+
+    .nav-submenu a {
+        white-space: normal;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">✦ AIML <span>INTELLIB</span></div>
+        <p class="logo-sub">INTELLIGENT LIBRARY</p>
+
+        <p class="nav-title">MAIN MENU</p>
+
+        <a href="/" class="nav-link">
+            ◫ Dashboard
+        </a>
+
+        <a href="/library" class="nav-link">
+            ▣ Digital Library
+        </a>
+
+        <a href="/#dscUnit2Section" class="nav-link">
+            ∑ DSC Mathematics Lab
+        </a>
+
+        <div class="nav-submenu">
+            <a href="/#dscUnit2Section">▤ Smart Book Selection</a>
+            <a href="/#dscUnit3Section">⌘ Student–Book Mapping</a>
+            <a href="/#dscUnit4Section">∑ Recurrence Calculator</a>
+        </div>
+
+        <a href="/borrowings" class="nav-link">
+            ⇄ Issue & Return Records
+        </a>
+
+        <a href="/complaints" class="nav-link">
+            ◈ Complaint Box
+        </a>
+
+        <p class="nav-title">ACCOUNT</p>
+
+        <a href="/admin-profile" class="nav-link active">
+            ◉ My Profile
+        </a>
+
+        <a href="/logout" class="nav-link">
+            ↪ Logout
+        </a>
+
+        <div class="sidebar-bottom">
+            AIML INTELLIB<br>
+            Smart Digital Library<br>
+            Powered by AI & Technology
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>My Profile</h1>
+                <p class="subtitle">
+                    View your administrator account information.
+                </p>
+            </div>
+
+            <div class="user-box">
+                Account: <span>Administrator</span><br>
+                <span id="topAdminName">Loading...</span>
+            </div>
+
+        </header>
+
+        <div id="errorMessage"></div>
+
+        <div id="loading" class="loading">
+            Loading admin profile...
+        </div>
+
+        <section id="profileContent" style="display:none;">
+
+            <div class="profile-card">
+
+                <div class="avatar">A</div>
+
+                <div class="profile-info">
+                    <h2 id="adminName">Admin Name</h2>
+                    <p id="adminEmail">Email</p>
+                    <span class="role">Library Administrator</span>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Account Information</h2>
+                <p>Your administrator account details.</p>
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+                    <p>Admin ID</p>
+                    <h3 id="adminId">-</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p>Username</p>
+                    <h3 id="adminUsername">-</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p>Email Address</p>
+                    <h3 id="adminEmailDetail">-</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p>Account Created</p>
+                    <h3 id="adminCreated">-</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p>Account Role</p>
+                    <h3>Administrator</h3>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Library Management Statistics</h2>
+                <p>Overview of the library management activities.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Books</p>
+                    <h2 id="totalBooks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Available Books</p>
+                    <h2 id="availableBooks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Books Issued</p>
+                    <h2 id="issuedBooks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Registered Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Complaints</p>
+                    <h2 id="totalComplaints">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+async function loadAdminProfile() {
+
+    const loading = document.getElementById("loading");
+    const content = document.getElementById("profileContent");
+    const error = document.getElementById("errorMessage");
+
+    try {
+
+        const response = await fetch("/api/admin/profile", {
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.replace("/login");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Unable to load admin profile."
+            );
+        }
+
+        const admin = data.admin;
+        const stats = data.statistics;
+
+        document.getElementById("adminName").textContent =
+            admin.full_name || "-";
+
+        document.getElementById("topAdminName").textContent =
+            admin.full_name || "-";
+
+        document.getElementById("adminEmail").textContent =
+            admin.email || "-";
+
+        document.getElementById("adminId").textContent =
+            admin.id ?? "-";
+
+        document.getElementById("adminUsername").textContent =
+            admin.username || "-";
+
+        document.getElementById("adminEmailDetail").textContent =
+            admin.email || "-";
+
+        document.getElementById("adminCreated").textContent =
+            admin.created_at || "-";
+
+        document.getElementById("totalBooks").textContent =
+            stats.total_books ?? 0;
+
+        document.getElementById("availableBooks").textContent =
+            stats.available_books ?? 0;
+
+        document.getElementById("issuedBooks").textContent =
+            stats.issued_books ?? 0;
+
+        document.getElementById("totalStudents").textContent =
+            stats.total_students ?? 0;
+
+        document.getElementById("totalComplaints").textContent =
+            stats.total_complaints ?? 0;
+
+        loading.style.display = "none";
+        content.style.display = "block";
+
+    } catch (err) {
+
+        loading.style.display = "none";
+        error.className = "error";
+        error.textContent = err.message;
+
+    }
+}
+
+loadAdminProfile();
+</script>
+
+</body>
+</html>
+```
