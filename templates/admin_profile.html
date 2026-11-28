@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,15 +15,17 @@
 }
 
 :root {
-    --bg: #f7f4fc;
+    --bg: #fbf3f7;
     --white: #ffffff;
-    --purple: #8b5cf6;
-    --purple-dark: #7040cf;
-    --plum: #39204f;
-    --text: #30213f;
-    --muted: #887b98;
-    --border: #e8def5;
-    --shadow: 0 8px 25px rgba(73, 44, 105, 0.07);
+    --plum: #492747;
+    --plum-dark: #3d203b;
+    --plum-light: #704b68;
+    --dusty-rose: #bd8eae;
+    --dusty-rose-light: #d6b1c8;
+    --text: #382638;
+    --muted: #8d7b89;
+    --border: #eadde6;
+    --shadow: 0 8px 25px rgba(73, 39, 71, 0.07);
 }
 
 body {
@@ -40,12 +42,12 @@ body {
 /* SIDEBAR */
 
 .sidebar {
-    width: 245px;
-    background: linear-gradient(180deg, #39204f, #4b2868);
+    width: 263px;
+    background: linear-gradient(180deg, #492747, #56304f);
     padding: 28px 18px;
     flex-shrink: 0;
     color: white;
-    box-shadow: 5px 0 25px rgba(57, 32, 79, 0.10);
+    box-shadow: 5px 0 25px rgba(73, 39, 71, 0.10);
 }
 
 .logo {
@@ -56,18 +58,18 @@ body {
 }
 
 .logo span {
-    color: #d8c2ff;
+    color: #e0bfd2;
 }
 
 .logo-sub {
-    color: #c7b1df;
+    color: #d1b3c7;
     font-size: 10px;
     letter-spacing: 3px;
     margin-bottom: 40px;
 }
 
 .nav-title {
-    color: #c0a9d5;
+    color: #cbaec2;
     font-size: 11px;
     margin: 25px 10px 12px;
     letter-spacing: 2px;
@@ -77,7 +79,7 @@ body {
     display: block;
     padding: 13px 14px;
     margin-bottom: 7px;
-    color: #e6d9f2;
+    color: #eadce6;
     text-decoration: none;
     border-radius: 10px;
     font-size: 14px;
@@ -86,24 +88,24 @@ body {
 
 .nav-link:hover,
 .nav-link.active {
-    background: linear-gradient(100deg, #a77bea, #8b5cf6);
+    background: linear-gradient(100deg, #986889, #bd8eae);
     color: white;
-    box-shadow: 0 5px 14px rgba(20, 8, 40, 0.18);
+    box-shadow: 0 5px 14px rgba(20, 8, 30, 0.18);
 }
 
-/* DSC SUBMENU */
+/* SIDEBAR SUBMENU */
 
 .nav-submenu {
     margin: 0 0 12px 15px;
     padding-left: 12px;
-    border-left: 2px solid rgba(216, 194, 255, 0.35);
+    border-left: 2px solid rgba(224, 191, 210, 0.35);
 }
 
 .nav-submenu a {
     display: block;
     padding: 10px 11px;
     margin-bottom: 5px;
-    color: #d8c8e8;
+    color: #dfc8d7;
     text-decoration: none;
     font-size: 12px;
     border-radius: 8px;
@@ -112,13 +114,13 @@ body {
 }
 
 .nav-submenu a:hover {
-    background: rgba(167, 123, 234, 0.25);
+    background: rgba(189, 142, 174, 0.25);
     color: white;
 }
 
 .sidebar-bottom {
     margin-top: 55px;
-    color: #c0a9d5;
+    color: #cbaec2;
     font-size: 11px;
     line-height: 1.8;
 }
@@ -163,7 +165,7 @@ body {
 }
 
 .user-box span {
-    color: var(--purple-dark);
+    color: var(--plum-light);
     font-weight: 600;
 }
 
@@ -185,8 +187,8 @@ body {
     width: 90px;
     height: 90px;
     border-radius: 50%;
-    background: #eee7fb;
-    color: var(--purple-dark);
+    background: #f0e2eb;
+    color: var(--plum-light);
     display: grid;
     place-items: center;
     font-size: 35px;
@@ -207,8 +209,8 @@ body {
 
 .role {
     display: inline-block;
-    background: #eee7fb;
-    color: var(--purple-dark);
+    background: #f0e2eb;
+    color: var(--plum-light);
     padding: 7px 13px;
     border-radius: 20px;
     margin-top: 10px;
@@ -280,7 +282,7 @@ body {
 
 .stat-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(73, 44, 105, 0.12);
+    box-shadow: 0 12px 28px rgba(73, 39, 71, 0.12);
 }
 
 .stat-card::before {
@@ -290,7 +292,7 @@ body {
     top: 0;
     width: 5px;
     height: 100%;
-    background: linear-gradient(180deg, #a78bfa, #7040cf);
+    background: linear-gradient(180deg, #bd8eae, #704b68);
 }
 
 .stat-card p {
@@ -300,7 +302,7 @@ body {
 }
 
 .stat-card h2 {
-    color: var(--purple-dark);
+    color: var(--plum-light);
     font-size: 30px;
 }
 
@@ -311,8 +313,8 @@ body {
 }
 
 .error {
-    color: #c0392b;
-    background: #fff0ef;
+    color: #a83245;
+    background: #fff0f1;
     padding: 15px;
     border-radius: 10px;
     margin-bottom: 20px;
@@ -322,7 +324,7 @@ body {
 
 @media(max-width: 900px) {
     .sidebar {
-        width: 190px;
+        width: 210px;
     }
 
     .main {
@@ -387,44 +389,45 @@ body {
         <div class="logo">✦ AIML <span>INTELLIB</span></div>
         <p class="logo-sub">INTELLIGENT LIBRARY</p>
 
-        <p class="nav-title">MAIN MENU</p>
+<p class="nav-title">MAIN MENU</p>
 
-        <a href="/" class="nav-link">
-            ◫ Dashboard
-        </a>
+<a href="/" class="nav-link">
+    ◫ Dashboard
+</a>
 
-        <a href="/library" class="nav-link">
-            ▣ Digital Library
-        </a>
+<a href="/library" class="nav-link">
+    ▣ Manage Books
+</a>
 
-        <a href="/#dscUnit2Section" class="nav-link">
-            ∑ DSC Mathematics Lab
-        </a>
+<a href="/#adminStudentsSection" class="nav-link">
+    ♙ Manage Students
+</a>
 
-        <div class="nav-submenu">
-            <a href="/#dscUnit2Section">▤ Smart Book Selection</a>
-            <a href="/#dscUnit3Section">⌘ Student–Book Mapping</a>
-            <a href="/#dscUnit4Section">∑ Recurrence Calculator</a>
-        </div>
+<a href="/#adminBorrowingsSection" class="nav-link">
+    ⇄ Manage Borrowings
+</a>
 
-        <a href="/borrowings" class="nav-link">
-            ⇄ Issue & Return Records
-        </a>
+<a href="/#adminStudentReadingListsSection" class="nav-link">
+    ♡ Student Reading Lists
+</a>
 
-        <a href="/complaints" class="nav-link">
-            ◈ Complaint Box
-        </a>
+<a href="/dsc/unit-5" class="nav-link">
+    🔗 Library Connect
+</a>
 
-        <p class="nav-title">ACCOUNT</p>
+<a href="/complaints" class="nav-link">
+    ◈ Manage Complaints
+</a>
 
-        <a href="/admin-profile" class="nav-link active">
-            ◉ My Profile
-        </a>
+<p class="nav-title">ACCOUNT</p>
 
-        <a href="/logout" class="nav-link">
-            ↪ Logout
-        </a>
+<a href="/admin-profile" class="nav-link active">
+    ◉ Admin Profile
+</a>
 
+<a href="/logout" class="nav-link">
+    ↪ Logout
+</a>
         <div class="sidebar-bottom">
             AIML INTELLIB<br>
             Smart Digital Library<br>
@@ -438,7 +441,7 @@ body {
         <header class="topbar">
 
             <div>
-                <h1>My Profile</h1>
+                <h1>Admin Profile</h1>
                 <p class="subtitle">
                     View your administrator account information.
                 </p>
@@ -627,4 +630,3 @@ loadAdminProfile();
 
 </body>
 </html>
-```

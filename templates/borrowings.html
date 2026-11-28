@@ -486,6 +486,66 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+/* WELCOME SECTION - MATCH ISSUE & RETURN PAGE */
+.welcome-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.welcome-header h1 {
+    color: #392442;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.welcome-header p {
+    color: #968596;
+    font-size: 13px;
+    margin: 0;
+}
+
+.welcome-header .user-box {
+    background: white;
+    color: #392442;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid #eadde8;
+    flex-shrink: 0;
+}
+
+/* DARK PLUM BANNER */
+.activity-page-banner {
+    box-sizing: border-box;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #39204f, #70466f);
+    box-shadow: 0 10px 25px rgba(73, 44, 105, 0.18);
+}
+
+.activity-page-banner h2 {
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.activity-page-banner p {
+    color: #eee2ff;
+    font-size: 13px;
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .welcome-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
 </style>
 </head>
 
@@ -532,11 +592,25 @@ footer {
                 <span class="nav-icon">∑</span> Recurrence Calculator
             </a>
 
-        </div>
+               </div>
+
+        <a href="/dsc/unit-5" class="nav-link">
+    <span class="nav-icon">🔗</span>
+    <span>Library Connect</span>
+</a>
+
+    <a href="/#smartRecommendationsSection" class="nav-link">
+    <span class="nav-icon">✦</span>
+    <span>Smart Library Insights</span>
+</a>
 
         <a href="/borrowings" class="nav-link active">
             ◷ Digital Reading Activity
         </a>
+        <a href="/#issueReturnSection" class="nav-link">
+    <span class="nav-icon">⇄</span>
+    <span>Issue & Return Books</span>
+</a>
 
         <a href="/complaints" class="nav-link" id="complaintsLink">
             ◈ Complaint Box
@@ -562,22 +636,23 @@ footer {
 
     <main class="main">
 
-        <header class="topbar">
+  <!-- WELCOME SECTION -->
+<div class="welcome-header">
+    <div>
+        <h1>Welcome, <span id="userName">Please wait...</span>!</h1>
+        <p>Your intelligent digital library dashboard.</p>
+    </div>
 
-            <div>
-                <h1>Digital Reading Activity</h1>
-                <p class="subtitle">
-                    Keep track of your digital library activity.
-                </p>
-            </div>
+    <div class="user-box">
+        Account: <span id="userRole">Loading...</span>
+    </div>
+</div>
 
-            <div class="user-box">
-                Account: <span id="userRole">Loading...</span><br>
-                <span id="userName">Please wait...</span>
-            </div>
-
-        </header>
-
+<!-- DARK PLUM BANNER -->
+<div class="activity-page-banner">
+    <h2>Digital Reading Activity</h2>
+    <p>Keep track of your digital library activity.</p>
+</div>
         <div class="section-heading">
             <h2>My Reading Space</h2>
             <p>

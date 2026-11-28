@@ -6,6 +6,7 @@
 <title>AIML INTELLIB | Dashboard</title>
 
 <style>
+[hidden]{display:none !important}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 :root{
 --bg:#f7f4fc;--white:#fff;--panel:#fff;--lavender:#eee7fb;
@@ -2887,6 +2888,669 @@ td {
         gap: 7px;
     }
 }
+/* ==========================================
+   LIBRARY CONNECT - UNIT 5
+========================================== */
+
+.lc-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.lc-stat,
+.lc-panel {
+    background: #FFFFFF;
+    border: 1px solid #E8D9E4;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.lc-stat span {
+    color: #75446E;
+    font-size: 13px;
+}
+
+.lc-stat h3 {
+    color: #40213F;
+    font-size: 27px;
+    margin: 10px 0 0;
+}
+
+.lc-panel {
+    margin-bottom: 20px;
+}
+
+.lc-panel h3 {
+    color: #40213F;
+    margin-top: 0;
+}
+
+.lc-panel p {
+    color: #75446E;
+}
+
+.lc-panel select {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px;
+    border: 1px solid #C18DAF;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #40213F;
+    margin: 12px 0 18px;
+}
+
+.lc-selected-book,
+.lc-network-summary {
+    background: #F8EFF5;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+}
+
+.lc-selected-book h4,
+.lc-network-summary h4 {
+    color: #40213F;
+    margin-top: 0;
+}
+
+.lc-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.lc-related-book {
+    background: #F8EFF5;
+    border: 1px solid #E8D9E4;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lc-related-book strong {
+    color: #40213F;
+}
+
+.lc-related-book button {
+    background: #75446E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+.lc-related-book button:hover {
+    opacity: 0.88;
+}
+
+@media (max-width: 600px) {
+    .lc-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Library Connect Network */
+
+.lc-graph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 10px;
+    overflow-x: auto;
+}
+
+.lc-node {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 220px;
+    min-width: 150px;
+    min-height: 55px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.lc-main-node {
+    background: #40213F;
+    color: #FFFFFF;
+    border: 2px solid #C18DAF;
+}
+
+.lc-connection-line {
+    width: 2px;
+    height: 35px;
+    background: #C18DAF;
+}
+
+.lc-graph-branches {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+}
+
+.lc-book-node {
+    background: #F8EFF5;
+    color: #40213F;
+    border: 1px solid #C18DAF;
+    cursor: pointer;
+}
+
+.lc-book-node:hover {
+    background: #EEDCE9;
+}
+
+/* ==========================================
+   LIBRARY CONNECT - UNIT 5
+   PLUM DUST ROSE CHART DESIGN
+========================================== */
+
+:root {
+    --lc5-plum: #40213F;
+    --lc5-main: #75446E;
+    --lc5-rose: #C18DAF;
+    --lc5-border: #E8D9E4;
+    --lc5-bg: #F8EFF5;
+    --lc5-white: #FFFFFF;
+    --lc5-muted: #8D7788;
+}
+
+.lc5-feature {
+    background: var(--lc5-white);
+    border: 1px solid var(--lc5-border);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 22px 0;
+    box-shadow: 0 8px 24px rgba(64, 33, 63, 0.06);
+}
+
+.lc5-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+.lc5-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--lc5-bg);
+    color: var(--lc5-main);
+    font-size: 23px;
+}
+
+.lc5-heading h3 {
+    color: var(--lc5-plum);
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.lc5-description {
+    color: var(--lc5-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 8px 0 20px;
+}
+
+/* CHART CONTAINERS */
+
+.lc5-chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding: 12px 4px;
+    border-radius: 14px;
+    background: #FFFBFE;
+    border: 1px solid var(--lc5-border);
+}
+
+.lc5-bar-svg {
+    display: block;
+    width: 100%;
+    min-width: 520px;
+    height: auto;
+}
+
+.lc5-bar-label {
+    fill: var(--lc5-plum);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lc5-bar-value {
+    fill: var(--lc5-main);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.lc5-bar-track {
+    fill: var(--lc5-bg);
+}
+
+.lc5-bar {
+    fill: var(--lc5-main);
+    rx: 6;
+}
+
+.lc5-bar:nth-of-type(even) {
+    fill: var(--lc5-rose);
+}
+
+.lc5-axis-line {
+    stroke: var(--lc5-border);
+    stroke-width: 1;
+}
+
+.lc5-axis-label {
+    fill: var(--lc5-muted);
+    font-size: 10px;
+}
+
+/* CATEGORY PIE CHART */
+
+.lc5-pie-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 0.8fr);
+    align-items: center;
+    gap: 24px;
+}
+
+.lc5-pie-svg {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: auto;
+}
+
+.lc5-pie-slice {
+    stroke: var(--lc5-white);
+    stroke-width: 3;
+}
+
+.lc5-pie-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.lc5-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--lc5-plum);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lc5-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.lc5-legend-value {
+    margin-left: auto;
+    color: var(--lc5-main);
+    font-weight: 800;
+}
+
+/* EMPTY STATE */
+
+.lc5-empty {
+    padding: 24px;
+    border: 1px dashed var(--lc5-rose);
+    border-radius: 13px;
+    background: var(--lc5-bg);
+    color: var(--lc5-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+    .lc5-feature {
+        padding: 18px;
+    }
+
+    .lc5-pie-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lc5-pie-svg {
+        max-width: 280px;
+    }
+}
+/* STUDENT BORROWING FREQUENCY CHART */
+
+.lc5-frequency-svg {
+    display: block;
+    width: 100%;
+    min-width: 650px;
+    height: auto;
+}
+
+.lc5-frequency-value {
+    fill: #40213F;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.lc5-frequency-label {
+    fill: #40213F;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   PREMIUM ISSUE & RETURN BOOKS DESIGN
+   Existing Plum + Dusty Rose Theme
+========================================== */
+
+#issueReturnSection {
+    padding-bottom: 35px;
+}
+
+#issueReturnSection .section-heading {
+    margin-bottom: 25px;
+}
+
+#issueReturnSection .section-heading h2 {
+    color: #492642;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+#issueReturnSection .section-heading p {
+    color: #967d91;
+    font-size: 14px;
+}
+
+/* Main panels */
+#issueReturnSection > .panel {
+    background: linear-gradient(145deg, #ffffff, #fcf5f9);
+    border: 1px solid #ead9e5;
+    border-radius: 22px;
+    padding: 27px;
+    box-shadow: 0 8px 25px rgba(76, 36, 68, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#issueReturnSection > .panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(76, 36, 68, 0.12);
+}
+
+#issueReturnSection > .panel h3 {
+    color: #502b49;
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 22px;
+}
+
+/* Form labels */
+#issueReturnSection .form-group label {
+    color: #684761;
+    font-weight: 650;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+/* Input fields */
+#issueReturnSection input {
+    background: #fffafd;
+    border: 1px solid #e7d5e2;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #492642;
+    transition: all 0.25s ease;
+}
+
+#issueReturnSection input:focus {
+    outline: none;
+    border-color: #98658d;
+    box-shadow: 0 0 0 4px rgba(152, 101, 141, 0.13);
+    background: #ffffff;
+}
+
+/* Buttons */
+#issueReturnSection .primary-btn {
+    background: linear-gradient(135deg, #704568, #a36e96);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 24px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    box-shadow: 0 6px 15px rgba(100, 54, 91, 0.20);
+    transition: all 0.25s ease;
+}
+
+#issueReturnSection .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(100, 54, 91, 0.28);
+    filter: brightness(1.05);
+}
+
+/* Borrowing activity heading */
+#issueReturnSection #borrowingActivity {
+    margin-top: 20px;
+}
+
+#issueReturnSection #borrowingActivity > .panel {
+    background: linear-gradient(145deg, #ffffff, #fcf6fa);
+    border: 1px solid #ead9e5;
+    border-left: 5px solid #93618a;
+    border-radius: 19px;
+    padding: 23px;
+    margin-bottom: 22px;
+    box-shadow: 0 7px 22px rgba(76, 36, 68, 0.07);
+    transition: all 0.25s ease;
+}
+
+#issueReturnSection #borrowingActivity > .panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(76, 36, 68, 0.12);
+}
+
+/* Book title */
+#issueReturnSection #borrowingActivity h4 {
+    color: #512c4a;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+/* Detail boxes */
+#issueReturnSection #borrowingActivity .panel .panel {
+    background: #fbf3f8;
+    border: 1px solid #efdfeb;
+    border-radius: 13px;
+    padding: 16px;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+#issueReturnSection #borrowingActivity .panel .panel:hover {
+    background: #f7eaf2;
+    border-color: #d9b9d0;
+    transform: translateY(-2px);
+}
+
+#issueReturnSection #borrowingActivity small {
+    display: block;
+    color: #967b90;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+#issueReturnSection #borrowingActivity p {
+    color: #502b49;
+    font-size: 15px;
+    font-weight: 650;
+    margin: 0;
+}
+
+/* TIME heading */
+#issueReturnSection #borrowingActivity h4[style*="margin-top"] {
+    color: #916187;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 650px) {
+    #issueReturnSection > .panel {
+        padding: 18px;
+    }
+
+    #issueReturnSection #borrowingActivity > .panel {
+        padding: 16px;
+    }
+
+    #issueReturnSection #borrowingActivity .panel .panel {
+        padding: 11px;
+    }
+}
+
+/* =====================================
+   ADMIN STUDENT READING LISTS
+   DUST PLUM ROSE DESIGN
+===================================== */
+
+#adminStudentReadingListsSection .admin-reading-student {
+    background: #FFFFFF;
+    border: 1px solid #E8D9E4;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(64, 33, 63, 0.06);
+    transition: 0.25s ease;
+}
+
+#adminStudentReadingListsSection .admin-reading-student:hover {
+    border-color: #C18DAF;
+    box-shadow: 0 12px 28px rgba(64, 33, 63, 0.10);
+}
+
+#adminStudentReadingListsSection .reading-student-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+#adminStudentReadingListsSection .reading-student-name {
+    color: #40213F;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+#adminStudentReadingListsSection .reading-student-usn {
+    color: #8D7788;
+    font-size: 12px;
+}
+
+#adminStudentReadingListsSection .reading-book-count {
+    background: #F8EFF5;
+    color: #75446E;
+    border: 1px solid #E8D9E4;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#adminStudentReadingListsSection .reading-books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 15px;
+}
+
+#adminStudentReadingListsSection .reading-book-card {
+    background: #FFFBFD;
+    border: 1px solid #E8D9E4;
+    border-radius: 13px;
+    padding: 13px;
+    transition: 0.25s ease;
+    min-width: 0;
+}
+
+#adminStudentReadingListsSection .reading-book-card:hover {
+    transform: translateY(-4px);
+    border-color: #C18DAF;
+    box-shadow: 0 7px 18px rgba(64, 33, 63, 0.08);
+}
+
+#adminStudentReadingListsSection .reading-book-cover {
+    width: 100%;
+    height: 155px;
+    object-fit: contain;
+    background: #F8EFF5;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+#adminStudentReadingListsSection .reading-book-no-cover {
+    height: 155px;
+    display: grid;
+    place-items: center;
+    background: #F8EFF5;
+    color: #75446E;
+    border-radius: 9px;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+#adminStudentReadingListsSection .reading-book-title {
+    color: #40213F;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+#adminStudentReadingListsSection .reading-book-meta {
+    color: #8D7788;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    #adminStudentReadingListsSection .admin-reading-student {
+        padding: 15px;
+    }
+
+    #adminStudentReadingListsSection .reading-books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 </style>
 </head>
@@ -2900,39 +3564,58 @@ td {
 
     <p class="nav-title">MAIN MENU</p>
     <a href="/" class="nav-link" id="dashboardLink">◫ Dashboard</a>
-    <a href="/library" class="nav-link" id="libraryLink">▣ Digital Library</a>
-    <a href="/my-reading-list" class="nav-link" id="readingListLink">
-    ♡ My Reading List
+
+    <!-- STUDENT NAVIGATION -->
+    <div id="studentNavigation">
+        <a href="/library" class="nav-link" id="libraryLink">▣ Digital Library</a>
+        <a href="/my-reading-list" class="nav-link" id="readingListLink">♡ My Reading List</a>
+        <a href="/dsc" class="nav-link" id="dscLink">∑ DSC Mathematics Lab</a>
+
+        <div class="nav-submenu">
+            <a href="/dsc/unit-2" class="nav-sublink" id="dscUnit2Link">
+                <span class="nav-icon">▤</span> Smart Book Selection
+            </a>
+            <a href="/dsc/unit-3" class="nav-sublink" id="dscUnit3Link">
+                <span class="nav-icon">⌘</span> Student–Book Mapping
+            </a>
+            <a href="/dsc/unit-4" class="nav-sublink" id="dscUnit4Link">
+                <span class="nav-icon">∑</span> Recurrence Calculator
+            </a>
+              </div>
+
+        <!-- LIBRARY CONNECT -->
+        <a href="/dsc/unit-5" class="nav-link" id="libraryConnectLink">
+            <span class="nav-icon">🔗</span>
+            <span>Library Connect</span>
+        </a>
+
+        <!-- UNIT 6 - SMART BOOK RECOMMENDATIONS -->
+<a href="/#smartRecommendationsSection"
+   class="nav-link"
+   id="smartRecommendationsLink">
+    <span class="nav-icon">✦</span>
+    <span>Smart Library Insights</span>
 </a>
-
-<a href="/dsc" class="nav-link" id="dscLink">
-    ∑ DSC Mathematics Lab
+        <a href="/borrowings" class="nav-link">
+    <span class="nav-icon">◷</span>
+    <span>Digital Reading Activity</span>
 </a>
+        <a href="/#issueReturnSection" class="nav-link" id="issueReturnLink">
+    <span class="nav-icon">⇄</span>
+    <span>Issue & Return Books</span>
+</a>
+        <a href="/complaints" class="nav-link" id="complaintsLink">◈ Complaint Box</a>
+    </div>
 
-<!-- DSC UNIT SUBMENU -->
-
-
-
-<div class="nav-submenu">
-
-    <a href="/dsc/unit-2" class="nav-sublink" id="dscUnit2Link">
-        <span class="nav-icon">▤</span> Smart Book Selection
-    </a>
-
-    <a href="/dsc/unit-3" class="nav-sublink" id="dscUnit3Link">
-        <span class="nav-icon">⌘</span> Student–Book Mapping
-    </a>
-
-    <a href="/dsc/unit-4" class="nav-sublink" id="dscUnit4Link">
-        <span class="nav-icon">∑</span> Recurrence Calculator
-    </a>
-
-</div>
-
-
-
-<a href="/borrowings" class="nav-link">⇄ Digital Reading Activity</a>
-    <a href="/complaints" class="nav-link" id="complaintsLink">◈ Complaint Box</a>
+    <!-- ADMIN NAVIGATION -->
+    <div id="adminNavigation" hidden>
+        <a href="/library" class="nav-link" id="adminBooksLink">▣ Manage Books</a>
+        <a href="/#adminStudentsSection" class="nav-link" id="adminStudentsLink">♙ Manage Students</a>
+        <a href="/#adminBorrowingsSection" class="nav-link" id="adminBorrowingsLink">⇄ Manage Borrowings</a>
+        <a href="/#adminStudentReadingListsSection" class="nav-link" id="adminStudentReadingListsLink">♡ Student Reading Lists</a>
+       <a href="/dsc/unit-5" class="nav-link" id="adminLibraryConnectLink">🔗 Library Connect</a>
+        <a href="/complaints" class="nav-link" id="adminComplaintsLink">◈ Manage Complaints</a>
+    </div>
 
     <p class="nav-title">ACCOUNT</p>
     <a href="/profile" class="nav-link" id="profileLink">◉ My Profile</a>
@@ -2977,10 +3660,18 @@ td {
             <p>Available Books</p><h2 id="availableBooks">0</h2>
             <span>Ready to borrow</span>
         </article>
+        <article class="stat admin-only-stat" id="adminStudentStat" hidden>
+            <p>Registered Students</p><h2 id="totalStudents">0</h2>
+            <span>Student accounts</span>
+        </article>
+        <article class="stat admin-only-stat" id="adminPendingStat" hidden>
+            <p>Pending Complaints</p><h2 id="pendingComplaints">0</h2>
+            <span>Awaiting resolution</span>
+        </article>
     </div>
 
 <!-- PERSONALIZED LIBRARY SERVICES -->
-<div class="dashboard-feature-grid">
+<div class="dashboard-feature-grid" id="studentDashboardFeatures">
 
     <div class="panel dashboard-feature">
         <h3>✨ Recommended for You</h3>
@@ -3022,12 +3713,93 @@ td {
         <div id="recentBorrowings" class="empty">Loading borrowing records...</div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="studentExplorePanel">
         <h3>Explore Your Library</h3>
         <p class="subtitle">Browse books, issue available books, view your borrowing records and access student services.</p>
         <br>
         <button class="primary-btn" onclick="window.location.href='/library'">Explore Digital Library →</button>
     </div>
+
+    <div class="panel" id="adminDashboardActions" hidden>
+        <h3>Library Administration</h3>
+        <p class="subtitle">Manage the collection, borrowing activity, and student complaints.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+            <button class="primary-btn" onclick="window.location.href='/library'">Manage Books</button>
+            <button class="primary-btn" onclick="window.location.href='/#adminBorrowingsSection'">Manage Borrowings</button>
+            <button class="primary-btn" onclick="window.location.href='/complaints'">Manage Complaints</button>
+        </div>
+    </div>
+</section>
+
+<!-- ADMIN: MANAGE STUDENTS (SEPARATE PAGE) -->
+<section class="page-section" id="adminStudentsSection">
+    <div class="section-heading">
+        <h2>Manage Students</h2>
+        <p>View registered student accounts and library membership status.</p>
+    </div>
+    <div class="panel" id="adminStudentsPanel">
+        <h3>Registered Students</h3>
+        <div id="adminStudentsTable" class="empty">Loading student records...</div>
+    </div>
+</section>
+
+<!-- ADMIN: MANAGE BORROWINGS (SEPARATE PAGE) -->
+<section class="page-section" id="adminBorrowingsSection">
+    <div class="section-heading">
+        <h2>Manage Borrowings</h2>
+        <p>Review all issue and return transactions. Active issued books can be marked as returned.</p>
+    </div>
+    <div class="panel" id="adminBorrowingsPanel">
+        <h3>Borrowing Records</h3>
+        <div id="adminBorrowingsTable" class="empty">Loading borrowing records...</div>
+    </div>
+</section>
+
+<!-- ADMIN: STUDENT READING LISTS -->
+<section class="page-section" id="adminStudentReadingListsSection">
+
+    <div class="section-heading">
+        <h2>Student Reading Lists</h2>
+        <p>View the books saved by each registered student.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <p>Total Students</p>
+            <h2 id="readingListStudentCount">0</h2>
+            <span>Registered students</span>
+        </div>
+
+        <div class="stat">
+            <p>Students with Saved Books</p>
+            <h2 id="readingListActiveStudentCount">0</h2>
+            <span>Students who saved at least one book</span>
+        </div>
+
+        <div class="stat">
+            <p>Total Saved Books</p>
+            <h2 id="readingListBookCount">0</h2>
+            <span>Books across all student lists</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Search Student Reading Lists</h3>
+
+        <div class="field">
+            <input
+                type="text"
+                id="studentReadingListSearch"
+                placeholder="Search by student name or USN..."
+                oninput="filterAdminReadingLists()"
+            >
+        </div>
+
+        <div id="adminStudentReadingListsContainer" class="empty">
+            Loading student reading lists...
+        </div>
+    </div>
+
 </section>
 
 <!-- DIGITAL LIBRARY -->
@@ -3446,9 +4218,61 @@ td {
 
 </section>
 
+<!-- UNIT 5 - LIBRARY CONNECT -->
+<section id="dscUnit5Section" class="page-section">
 
+    <div class="unit-banner">
+        <h2>Library Connect</h2>
+        <p>Discover connections between students and books using actual library borrowing records.</p>
+    </div>
 
+    <div id="libraryConnectContent">
+        <p>Library Connect is getting ready...</p>
+    </div>
 
+</section>
+<!-- UNIT 6 - SMART BOOK DEMAND ASSISTANT -->
+<section id="smartRecommendationsSection" class="page-section">
+
+    <div class="unit-banner">
+        <h2>Smart Library Insights</h2>
+        <p>Check book demand, current availability and suitable available alternatives.</p>
+    </div>
+
+    <div class="panel">
+        <h3>🔎 Find a Book</h3>
+        <p>Search a book title to check its demand level and availability.</p>
+
+        <div class="book-tools">
+            <input type="search"
+                   id="u6BookSearch"
+                   placeholder="Enter book title...">
+
+            <button class="primary-btn"
+                    type="button"
+                    onclick="initializeSmartRecommendations()">
+                Check Book
+            </button>
+        </div>
+
+        <div id="u6SearchResults"></div>
+    </div>
+
+    <div class="panel">
+        <h3>📊 Library Demand Overview</h3>
+        <div id="u6DemandOverview">
+            <p class="empty">Loading demand information...</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>📚 Books by Demand Level</h3>
+        <div id="u6DemandBooks">
+            <p class="empty">Loading books...</p>
+        </div>
+    </div>
+
+</section>
 <!-- COMPLAINT BOX -->
 <section class="page-section" id="complaintsSection">
     <div class="section-heading">
@@ -3499,6 +4323,71 @@ td {
     </div>
 </section>
 
+<!-- ISSUE & RETURN BOOKS -->
+<section id="issueReturnSection" class="page-section">
+<div class="unit-banner">
+    <h2>Issue & Return Books</h2>
+    <p>Manage your book issuing and returning activity.</p>
+</div>
+
+    <!-- ISSUE BOOK -->
+    <div class="panel">
+        <h3>Issue a Book</h3>
+
+        <div class="form-group">
+            <label>Book Name</label>
+            <input type="text"
+                   id="issueBookName"
+                   placeholder="Enter Book Name">
+        </div>
+
+        <div class="form-group">
+            <label>Book ID</label>
+            <input type="number"
+                   id="issueBookId"
+                   placeholder="Enter Book ID">
+        </div>
+
+        <button class="primary-btn"
+                type="button"
+                onclick="issueBookUsingDetails()">
+            Issue Book
+        </button>
+
+        <div id="issueBookResult" style="margin-top:15px;"></div>
+    </div>
+
+    <!-- RETURN BOOK -->
+    <div class="panel" style="margin-top:24px;">
+        <h3>Return a Book</h3>
+
+        <div class="form-group">
+            <label>Book ID</label>
+            <input type="number"
+                   id="returnBookId"
+                   placeholder="Enter Book ID">
+        </div>
+
+        <button class="primary-btn"
+                type="button"
+                onclick="returnBookByEnteredId()">
+            Return Book
+        </button>
+
+        <div id="returnBookResult" style="margin-top:15px;"></div>
+    </div>
+
+    <!-- BORROWING ACTIVITY -->
+    <div class="panel" style="margin-top:24px;">
+        <h3>Borrowing Activity</h3>
+
+        <div id="borrowingActivity">
+            <p class="empty">Loading borrowing activity...</p>
+        </div>
+    </div>
+
+</section>
+
 </main>
 </div>
 
@@ -3507,6 +4396,7 @@ const PAGE = {{ page|default('dashboard')|tojson }};
 let currentUser = null;
 let allBooks = [];
 let allBorrowings = [];
+let adminStudentReadingLists = [];
 let u4StockInitialized = false;
 
 const pageConfig = {
@@ -3539,9 +4429,18 @@ const pageConfig = {
         section: "dscUnit4Section",
         link: "dscUnit4Link"
     },
+        "dsc-unit-5": {
+        section: "dscUnit5Section",
+        link: "libraryConnectLink"
+    },
     "my-reading-list": {
     section: "myReadingListSection",
     link: "readingListLink"
+},
+
+"issue-return": {
+    section: "issueReturnSection",
+    link: "issueReturnLink"
 }
 };
 
@@ -3593,7 +4492,25 @@ async function apiRequest(url, options = {}) {
         window.location.replace("/login");
         throw new Error("Please log in again.");
     }
-    if(!response.ok) throw new Error(data.error || "Request failed.");
+    if (!response.ok) {
+    const reasons = Array.isArray(data.reasons)
+        ? data.reasons.join("\n")
+        : "";
+
+    const conditions = data.conditions
+        ? Object.entries(data.conditions)
+            .filter(([key, value]) => value === false)
+            .map(([key]) => key.replaceAll("_", " "))
+            .join(", ")
+        : "";
+
+    throw new Error(
+        reasons ||
+        (conditions
+            ? `Issue blocked because: ${conditions}`
+            : data.error || data.message || `Request failed (${response.status})`)
+    );
+}
     return data;
 }
 
@@ -3617,16 +4534,51 @@ async function loadUser() {
         document.getElementById("welcomeHeading").textContent =
             "Welcome, " + name + "!";
 
-        if(role === "admin") {
-            document.getElementById("profileLink").href = "/admin-profile";
+        const isAdmin = role === "admin";
+
+        document.getElementById("studentNavigation").hidden = isAdmin;
+        document.getElementById("adminNavigation").hidden = !isAdmin;
+        document.getElementById("profileLink").href =
+            isAdmin ? "/admin-profile" : "/profile";
+        document.getElementById("profileLink").textContent =
+            isAdmin ? "◉ Admin Profile" : "◉ My Profile";
+
+        if (isAdmin) {
+            if (PAGE === "library") {
+                document.getElementById("adminBooksLink").classList.add("active");
+                document.getElementById("libraryLink").classList.remove("active");
+            }
+            if (PAGE === "complaints") {
+                document.getElementById("adminComplaintsLink").classList.add("active");
+                document.getElementById("complaintsLink").classList.remove("active");
+            }
+
             document.getElementById("adminBookPanel").hidden = false;
             document.getElementById("complaintFormPanel").hidden = true;
             document.getElementById("eligibilityPanel").hidden = true;
+
+            document.getElementById("studentDashboardFeatures").hidden = true;
+            document.getElementById("studentExplorePanel").hidden = true;
+            document.getElementById("adminDashboardActions").hidden = false;
+            document.getElementById("adminStudentStat").hidden = false;
+            document.getElementById("adminPendingStat").hidden = false;
+
+            document.getElementById("welcomeHeading").textContent =
+                "Library Administration";
+            document.querySelector(".topbar .subtitle").textContent =
+                "Manage books, borrowing records, students, and complaints.";
+            document.querySelector("#dashboardSection .section-heading h2").textContent =
+                "Admin Dashboard Overview";
+            document.querySelector("#dashboardSection .section-heading p").textContent =
+                "Monitor the library collection and manage daily operations.";
         } else {
-            document.getElementById("profileLink").href = "/profile";
+            document.getElementById("adminBookPanel").hidden = true;
         }
 
         await loadDashboardData();
+
+        activateAdminSectionFromHash();
+        activateStudentSectionFromHash();
     } catch(error) {
         console.error("User loading error:", error);
         if(error.message !== "Please log in again.") {
@@ -3635,6 +4587,242 @@ async function loadUser() {
     }
 }
 
+// ADMIN PAGE NAVIGATION: OPEN STUDENTS / BORROWINGS AS SEPARATE PAGES
+function activateAdminSectionFromHash() {
+    if (currentUser?.user_type !== "admin") return;
+
+    const sectionByHash = {
+        "#adminStudentsSection": {
+            section: "adminStudentsSection",
+            link: "adminStudentsLink",
+            title: "Manage Students",
+            subtitle: "View registered student accounts and library membership status."
+        },
+        "#adminBorrowingsSection": {
+            section: "adminBorrowingsSection",
+            link: "adminBorrowingsLink",
+            title: "Manage Borrowings",
+            subtitle: "Review issue and return transactions across the library."
+        },
+        "#adminStudentReadingListsSection": {
+            section: "adminStudentReadingListsSection",
+            link: "adminStudentReadingListsLink",
+            title: "Student Reading Lists",
+            subtitle: "View books saved by registered students."
+        }
+    };
+
+    const page = sectionByHash[window.location.hash];
+    if (!page) return;
+
+    document.querySelectorAll("main > .page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const targetSection = document.getElementById(page.section);
+    if (targetSection) targetSection.classList.add("active");
+
+    document.querySelectorAll("#adminNavigation .nav-link").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    const activeAdminLink = document.getElementById(page.link);
+    if (activeAdminLink) activeAdminLink.classList.add("active");
+
+    document.getElementById("welcomeHeading").textContent = page.title;
+    document.querySelector(".topbar .subtitle").textContent = page.subtitle;
+
+    if (page.section === "adminStudentReadingListsSection") {
+        loadAdminStudentReadingLists();
+    }
+}
+// STUDENT PAGE NAVIGATION
+function activateStudentSectionFromHash() {
+    if (currentUser?.user_type !== "student") return;
+
+    const sectionMap = {
+        "#issueReturnSection": {
+            section: "issueReturnSection",
+            link: "issueReturnLink",
+            action: loadIssueReturnBooks
+        },
+        "#smartRecommendationsSection": {
+            section: "smartRecommendationsSection",
+            link: "smartRecommendationsLink",
+            action: initializeSmartRecommendations
+        }
+    };
+
+    const page = sectionMap[window.location.hash];
+
+    if (!page) return;
+
+    document.querySelectorAll("main > .page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    const section = document.getElementById(page.section);
+    const link = document.getElementById(page.link);
+
+    if (section) section.classList.add("active");
+    if (link) link.classList.add("active");
+
+    page.action();
+}
+window.addEventListener("hashchange", () => {
+    activateAdminSectionFromHash();
+    activateStudentSectionFromHash();
+});
+// ADMIN: LOAD ALL STUDENT READING LISTS
+async function loadAdminStudentReadingLists() {
+
+    const container = document.getElementById(
+        "adminStudentReadingListsContainer"
+    );
+
+    if (!container) return;
+
+    container.innerHTML =
+        '<p class="empty">Loading student reading lists...</p>';
+
+    try {
+        const data = await apiRequest(
+            "/api/admin/student-reading-lists"
+        );
+
+        if (!data.success) {
+            throw new Error("Unable to load reading lists.");
+        }
+
+        adminStudentReadingLists = data.students || [];
+
+        document.getElementById("readingListStudentCount").textContent =
+            data.total_students || 0;
+
+        document.getElementById("readingListBookCount").textContent =
+            data.total_saved_books || 0;
+
+        document.getElementById("readingListActiveStudentCount").textContent =
+            adminStudentReadingLists.filter(
+                student => student.books.length > 0
+            ).length;
+
+        displayAdminStudentReadingLists(adminStudentReadingLists);
+
+    } catch (error) {
+        console.error("Admin reading lists error:", error);
+
+        container.innerHTML =
+            '<p class="empty">Unable to load student reading lists.</p>';
+    }
+}
+
+
+// ADMIN: DISPLAY STUDENT READING LISTS
+
+function displayAdminStudentReadingLists(students) {
+    const container = document.getElementById(
+        "adminStudentReadingListsContainer"
+    );
+
+    if (!container) return;
+
+    students = students.filter(
+        student => student.books && student.books.length > 0
+    );
+
+    if (!students.length) {
+        container.innerHTML =
+            '<p class="empty">No students have saved any books yet.</p>';
+        return;
+    }
+
+    container.innerHTML = students.map(student => `
+        <div class="admin-reading-student">
+
+            <div class="reading-student-header">
+                <div>
+                    <h3 class="reading-student-name">
+                        ${escapeHTML(student.full_name)}
+                    </h3>
+
+                    <p class="reading-student-usn">
+                        USN: ${escapeHTML(student.usn || "Not available")}
+                    </p>
+                </div>
+
+                <span class="reading-book-count">
+                    ${student.books.length} Saved
+                    ${student.books.length === 1 ? "Book" : "Books"}
+                </span>
+            </div>
+
+            <div class="reading-books-grid">
+
+                ${student.books.map(book => `
+                    <div class="reading-book-card">
+
+                        ${
+                            book.cover_image
+                            ? `
+                                <img
+                                    src="${escapeHTML(book.cover_image)}"
+                                    alt="${escapeHTML(book.title)}"
+                                    class="reading-book-cover"
+                                    loading="lazy"
+                                    onerror="this.outerHTML='<div class=&quot;reading-book-no-cover&quot;>📖</div>'"
+                                >
+                            `
+                            : `
+                                <div class="reading-book-no-cover">
+                                    📖
+                                </div>
+                            `
+                        }
+
+                        <h4 class="reading-book-title">
+                            ${escapeHTML(book.title)}
+                        </h4>
+
+                        <p class="reading-book-meta">
+                            Author: ${escapeHTML(book.author || "Unknown")}
+                        </p>
+
+                        <p class="reading-book-meta">
+                            Category: ${escapeHTML(book.category || "General")}
+                        </p>
+
+                    </div>
+                `).join("")}
+
+            </div>
+        </div>
+    `).join("");
+}
+
+// ADMIN: SEARCH STUDENT READING LISTS
+function filterAdminReadingLists() {
+
+    const searchInput = document.getElementById(
+        "studentReadingListSearch"
+    );
+
+    const searchText = searchInput.value.trim().toLowerCase();
+
+    const filteredStudents = adminStudentReadingLists.filter(student => {
+
+        const name = String(student.full_name || "").toLowerCase();
+        const usn = String(student.usn || "").toLowerCase();
+
+        return name.includes(searchText) || usn.includes(searchText);
+    });
+
+    displayAdminStudentReadingLists(filteredStudents);
+}
 // DASHBOARD LIBRARY STATISTICS
 function updateDashboardBookStats() {
     const totalBooks = allBooks.length;
@@ -3651,7 +4839,122 @@ function updateDashboardBookStats() {
     document.getElementById("issuedBooks").textContent = issuedCount;
     document.getElementById("availableBooks").textContent = availableCount;
 }
-       // LOAD DASHBOARD DATA
+// ADMIN: DISPLAY REGISTERED STUDENTS
+function displayAdminStudents(students) {
+    const container = document.getElementById("adminStudentsTable");
+    const totalElement = document.getElementById("totalStudents");
+
+    if (totalElement) totalElement.textContent = students.length;
+
+    if (!container) return;
+
+    if (!students.length) {
+        container.innerHTML = '<p class="empty">No registered students found.</p>';
+        return;
+    }
+
+    container.innerHTML = `
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>USN</th>
+                        <th>Email</th>
+                        <th>Semester</th>
+                        <th>Membership</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${students.map(student => `
+                        <tr>
+                            <td>${escapeHTML(student.full_name)}</td>
+                            <td>${escapeHTML(student.usn)}</td>
+                            <td>${escapeHTML(student.email)}</td>
+                            <td>${escapeHTML(student.semester)}</td>
+                            <td>${Number(student.membership_valid) === 1 ? "Valid" : "Inactive"}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+// ADMIN: DISPLAY ALL BORROWING RECORDS
+function displayAdminBorrowings(records) {
+    const container = document.getElementById("adminBorrowingsTable");
+    if (!container) return;
+
+    if (!records.length) {
+        container.innerHTML = '<p class="empty">No borrowing records found.</p>';
+        return;
+    }
+
+    const sortedRecords = [...records].sort((a, b) =>
+        new Date(b.issue_date || 0) - new Date(a.issue_date || 0)
+    );
+
+    container.innerHTML = `
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${sortedRecords.map(record => `
+                        <tr>
+                            <td>${escapeHTML(record.title || "Book unavailable")}</td>
+                            <td>${escapeHTML(record.borrower_name || "Unknown")}</td>
+                            <td>${escapeHTML(record.issue_date || "—")}</td>
+                            <td>${escapeHTML(record.return_date || "—")}</td>
+                            <td>${escapeHTML(record.status || "—")}</td>
+                            <td>
+                                ${String(record.status || "").toLowerCase() === "issued"
+                                    ? `<button class="small-btn" onclick="adminReturnBook(${Number(record.book_id)})">Mark Returned</button>`
+                                    : "—"}
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+// ADMIN: MARK A BOOK AS RETURNED
+async function adminReturnBook(bookId) {
+    if (!confirm("Confirm that this book has been returned?")) return;
+
+    try {
+        const result = await apiRequest(`/api/return/${bookId}`, {
+            method: "POST"
+        });
+
+        alert(result.message || "Book return recorded.");
+        const [books, borrowings] = await Promise.all([
+            apiRequest("/api/books"),
+            apiRequest("/api/borrowings")
+        ]);
+
+        allBooks = books || [];
+        allBorrowings = borrowings || [];
+        updateDashboardBookStats();
+        displayBorrowings();
+        displayAdminBorrowings(allBorrowings);
+    } catch (error) {
+        alert(error.message || "Unable to update the borrowing record.");
+    }
+}
+
+// LOAD DASHBOARD DATA
 async function loadDashboardData() {
     try {
         const results = await Promise.all([
@@ -3668,10 +4971,34 @@ async function loadDashboardData() {
         updateEligibilityBookOptions();
         initializeUnit2BookPicker();
         initializeUnit3();
+                if (PAGE === "dsc-unit-5") {
+            initializeLibraryConnect();
+        }
         filterBooks();
         displayDashboardFeatures();
         displayBorrowings();
         displayComplaints(results[2]);
+
+        if (currentUser?.user_type === "admin") {
+            displayAdminBorrowings(allBorrowings);
+
+            try {
+                const students = await apiRequest("/api/students");
+                displayAdminStudents(students || []);
+            } catch (studentError) {
+                const studentContainer = document.getElementById("adminStudentsTable");
+                if (studentContainer) {
+                    studentContainer.innerHTML =
+                        '<p class="empty">Unable to load student records.</p>';
+                }
+            }
+
+            const pendingCount = (results[2] || []).filter(item =>
+                ["Pending", "Not Resolved"].includes(String(item.status || ""))
+            ).length;
+            document.getElementById("pendingComplaints").textContent =
+                pendingCount;
+        }
 
         // LOAD SAVED BOOKS WHEN MY READING LIST IS OPEN
         if (PAGE === "my-reading-list") {
@@ -3682,6 +5009,384 @@ async function loadDashboardData() {
         console.error("Dashboard data error:", error);
     }
 }
+
+// ========================================
+// STUDENT ISSUE & RETURN BOOKS
+// ========================================
+
+async function loadIssueReturnBooks() {
+    if (currentUser?.user_type !== "student") return;
+
+    const container = document.getElementById("borrowingActivity");
+    if (!container) return;
+
+    container.innerHTML =
+        '<p class="empty">Loading borrowing activity...</p>';
+
+    try {
+        const [books, borrowings] = await Promise.all([
+            apiRequest("/api/books"),
+            apiRequest("/api/borrowings")
+        ]);
+
+        allBooks = books;
+        allBorrowings = borrowings;
+
+        displayBorrowingActivity();
+
+    } catch (error) {
+        container.innerHTML =
+            '<p class="empty">Unable to load borrowing activity.</p>';
+        console.error(error);
+    }
+}
+
+
+// ISSUE BOOK USING BOOK NAME AND ID
+
+async function issueBookUsingDetails() {
+    const nameInput = document.getElementById("issueBookName");
+    const idInput = document.getElementById("issueBookId");
+    const result = document.getElementById("issueBookResult");
+
+    const bookName = nameInput.value.trim().toLowerCase();
+    const bookId = Number(idInput.value);
+
+    if (!bookName || !Number.isInteger(bookId) || bookId <= 0) {
+        result.innerHTML =
+            '<p class="empty">Enter both a valid Book Name and Book ID.</p>';
+        return;
+    }
+
+    // Match the student's Book ID with catalogue_no
+    const book = allBooks.find(item =>
+        Number(item.catalogue_no) === bookId &&
+        String(item.title || "").trim().toLowerCase() === bookName
+    );
+
+    if (!book) {
+        result.innerHTML =
+            '<p class="empty">Book Name and Book ID do not match.</p>';
+        return;
+    }
+
+    if (Number(book.available) !== 1) {
+        result.innerHTML =
+            '<p class="empty">This book is currently unavailable.</p>';
+        return;
+    }
+
+    if (!confirm(`Do you want to issue "${book.title}"?`)) return;
+
+    try {
+        // Send the actual database ID to the existing API
+        await apiRequest("/api/issue", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                book_id: book.id
+            })
+        });
+
+        result.innerHTML = "<p>Book issued successfully!</p>";
+
+        nameInput.value = "";
+        idInput.value = "";
+
+        await loadIssueReturnBooks();
+        await loadDashboardData();
+
+    } catch (error) {
+        result.innerHTML =
+            `<p class="empty">${escapeHTML(error.message || "Unable to issue book.")}</p>`;
+    }
+}
+
+
+
+// RETURN BOOK USING BOOK ID
+
+async function returnBookByEnteredId() {
+    if (currentUser?.user_type !== "student") return;
+
+    const input = document.getElementById("returnBookId");
+    const result = document.getElementById("returnBookResult");
+
+    const enteredId = Number(input.value);
+
+    if (!Number.isInteger(enteredId) || enteredId <= 0) {
+        result.textContent = "Please enter a valid Book ID.";
+        return;
+    }
+
+    const issuedRecord = allBorrowings.find(record => {
+        if (record.status !== "Issued") return false;
+
+        if (Number(record.book_id) === enteredId) {
+            return true;
+        }
+
+        const book = allBooks.find(item =>
+            Number(item.id) === Number(record.book_id)
+        );
+
+        return book &&
+            Number(book.catalogue_no) === enteredId;
+    });
+
+    if (!issuedRecord) {
+        result.textContent =
+            "No active borrowing found for this Book ID.";
+        return;
+    }
+
+    if (!confirm(`Do you want to return "${issuedRecord.title}"?`)) {
+        return;
+    }
+
+    try {
+        await apiRequest(`/api/return/${issuedRecord.book_id}`, {
+            method: "POST"
+        });
+
+        result.textContent = "Book returned successfully!";
+        input.value = "";
+
+        await loadIssueReturnBooks();
+        await loadDashboardData();
+
+    } catch (error) {
+        result.textContent =
+            error.message || "Unable to return book.";
+    }
+}
+
+
+// AUTOMATIC BORROWING ACTIVITY CARDS
+function displayBorrowingActivity() {
+    const container = document.getElementById("borrowingActivity");
+    if (!container) return;
+
+    if (!allBorrowings.length) {
+        container.innerHTML =
+            '<p class="empty">No borrowing activity found.</p>';
+        return;
+    }
+
+    container.innerHTML = allBorrowings.map(record => {
+        const returned = record.status === "Returned";
+
+        // Get the public catalogue Book ID
+        const bookDetails = allBooks.find(
+            book => Number(book.id) === Number(record.book_id)
+        );
+
+        const displayBookId = bookDetails
+            ? bookDetails.catalogue_no
+            : record.book_id;
+
+        const formatDate = value => {
+            if (!value) return "—";
+
+            const date = new Date(value.replace(" ", "T"));
+            if (Number.isNaN(date.getTime())) return value;
+
+            return date.toLocaleDateString("en-IN");
+        };
+
+        const formatTime = value => {
+            if (!value) return "—";
+
+            const date = new Date(value.replace(" ", "T"));
+            if (Number.isNaN(date.getTime())) return "—";
+
+            return date.toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            });
+        };
+
+        return `
+            <div class="panel" style="margin-bottom:18px;">
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <h4>${escapeHTML(record.title || "Book")}</h4>
+
+                    <span style="
+                        padding:5px 12px;
+                        border-radius:20px;
+                        font-size:12px;
+                        font-weight:600;
+                        background:${returned ? '#d1fae5' : '#fef3c7'};
+                        color:${returned ? '#065f46' : '#92400e'};">
+                        ${returned ? "RETURNED" : "ISSUED"}
+                    </span>
+                </div>
+
+                <div style="
+                    display:grid;
+                    grid-template-columns:repeat(2,minmax(0,1fr));
+                    gap:10px;
+                    margin-top:15px;">
+
+                    <div class="panel">
+                        <small>Book ID</small>
+                        <p>${Number(displayBookId)}</p>
+                    </div>
+
+                    <div class="panel">
+                        <small>Student</small>
+                        <p>${escapeHTML(record.borrower_name || "—")}</p>
+                    </div>
+
+                    <div class="panel">
+                        <small>Issue Date</small>
+                        <p>${formatDate(record.issue_date)}</p>
+                    </div>
+
+                    <div class="panel">
+                        <small>Return Date</small>
+                        <p>${formatDate(record.return_date)}</p>
+                    </div>
+                </div>
+
+                <h4 style="margin-top:15px;">TIME</h4>
+
+                <div style="
+                    display:grid;
+                    grid-template-columns:repeat(2,minmax(0,1fr));
+                    gap:10px;">
+
+                    <div class="panel">
+                        <small>Issue Time</small>
+                        <p>${formatTime(record.issue_date)}</p>
+                    </div>
+
+                    <div class="panel">
+                        <small>Return Time</small>
+                        <p>${formatTime(record.return_date)}</p>
+                    </div>
+                </div>
+
+            </div>
+        `;
+    }).join("");
+}
+
+// DISPLAY AVAILABLE BOOKS
+function displayIssueAvailableBooks() {
+    const container =
+        document.getElementById("issueAvailableBooks");
+
+    if (!container) return;
+
+    const availableBooks = allBooks.filter(book =>
+        Number(book.available) === 1
+    );
+
+    if (availableBooks.length === 0) {
+        container.innerHTML =
+            '<p class="empty">No books are currently available.</p>';
+        return;
+    }
+
+    container.innerHTML = availableBooks.map(book => `
+        <div class="panel" style="margin-bottom:14px;">
+            <h4>${escapeHTML(book.title)}</h4>
+            <p>Author: ${escapeHTML(book.author || "Unknown")}</p>
+            <button class="primary-btn"
+                    type="button"
+                    onclick="issueStudentBook(${Number(book.id)})">
+                Issue Book
+            </button>
+        </div>
+    `).join("");
+}
+
+
+// DISPLAY MY ISSUED BOOKS
+function displayMyIssuedBooks() {
+    const container =
+        document.getElementById("myIssuedBooks");
+
+    if (!container) return;
+
+    const myBooks = allBorrowings.filter(record =>
+        record.status === "Issued"
+    );
+
+    if (myBooks.length === 0) {
+        container.innerHTML =
+            '<p class="empty">You have no currently issued books.</p>';
+        return;
+    }
+
+    container.innerHTML = myBooks.map(record => `
+        <div class="panel" style="margin-bottom:14px;">
+            <h4>${escapeHTML(record.title || "Book")}</h4>
+            <p>Issue Date: ${escapeHTML(record.issue_date || "—")}</p>
+            <button class="primary-btn"
+                    type="button"
+                    onclick="returnStudentBook(${Number(record.book_id)})">
+                Return Book
+            </button>
+        </div>
+    `).join("");
+}
+
+
+// ISSUE BOOK
+async function issueStudentBook(bookId) {
+    if (currentUser?.user_type !== "student") return;
+
+    if (!confirm("Do you want to issue this book?")) return;
+
+    try {
+        await apiRequest("/api/issue", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                book_id: bookId
+            })
+        });
+
+        alert("Book issued successfully!");
+
+        await loadIssueReturnBooks();
+        await loadDashboardData();
+
+    } catch (error) {
+        alert(error.message || "Unable to issue book.");
+    }
+}
+
+
+// RETURN BOOK
+async function returnStudentBook(bookId) {
+    if (currentUser?.user_type !== "student") return;
+
+    if (!confirm("Do you want to return this book?")) return;
+
+    try {
+        await apiRequest(`/api/return/${bookId}`, {
+            method: "POST"
+        });
+
+        alert("Book returned successfully!");
+
+        await loadIssueReturnBooks();
+        await loadDashboardData();
+
+    } catch (error) {
+        alert(error.message || "Unable to return book.");
+    }
+}
+
 // CATEGORY FILTER
 function updateBookCategoryFilter() {
     const categoryFilter = document.getElementById("bookCategoryFilter");
@@ -4121,6 +5826,8 @@ async function deleteBook(bookId) {
 
 // STUDENT DASHBOARD RECOMMENDATIONS
 function displayDashboardFeatures() {
+
+    if (currentUser?.user_type === "admin") return;
 
     const recommendedContainer =
         document.getElementById("recommendedBooks");
@@ -6165,6 +7872,789 @@ if (u3FilterInput) {
     u3FilterInput.addEventListener("change", showUnit3Availability);
 }
 
+/* ==========================================
+   UNIT 5 - LIBRARY CONNECT
+   ========================================== */
+
+// Get borrowing records according to user role.
+function getLibraryConnectRecords() {
+    const isAdmin =
+        currentUser?.user_type === "admin" ||
+        currentUser?.role === "admin";
+
+    return isAdmin
+        ? allBorrowings
+        : getMyUnit3Borrowings();
+}
+
+
+// Build book details using catalogue and borrowing history.
+function getLibraryConnectBookMap(records) {
+    const bookMap = new Map();
+
+    const isStudent =
+        currentUser?.user_type !== "admin" &&
+        currentUser?.role !== "admin";
+
+    // Student-only category mapping for legacy books.
+    const studentCategoryFallback = {
+        61: "DBMS",
+        53: "Mathematics",
+        60: "Programming",
+        24: "Discrete Mathematics",
+        3: "Programming",
+        57: "Discrete Mathematics",
+        14: "Engineering Mathematics"
+    };
+
+    allBooks.forEach(book => {
+        const id = Number(book.id);
+
+        if (Number.isFinite(id) && id > 0) {
+            bookMap.set(String(id), {
+                id: id,
+                title: book.title || `Book #${id}`,
+                category: book.category || ""
+            });
+        }
+    });
+
+    records.forEach(record => {
+        const id = Number(record.book_id);
+
+        if (!Number.isFinite(id) || id <= 0) return;
+
+        const key = String(id);
+        const existingBook = bookMap.get(key);
+
+        const fallbackCategory = isStudent
+            ? studentCategoryFallback[id] || ""
+            : "";
+
+        if (existingBook) {
+            if (!existingBook.category) {
+                existingBook.category =
+                    record.category || fallbackCategory;
+            }
+        } else {
+            bookMap.set(key, {
+                id: id,
+                title: record.title || `Book #${id}`,
+                category: record.category || fallbackCategory
+            });
+        }
+    });
+
+    return bookMap;
+}
+
+
+// Calculate book-to-book connections.
+function calculateLibraryBookConnections(records, bookMap) {
+    const borrowerBooks = new Map();
+
+    records.forEach(record => {
+        const borrower = String(
+            record.borrower_name || ""
+        ).trim();
+
+        const bookId = String(record.book_id);
+
+        if (!borrower || !bookMap.has(bookId)) return;
+
+        if (!borrowerBooks.has(borrower)) {
+            borrowerBooks.set(borrower, new Set());
+        }
+
+        borrowerBooks.get(borrower).add(bookId);
+    });
+
+    const connections = new Map();
+
+    borrowerBooks.forEach(bookIds => {
+        const ids = Array.from(bookIds);
+
+        for (let i = 0; i < ids.length; i++) {
+            for (let j = i + 1; j < ids.length; j++) {
+                const first = ids[i];
+                const second = ids[j];
+
+                if (!connections.has(first)) {
+                    connections.set(first, new Map());
+                }
+
+                if (!connections.has(second)) {
+                    connections.set(second, new Map());
+                }
+
+                const firstMap = connections.get(first);
+                const secondMap = connections.get(second);
+
+                firstMap.set(
+                    second,
+                    (firstMap.get(second) || 0) + 1
+                );
+
+                secondMap.set(
+                    first,
+                    (secondMap.get(first) || 0) + 1
+                );
+            }
+        }
+    });
+
+    return connections;
+}
+
+
+// Calculate relationships between book categories.
+function calculateLibraryCategoryConnections(records, bookMap) {
+    const borrowerCategories = new Map();
+
+    records.forEach(record => {
+        const borrower = String(
+            record.borrower_name || ""
+        ).trim();
+
+        const book = bookMap.get(String(record.book_id));
+
+        if (!borrower || !book || !book.category) return;
+
+        if (!borrowerCategories.has(borrower)) {
+            borrowerCategories.set(borrower, new Set());
+        }
+
+        borrowerCategories.get(borrower).add(book.category);
+    });
+
+    const categoryConnections = new Map();
+
+    borrowerCategories.forEach(categories => {
+        const list = Array.from(categories).sort();
+
+        for (let i = 0; i < list.length; i++) {
+            for (let j = i + 1; j < list.length; j++) {
+                const key = JSON.stringify([list[i], list[j]]);
+
+                categoryConnections.set(
+                    key,
+                    (categoryConnections.get(key) || 0) + 1
+                );
+            }
+        }
+    });
+
+    return Array.from(categoryConnections.entries())
+        .map(([key, count]) => {
+            const categories = JSON.parse(key);
+
+            return {
+                first: categories[0],
+                second: categories[1],
+                count: count
+            };
+        })
+        .sort((a, b) => b.count - a.count);
+}
+
+// Initialize Library Connect.
+function initializeLibraryConnect() {
+    const container = document.getElementById("libraryConnectContent");
+
+    if (!container || !currentUser) return;
+
+    const records = getLibraryConnectRecords();
+    const bookMap = getLibraryConnectBookMap(records);
+
+    const bookConnections =
+        calculateLibraryBookConnections(records, bookMap);
+
+    const categoryConnections =
+        calculateLibraryCategoryConnections(records, bookMap);
+        // STUDENT-ONLY BORROWING FREQUENCY
+const isStudent =
+    currentUser?.user_type !== "admin" &&
+    currentUser?.role !== "admin";
+
+let borrowingFrequencyHTML = "";
+
+if (isStudent) {
+    const frequencyMap = new Map();
+
+    records.forEach(record => {
+        const id = String(record.book_id);
+
+        frequencyMap.set(
+            id,
+            (frequencyMap.get(id) || 0) + 1
+        );
+    });
+
+    const frequencyBooks = Array.from(frequencyMap.entries())
+        .map(([id, count]) => ({
+            ...(bookMap.get(id) || {}),
+            count
+        }))
+        .filter(book => book.title)
+        .sort((a, b) =>
+            b.count - a.count ||
+            a.title.localeCompare(b.title)
+        )
+        .slice(0, 8);
+
+    const maxFrequency = Math.max(
+        1,
+        ...frequencyBooks.map(book => book.count)
+    );
+
+    const chartWidth = 850;
+    const chartHeight = 270;
+    const left = 55;
+    const top = 25;
+    const plotWidth = 760;
+    const plotHeight = 165;
+    const slotWidth = plotWidth / Math.max(frequencyBooks.length, 1);
+    const barWidth = Math.min(55, slotWidth * 0.55);
+
+    const bars = frequencyBooks.map((book, index) => {
+        const barHeight =
+            (book.count / maxFrequency) * plotHeight;
+
+        const x = left + index * slotWidth +
+            (slotWidth - barWidth) / 2;
+
+        const y = top + plotHeight - barHeight;
+
+        const shortTitle = book.title.length > 17
+            ? book.title.substring(0, 15) + "..."
+            : book.title;
+
+        return `
+            <g>
+                <title>${escapeHTML(book.title)}: ${book.count} borrowings</title>
+
+                <rect x="${x}" y="${y}"
+                      width="${barWidth}"
+                      height="${Math.max(barHeight, 2)}"
+                      rx="6"
+                      fill="${index % 2 === 0 ? '#75446E' : '#C18DAF'}"/>
+
+                <text x="${x + barWidth / 2}"
+                      y="${Math.max(y - 9, 15)}"
+                      text-anchor="middle"
+                      class="lc5-frequency-value">
+                    ${book.count}
+                </text>
+
+                <text x="${x + barWidth / 2}"
+                      y="${top + plotHeight + 22}"
+                      text-anchor="middle"
+                      class="lc5-frequency-label">
+                    ${escapeHTML(shortTitle)}
+                </text>
+            </g>
+        `;
+    }).join("");
+
+    borrowingFrequencyHTML = `
+        <section class="lc5-feature">
+            <div class="lc5-heading">
+                <div class="lc5-icon">⭐</div>
+                <div>
+                    <h3>Borrowing Frequency</h3>
+                    <p>How many times each book has been borrowed.</p>
+                </div>
+            </div>
+
+            <div class="lc5-chart-wrap">
+                ${
+                    frequencyBooks.length
+                    ? `
+                        <svg viewBox="0 0 ${chartWidth} ${chartHeight}"
+                             class="lc5-frequency-svg"
+                             role="img"
+                             aria-label="Student borrowing frequency chart">
+
+                            <line x1="${left}" y1="${top + plotHeight}"
+                                  x2="${left + plotWidth}"
+                                  y2="${top + plotHeight}"
+                                  class="lc5-axis-line"/>
+
+                            ${bars}
+                        </svg>
+                    `
+                    : `<div class="lc5-empty">No borrowing records available.</div>`
+                }
+            </div>
+        </section>
+    `;
+}
+
+    // MOST CONNECTED BOOKS
+    const rankedBooks = Array.from(bookMap.values())
+        .map(book => {
+            const connections =
+                bookConnections.get(String(book.id)) || new Map();
+
+            return {
+                ...book,
+                connectionCount: connections.size,
+                sharedBorrowers: Array.from(
+                    connections.values()
+                ).reduce((total, count) => total + count, 0)
+            };
+        })
+        .filter(book => book.connectionCount > 0)
+        .sort((a, b) =>
+            b.connectionCount - a.connectionCount ||
+            b.sharedBorrowers - a.sharedBorrowers ||
+            a.title.localeCompare(b.title)
+        )
+        .slice(0, 8);
+        console.table(
+    rankedBooks.map(book => ({
+        Book: book.title,
+        ConnectedBooks: book.connectionCount,
+        SharedBorrowers: book.sharedBorrowers
+    }))
+);
+
+    // HORIZONTAL BAR CHART
+    let mostConnectedHTML = "";
+
+    if (rankedBooks.length) {
+        const chartWidth = 900;
+        const labelWidth = 280;
+        const plotWidth = 500;
+        const chartHeight = Math.max(150, rankedBooks.length * 58 + 35);
+
+        const maxConnections = Math.max(
+            1,
+            ...rankedBooks.map(book => book.connectionCount)
+        );
+
+        const bars = rankedBooks.map((book, index) => {
+            const y = 20 + index * 58;
+            const barWidth =
+                (book.connectionCount / maxConnections) * plotWidth;
+
+            const title = String(book.title || "Untitled book");
+            const shortTitle = title.length > 34
+                ? title.substring(0, 31) + "..."
+                : title;
+
+            return `
+                <g>
+                    <title>${escapeHTML(title)}</title>
+
+                    <text x="12" y="${y + 19}"
+                          class="lc5-bar-label">
+                        ${index + 1}. ${escapeHTML(shortTitle)}
+                    </text>
+
+                    <rect x="${labelWidth}" y="${y}"
+                          width="${plotWidth}" height="25"
+                          class="lc5-bar-track" rx="6"/>
+
+                    <rect x="${labelWidth}" y="${y}"
+                          width="${barWidth}" height="25"
+                          class="lc5-bar"
+                          style="fill:${index % 2 === 0 ? '#75446E' : '#C18DAF'}"
+                          rx="6"/>
+
+                    <text x="${labelWidth + barWidth + 10}"
+                          y="${y + 18}"
+                          class="lc5-bar-value">
+                        ${book.connectionCount}
+                    </text>
+                </g>
+            `;
+        }).join("");
+
+        mostConnectedHTML = `
+            <div class="lc5-chart-wrap">
+                <svg class="lc5-bar-svg"
+                     viewBox="0 0 ${chartWidth} ${chartHeight}"
+                     role="img"
+                     aria-label="Horizontal bar chart ranking the most connected books">
+
+                    ${bars}
+                </svg>
+            </div>
+
+            <p class="lc5-description">
+                Books are ranked by the number of distinct books
+                connected through shared borrowing histories.
+            </p>
+        `;
+    } else {
+        mostConnectedHTML = `
+            <div class="lc5-empty">
+                No book connections are available yet.
+                Connections will appear when a borrower has
+                borrowed two or more different books.
+            </div>
+        `;
+    }
+
+
+    // CATEGORY CONNECTIONS PIE CHART
+    let categoryHTML = "";
+
+    if (categoryConnections.length) {
+        const pieColors = [
+            "#75446E",
+            "#C18DAF",
+            "#A66F98",
+            "#40213F",
+            "#D8AFC9",
+            "#93618B",
+            "#E4C6D9",
+            "#684064"
+        ];
+
+        const totalConnections = categoryConnections.reduce(
+            (total, item) => total + item.count,
+            0
+        );
+
+        const cx = 160;
+        const cy = 160;
+        const radius = 125;
+
+        let currentAngle = -Math.PI / 2;
+
+        const pieSlices = categoryConnections.map((item, index) => {
+            const percentage = item.count / totalConnections;
+            const sweep = percentage * Math.PI * 2;
+
+            let path;
+
+            if (categoryConnections.length === 1) {
+                path = `
+                    <circle cx="${cx}" cy="${cy}" r="${radius}"
+                            class="lc5-pie-slice"
+                            fill="${pieColors[0]}"/>
+                `;
+            } else {
+                const x1 = cx + radius * Math.cos(currentAngle);
+                const y1 = cy + radius * Math.sin(currentAngle);
+
+                const endAngle = currentAngle + sweep;
+
+                const x2 = cx + radius * Math.cos(endAngle);
+                const y2 = cy + radius * Math.sin(endAngle);
+
+                const largeArc = sweep > Math.PI ? 1 : 0;
+
+                path = `
+                    <path class="lc5-pie-slice"
+                          fill="${pieColors[index % pieColors.length]}"
+                          d="M ${cx} ${cy}
+                             L ${x1} ${y1}
+                             A ${radius} ${radius} 0
+                             ${largeArc} 1 ${x2} ${y2}
+                             Z"/>
+                `;
+
+                currentAngle = endAngle;
+            }
+
+            return path;
+        }).join("");
+
+        const legend = categoryConnections.map((item, index) => `
+            <div class="lc5-legend-item">
+                <span class="lc5-legend-dot"
+                      style="background:${pieColors[index % pieColors.length]}">
+                </span>
+
+                <span>
+                    ${escapeHTML(item.first)}
+                    ↔
+                    ${escapeHTML(item.second)}
+                </span>
+
+                <span class="lc5-legend-value">
+                    ${item.count}
+                </span>
+            </div>
+        `).join("");
+
+       categoryHTML = `
+    <div class="lc5-heading">
+        <div class="lc5-icon">🟠</div>
+        <div>
+            <h3>Category Connections</h3>
+            <p>Visualize relationships between book categories.</p>
+        </div>
+    </div>
+            <div class="lc5-pie-layout">
+
+                <svg class="lc5-pie-svg"
+                     viewBox="0 0 320 320"
+                     role="img"
+                     aria-label="Pie chart showing shared borrowers for category pairs">
+
+                    ${pieSlices}
+
+                    <circle cx="${cx}" cy="${cy}" r="55"
+                            fill="#FFFFFF"/>
+
+                    <text x="${cx}" y="153"
+                          text-anchor="middle"
+                          fill="#40213F"
+                          font-size="27"
+                          font-weight="800">
+                        ${totalConnections}
+                    </text>
+
+                    <text x="${cx}" y="174"
+                          text-anchor="middle"
+                          fill="#8D7788"
+                          font-size="11">
+                        Connections
+                    </text>
+                </svg>
+
+                <div class="lc5-pie-legend">
+                    ${legend}
+                </div>
+
+            </div>
+
+            <p class="lc5-description">
+                Each pie segment represents a category pair.
+                               Its value shows how many borrowers have borrowed
+                books from both categories.
+            </p>
+        `;
+    } else {
+        categoryHTML = `
+            <div class="lc5-empty">
+                No category connections are available yet.
+                The chart will appear when borrowing histories
+                contain books from multiple categories with
+                category information.
+            </div>
+        `;
+    }
+
+// DISPLAY ALL THREE STUDENT CHARTS
+container.innerHTML = `
+    <section class="lc5-feature">
+        <div class="lc5-heading">
+            <div class="lc5-icon">📊</div>
+            <div>
+                <h3>Most Connected Books</h3>
+                <p class="lc5-description">
+                    Ranking books according to their borrowing connections.
+                </p>
+            </div>
+        </div>
+
+        ${mostConnectedHTML}
+    </section>
+
+    ${borrowingFrequencyHTML}
+
+    <section class="lc5-feature">
+        ${categoryHTML}
+    </section>
+`;
+}
+
+// ==========================================
+// UNIT 6 - SMART LIBRARY INSIGHTS
+// ==========================================
+
+async function initializeSmartRecommendations() {
+
+    const overview = document.getElementById("u6DemandOverview");
+    const booksContainer = document.getElementById("u6DemandBooks");
+    const searchResults = document.getElementById("u6SearchResults");
+    const searchInput = document.getElementById("u6BookSearch");
+
+    if (!overview || !booksContainer || !searchResults) return;
+    if (currentUser?.user_type !== "student") return;
+
+    overview.innerHTML = '<p class="empty">Loading demand information...</p>';
+    booksContainer.innerHTML = '<p class="empty">Loading books...</p>';
+
+    const search = searchInput ? searchInput.value.trim() : "";
+
+    try {
+        const data = await apiRequest(
+            "/api/unit6/demand-assistant?search=" + encodeURIComponent(search)
+        );
+
+        const books = Array.isArray(data.books) ? data.books : [];
+        const matches = Array.isArray(data.matching_books)
+            ? data.matching_books : [];
+        const alternatives = Array.isArray(data.alternatives)
+            ? data.alternatives : [];
+
+        if (!books.length) {
+            overview.innerHTML = '<p class="empty">No book records found.</p>';
+            booksContainer.innerHTML = "";
+            searchResults.innerHTML = "";
+            return;
+        }
+
+        const high = books.filter(b => b.demand_level === "High").length;
+        const moderate = books.filter(b => b.demand_level === "Moderate").length;
+        const low = books.filter(b => b.demand_level === "Low").length;
+
+        
+const total = high + moderate + low;
+
+const highPct = total ? (high / total) * 100 : 0;
+const moderatePct = total ? (moderate / total) * 100 : 0;
+const lowPct = total ? (low / total) * 100 : 0;
+
+const highEnd = highPct;
+const moderateEnd = highPct + moderatePct;
+
+overview.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:45px;padding:25px 10px;">
+
+        <div style="
+            width:210px;height:210px;border-radius:50%;
+            background:conic-gradient(
+                #75446E 0% ${highEnd}%,
+                #C18DAF ${highEnd}% ${moderateEnd}%,
+                #E8D9E4 ${moderateEnd}% 100%
+            );
+            display:flex;align-items:center;justify-content:center;
+            box-shadow:0 8px 25px rgba(64,33,63,0.12);
+        ">
+            <div style="
+                width:135px;height:135px;border-radius:50%;
+                background:#FFFFFF;display:flex;
+                flex-direction:column;align-items:center;
+                justify-content:center;
+            ">
+                <strong style="font-size:35px;color:#40213F;">${total}</strong>
+                <span style="font-size:13px;color:#806D7C;">Total Books</span>
+            </div>
+        </div>
+
+        <div style="min-width:220px;flex:1;max-width:350px;">
+            <h3 style="color:#40213F;margin-bottom:22px;">Demand Distribution</h3>
+
+            <div style="margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;">
+                    <span>High Demand</span>
+                    <strong>${high} (${highPct.toFixed(1)}%)</strong>
+                </div>
+                <div style="height:10px;background:#F1E8EF;border-radius:20px;margin-top:8px;">
+                    <div style="height:10px;width:${highPct}%;background:#75446E;border-radius:20px;"></div>
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;">
+                    <span>Moderate Demand</span>
+                    <strong>${moderate} (${moderatePct.toFixed(1)}%)</strong>
+                </div>
+                <div style="height:10px;background:#F1E8EF;border-radius:20px;margin-top:8px;">
+                    <div style="height:10px;width:${moderatePct}%;background:#C18DAF;border-radius:20px;"></div>
+                </div>
+            </div>
+
+            <div>
+                <div style="display:flex;justify-content:space-between;">
+                    <span>Low Demand</span>
+                    <strong>${low} (${lowPct.toFixed(1)}%)</strong>
+                </div>
+                <div style="height:10px;background:#F1E8EF;border-radius:20px;margin-top:8px;">
+                    <div style="height:10px;width:${lowPct}%;background:#E8D9E4;border-radius:20px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p style="text-align:center;color:#806D7C;font-size:13px;">
+        Demand distribution based on recorded borrowing activity.
+    </p>
+`;
+
+
+        const sortedBooks = [...books].sort((a, b) =>
+            (Number(b.total_requests) || 0) -
+            (Number(a.total_requests) || 0)
+        );
+
+        booksContainer.innerHTML = sortedBooks.slice(0, 8).map(book => `
+            <div class="u3-result-book">
+                <h4>${escapeHTML(book.title || "Untitled Book")}</h4>
+                <p>Author: ${escapeHTML(book.author || "Unknown")}</p>
+                <p>Category: ${escapeHTML(book.category || "General")}</p>
+                <p>Recorded requests: ${Number(book.total_requests) || 0}</p>
+                <p>Demand: <strong>${escapeHTML(book.demand_level)}</strong></p>
+                <p>Availability:
+                    <strong>${book.available ? "Available" : "Currently Issued"}</strong>
+                </p>
+            </div>
+        `).join("");
+
+        if (!search) {
+            searchResults.innerHTML =
+                '<p class="empty">Search a book title to check its availability and alternatives.</p>';
+            return;
+        }
+
+        if (!matches.length) {
+            searchResults.innerHTML =
+                '<p class="empty">No matching book found. Try another title.</p>';
+            return;
+        }
+
+        const selected = matches[0];
+
+        searchResults.innerHTML = `
+            <div class="u3-result-book">
+                <h4>${escapeHTML(selected.title)}</h4>
+                <p>Author: ${escapeHTML(selected.author || "Unknown")}</p>
+                <p>Category: ${escapeHTML(selected.category || "General")}</p>
+                <p>Recorded requests: ${Number(selected.total_requests) || 0}</p>
+                <p>Demand: <strong>${escapeHTML(selected.demand_level)}</strong></p>
+                <p>Current status:
+                    <strong>${selected.available ? "Available" : "Currently Issued"}</strong>
+                </p>
+            </div>
+        `;
+
+        if (!selected.available) {
+            searchResults.innerHTML += `
+                <h3 style="margin:18px 0 12px;color:var(--plum);">
+                    Available Alternatives
+                </h3>
+            `;
+
+            searchResults.innerHTML += alternatives.length
+                ? alternatives.map(book => `
+                    <div class="u3-result-book">
+                        <h4>${escapeHTML(book.title)}</h4>
+                        <p>Author: ${escapeHTML(book.author || "Unknown")}</p>
+                        <p>Category: ${escapeHTML(book.category || "General")}</p>
+                        <p><strong>Available</strong></p>
+                    </div>
+                `).join("")
+                : '<p class="empty">No available alternatives found in this category.</p>';
+        }
+
+    } catch (error) {
+        overview.innerHTML = "";
+        booksContainer.innerHTML = "";
+        searchResults.innerHTML = `
+            <p class="empty">
+                Unable to load information: ${escapeHTML(error.message)}
+            </p>
+        `;
+        console.error("Unit 6 error:", error);
+    }
+}
 
 /* ==========================================
    UNIT 4 - BOOK DEMAND FORECASTING

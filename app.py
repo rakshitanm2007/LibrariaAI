@@ -2276,10 +2276,6 @@ def dsc_unit2_page():
 
     return render_template("index.html", page="dsc-unit-2")
 
-
-
-
-
 @app.route("/dsc/unit-3")
 
 @login_required
@@ -2288,10 +2284,6 @@ def dsc_unit3_page():
 
     return render_template("index.html", page="dsc-unit-3")
 
-
-
-
-
 @app.route("/dsc/unit-4")
 
 @login_required
@@ -2299,7 +2291,10 @@ def dsc_unit3_page():
 def dsc_unit_4():
 
     return render_template("index.html", page="dsc-unit-4")
-
+@app.route("/dsc/unit-5")
+@login_required
+def dsc_unit5_page():
+    return render_template("index.html", page="dsc-unit-5")
 
 
 # ============================================================
@@ -3275,6 +3270,98 @@ def return_book(book_id):
 
 
 
+
+# ==========================================
+# UNIT 6 - SMART BOOK DEMAND ASSISTANT
+# ==========================================
+
+@app.route("/api/unit6/demand-assistant", methods=["GET"])
+@login_required
+def unit6_demand_assistant():
+
+    search_text = request.args.get("search", "").strip().lower()
+
+    connection = get_db_connection()
+
+    try:
+        rows = connection.execute("""
+            SELECT
+                books.id,
+                books.title,
+                books.author,
+                books.category,
+                books.available,
+                COUNT(borrowings.id) AS total_requests,
+                SUM(
+                    CASE
+                        WHEN LOWER(COALESCE(borrowings.status, '')) = 'issued'
+                        THEN 1
+                        ELSE 0
+                    END
+                ) AS active_issues
+            FROM books
+            LEFT JOIN borrowings
+                ON books.id = borrowings.book_id
+            WHERE books.catalogue_group = 'new'
+              AND books.catalogue_no BETWEEN 1 AND 60
+            GROUP BY books.id
+            ORDER BY total_requests DESC
+        """).fetchall()
+
+        books = [dict(row) for row in rows]
+
+        demand_values = sorted(
+            book["total_requests"] or 0
+            for book in books
+        )
+
+        total_books = len(demand_values)
+
+        for book in books:
+            demand = book["total_requests"] or 0
+
+            if total_books <= 1:
+                demand_level = "Low"
+            else:
+                rank = demand_values.index(demand) / (total_books - 1)
+
+                if rank >= 0.70:
+                    demand_level = "High"
+                elif rank >= 0.35:
+                    demand_level = "Moderate"
+                else:
+                    demand_level = "Low"
+
+            book["demand_level"] = demand_level
+            book["available"] = bool(book["available"])
+
+        matching_books = [
+            book for book in books
+            if search_text in book["title"].lower()
+        ] if search_text else []
+
+        alternatives = []
+
+        if matching_books:
+            selected_book = matching_books[0]
+
+            if not selected_book["available"]:
+                alternatives = [
+                    book for book in books
+                    if book["available"]
+                    and book["id"] != selected_book["id"]
+                    and book["category"] == selected_book["category"]
+                ][:5]
+
+        return jsonify({
+            "books": books,
+            "matching_books": matching_books,
+            "alternatives": alternatives,
+            "search": search_text
+        })
+
+    finally:
+        connection.close()
 
 
 
@@ -4459,6 +4546,90 @@ def get_students():
         connection.close()
 
 
+
+# ============================================================
+# ADMIN - VIEW ALL STUDENT READING LISTS
+# ============================================================
+
+@app.route("/api/admin/student-reading-lists", methods=["GET"])
+@login_required
+@admin_required
+def admin_student_reading_lists():
+
+    connection = get_db_connection()
+
+    try:
+        records = connection.execute("""
+            SELECT
+                s.id AS student_id,
+                s.full_name,
+                s.usn,
+                rl.id AS reading_list_id,
+                rl.added_at,
+                b.id AS book_id,
+                b.title,
+                b.author,
+                b.category,
+                b.cover_image,
+                b.available
+            FROM students s
+            LEFT JOIN reading_list rl
+                ON rl.student_id = s.id
+            LEFT JOIN books b
+                ON b.id = rl.book_id
+                AND b.catalogue_group = 'new'
+                AND b.catalogue_no BETWEEN 1 AND 60
+            ORDER BY s.full_name ASC, rl.added_at DESC
+        """).fetchall()
+
+        students = {}
+
+        for record in records:
+            item = dict(record)
+            student_id = item["student_id"]
+
+            if student_id not in students:
+                students[student_id] = {
+                    "student_id": student_id,
+                    "full_name": item["full_name"],
+                    "usn": item["usn"],
+                    "books": []
+                }
+
+            if item["book_id"] is not None:
+                book = {
+                    "book_id": item["book_id"],
+                    "title": item["title"],
+                    "author": item["author"],
+                    "category": item["category"],
+                    "cover_image": get_book_cover(item),
+                    "available": item["available"],
+                    "added_at": item["added_at"]
+                }
+
+                students[student_id]["books"].append(book)
+
+        result = list(students.values())
+
+        return jsonify({
+            "success": True,
+            "students": result,
+            "total_students": len(result),
+            "total_saved_books": sum(
+                len(student["books"]) for student in result
+            )
+        })
+
+    except Exception as error:
+        print("Admin reading list error:", error)
+
+        return jsonify({
+            "success": False,
+            "error": "Unable to load student reading lists."
+        }), 500
+
+    finally:
+        connection.close()
 
 
 
